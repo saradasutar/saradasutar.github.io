@@ -30,6 +30,12 @@ jobs:
           ref: main
           path: .adgb-source
           persist-credentials: false
+      - name: Validate canonical 8th CPC integration before publishing
+        working-directory: .adgb-source
+        run: |
+          node --check 8cpc-shared.js
+          node --check adgb-8cpc-consolidated.js
+          node tests/8cpc-portal-validation.cjs
       - name: Sync public frontend files only
         shell: bash
         run: |
