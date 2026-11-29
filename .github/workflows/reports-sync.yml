@@ -1,0 +1,80 @@
+name: Reports workspace sync and Pages
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish after switching Pages source to GitHub Actions
+        type: boolean
+        default: false
+  push:
+    branches: [master]
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: reports-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout canonical ADG(B) application
+        uses: actions/checkout@v4
+        with:
+          repository: saradasutar/ADG-B-Report-Portal
+          ref: main
+          path: .adgb-source
+          persist-credentials: false
+      - name: Sync public frontend files only
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir=.adgb-source
+          target=reports/cpwd/adgb
+          test -s "$source_dir/index.html"
+          mkdir -p "$target"
+          while IFS= read -r -d '' file; do
+            cp -- "$file" "$target/"
+          done < <(find "$source_dir" -maxdepth 1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.svg' -o -name '*.png' -o -name '*.ico' -o -name '*.webmanifest' \) -print0)
+          for f in index.html 8cpc.html 8cpc-shared.html 8cpc-shared.js 8cpc-public.html information-projects.html office-directory.html; do
+            test -s "$target/$f"
+            cmp "$source_dir/$f" "$target/$f"
+          done
+          node --check "$target/8cpc-shared.js"
+          git -C "$source_dir" rev-parse HEAD > "$target/source-revision.txt"
+          rm -rf -- "$source_dir"
+      - name: Build existing Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify published paths
+        run: |
+          test -s _site/index.html
+          test -s _site/reports/index.html
+          test -s _site/reports/cpwd/index.html
+          test -s _site/reports/cpwd/adgb/index.html
+          test -s _site/reports/cpwd/adgb/8cpc.html
+          test -s _site/reports/cpwd/adgb/8cpc-shared.js
+          test -s _site/reports/cpwd/adgb/source-revision.txt
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+  deploy:
+    if: ${{ vars.REPORTS_SYNC_ENABLED == 'true' || inputs.publish == true }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy synchronized website
+        id: deployment
+        uses: actions/deploy-pages@v4
