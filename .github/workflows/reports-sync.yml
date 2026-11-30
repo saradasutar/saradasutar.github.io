@@ -24,12 +24,12 @@ jobs:
       - name: Checkout canonical ADG(B) application
         uses: actions/checkout@v4
         with:
-          repository: saradasutar/ADG-B-Report-Portal
+          repository: saradasutar/reports
           ref: main
           path: .adgb-source
           persist-credentials: false
-      - name: Validate canonical 8th CPC integration before publishing
-        working-directory: .adgb-source
+      - name: Validate canonical Reports 8th CPC integration before publishing
+        working-directory: .adgb-source/cpwd/adgb
         run: |
           node --check 8cpc-shared.js
           node --check adgb-8cpc-consolidated.js
@@ -38,10 +38,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source_dir=.adgb-source
+          source_dir=.adgb-source/cpwd/adgb
           target=reports/cpwd/adgb
           test -s "$source_dir/index.html"
           mkdir -p "$target"
+          cp .adgb-source/index.html reports/index.html
+          cp .adgb-source/cpwd/index.html reports/cpwd/index.html
           while IFS= read -r -d '' file; do
             cp -- "$file" "$target/"
           done < <(find "$source_dir" -maxdepth 1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.svg' -o -name '*.png' -o -name '*.ico' -o -name '*.webmanifest' \) -print0)
@@ -51,7 +53,7 @@ jobs:
           done
           node --check "$target/8cpc-shared.js"
           git -C "$source_dir" rev-parse HEAD > "$target/source-revision.txt"
-          rm -rf -- "$source_dir"
+          rm -rf -- .adgb-source
       - name: Build existing Jekyll site
         uses: actions/jekyll-build-pages@v1
         with:
