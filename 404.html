@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title>
+<script>
+(function () {
+  var path = window.location.pathname;
+  var match = /^\/([^/]+)(\/.*)?$/.exec(path);
+  if (match && match[1].toLowerCase() === 'reports' && match[1] !== 'reports') {
+    window.location.replace(window.location.origin + '/reports' + (match[2] || '/') + window.location.search + window.location.hash);
+  }
+})();
+</script></head><body><main style="font:16px system-ui;max-width:640px;margin:3rem auto;padding:1rem"><h1>Page not found</h1><p>The requested page is unavailable.</p><p><a href="/reports/">Open Reports</a> · <a href="/">Home</a></p></main></body></html>
