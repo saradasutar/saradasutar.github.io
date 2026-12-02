@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reports</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#183452;font:16px system-ui,sans-serif}main{max-width:860px;margin:auto;padding:28px 20px}header{background:#17365d;color:white;border-radius:14px;padding:24px}h1{margin:0 0 8px;font-size:30px}p{line-height:1.5}section{display:grid;gap:14px;margin-top:22px}a.card{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #dbe4ed;border-radius:12px;padding:20px}a.card:hover,a.card:focus-visible{border-color:#2563eb;outline:2px solid #2563eb}h2{margin:0 0 5px;font-size:21px}.small{color:#526579;font-size:14px}footer{margin-top:24px;color:#526579;font-size:13px}</style></head><body><main><header><h1>Reports</h1><div>Integrated reporting and data collection platform</div></header><section><a class="card" href="cpwd/"><h2>Central Public Works Department</h2><div class="small">Open department workspace directory</div></a></section><footer>Independent office workspaces · Access governed by each office's existing portal permissions.</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17365d">
+<title>Reports | Management Centre</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#172b43;--muted:#52657b;--line:#dbe3ed;--accent:#174e9c;--soft:#eaf1fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}a{color:var(--accent)}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4987d7}header{background:#17365d;color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}.wrap{width:min(1080px,100%);margin:auto;padding-inline:24px}.brand{font-size:21px;font-weight:750;letter-spacing:-.4px}.version{font-size:12px;color:#d4e4ff}main{padding-block:28px 40px}.hero h1{font-size:clamp(25px,4vw,35px);letter-spacing:-1px;margin:0}.hero p{margin:6px 0 18px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}.tabs button{border:0;background:none;padding:12px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-weight:650}.tabs [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}h2{font-size:19px;margin:0 0 12px}h3{font-size:17px;margin:0 0 5px}.muted{color:var(--muted);font-size:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;text-decoration:none;color:inherit;min-height:110px}.card:hover{border-color:#769bd0}.card .go{color:var(--accent);display:block;font-weight:650;margin-top:10px}.pill{display:inline-block;border-radius:99px;background:var(--soft);color:var(--accent);font-size:12px;padding:3px 9px;margin-bottom:8px;font-weight:650}.block{margin-bottom:24px}.notice{border-left:3px solid #769bd0;padding:10px 14px;background:var(--panel);margin:0 0 18px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.toolbar input{flex:1;min-width:160px}input,select{width:100%;padding:10px;border:1px solid #aebed1;border-radius:8px;background:var(--panel);color:var(--ink)}button.action{border:1px solid #aebed1;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--panel);color:var(--ink)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;align-items:end}.formgrid label{display:grid;gap:5px;font-weight:600}.listrow{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}[hidden]{display:none!important}footer{color:var(--muted);font-size:13px;padding-top:16px;border-top:1px solid var(--line)}@media(max-width:560px){.wrap{padding-inline:15px}main{padding-top:20px}.tabs button{padding:10px 8px;font-size:14px}.listrow{align-items:flex-start;flex-direction:column}.card{min-height:auto}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a28;--panel:#172537;--ink:#e9eff8;--muted:#b1c0d3;--line:#34455b;--accent:#94bfff;--soft:#223c5c}button.primary{color:#10213b}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Reports</div><div class="version">Management Centre · V27</div></div></header>
+<main class="wrap">
+<div class="hero"><h1>Reporting workspaces</h1><p>Open an existing office portal or plan the next reporting workspace.</p></div>
+<nav class="tabs" aria-label="Management centre sections"><button type="button" aria-pressed="true" data-view="workspaces">Workspaces</button><button type="button" aria-pressed="false" data-view="planning">Configuration drafts</button><button type="button" aria-pressed="false" data-view="status">System status</button></nav>
+<section id="workspaces" class="view">
+<div class="toolbar"><input type="search" id="search" aria-label="Search available workspaces" placeholder="Find an office or report…"></div>
+<div class="block"><h2>Available workspaces</h2><div class="cards" id="workspaceCards">
+<a class="card" href="cpwd/"><span class="pill">Department</span><h3>Central Public Works Department</h3><div class="muted">CPWD office directory</div><span class="go">Open directory →</span></a>
+<a class="card" href="cpwd/adgb/"><span class="pill">Office</span><h3>ADG Bengaluru</h3><div class="muted">Regular monthly, quarterly and annual reports</div><span class="go">Open portal →</span></a>
+<a class="card" href="cpwd/adgb/8cpc.html"><span class="pill">Special project</span><h3>8th CPC data collection</h3><div class="muted">Annexures, compilation and existing access controls</div><span class="go">Open project →</span></a>
+<a class="card" href="cpwd/adgb/information-projects.html"><span class="pill">Projects</span><h3>Information collection</h3><div class="muted">ADG(B) special information projects</div><span class="go">Open projects →</span></a>
+<a class="card" href="cpwd/adgb/office-directory.html"><span class="pill">Directory</span><h3>ADG(B) office directory</h3><div class="muted">Main offices and sub-offices</div><span class="go">Open directory →</span></a>
+<a class="card" href="https://saradasutar.github.io/ADG-B-Report-Portal/"><span class="pill">Continuity</span><h3>Original ADG(B) portal</h3><div class="muted">Existing address retained</div><span class="go">Open original →</span></a>
+</div><p id="noResults" hidden role="status">No matching workspace.</p></div>
+<p class="muted">Each existing portal continues to enforce its own access controls. Opening a directory does not grant administrative access.</p>
+</section>
+<section id="planning" class="view" hidden>
+<h2>Configuration drafts</h2><p class="notice">Local planning only. Drafts are stored in this browser, not in Google Sheets. They cannot create live offices, accounts, permissions or share links. Do not enter employee details, credentials or confidential information.</p>
+<p id="storageStatus" class="muted" role="status"></p>
+<form id="draftForm" class="panel"><h3>Plan a configuration</h3><div class="formgrid">
+<label>Type<select id="kind"><option>Organisation</option><option>Office</option><option>Sub-office</option><option>Report project</option><option>Report template</option><option>Role</option></select></label>
+<label>Label<input id="label" required maxlength="100" placeholder="e.g. New quarterly return"></label>
+<label>Parent / scope (optional)<input id="parent" maxlength="100" placeholder="e.g. CPWD / ADG Bengaluru"></label>
+<button class="action primary" id="save" type="submit">Add draft</button>
+</div><div class="toolbar" style="margin-top:12px;margin-bottom:0"><button class="action" type="button" id="cancel" hidden>Cancel edit</button></div></form>
+<div class="panel"><div class="toolbar"><h3 style="margin-right:auto">Saved drafts</h3><button class="action" type="button" id="export">Export JSON</button></div><div id="drafts"></div></div>
+</section>
+<section id="status" class="view" hidden><h2>Integration status</h2><div class="panel">
+<div class="listrow"><div><strong>Existing office portals</strong><div class="muted">Navigation configured; production availability not checked here.</div></div><span class="pill">Linked</span></div>
+<div class="listrow"><div><strong>Configuration drafts</strong><div class="muted">Browser-local planning; export available.</div></div><span class="pill">Local only</span></div>
+<div class="listrow"><div><strong>Organisation and office registry</strong><div class="muted">Requires authenticated server-side storage and organisation scoping.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Roles and scoped access links</strong><div class="muted">Requires server-side authorization and revocation. No new access is granted here.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Report templates, compilation and audit</strong><div class="muted">Existing office implementations remain unchanged. Central integration pending.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Health checks and backups</strong><div class="muted">No polling, triggers or automatic background requests added.</div></div><span class="pill">On demand</span></div>
+</div></section>
+<footer>Independent reporting workspaces · Existing permissions preserved · V27 frontend foundation</footer>
+</main>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id), key='reports.management.drafts.v1', kinds=['Organisation','Office','Sub-office','Report project','Report template','Role'];
+let entries=[], editing=null, writable=true;
+function valid(x){return x&&typeof x.id==='string'&&kinds.includes(x.kind)&&typeof x.label==='string'&&x.label.trim().length>0&&x.label.length<=100&&typeof x.parent==='string'&&x.parent.length<=100}
+try{const raw=localStorage.getItem(key);if(raw){const v=JSON.parse(raw);if(!Array.isArray(v)||!v.every(valid)||new Set(v.map(x=>x.id)).size!==v.length)throw Error('Invalid drafts');entries=v}}catch(e){writable=false;$('storageStatus').textContent='Existing local storage is unavailable or invalid. Changes are disabled to avoid overwriting it.'}
+function persist(next){if(!writable)return false;try{localStorage.setItem(key,JSON.stringify(next));entries=next;$('storageStatus').textContent='Draft saved in this browser.';return true}catch(e){$('storageStatus').textContent='Unable to save. Existing drafts were not changed.';return false}}
+function node(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function action(text,fn){const e=node('button',text,'action');e.type='button';e.disabled=!writable;e.addEventListener('click',fn);return e}
+function reset(){editing=null;$('draftForm').reset();$('save').textContent='Add draft';$('cancel').hidden=true}
+function render(){const box=$('drafts');box.replaceChildren();if(!entries.length){box.append(node('p','No configuration drafts yet.','muted'));return}for(const x of entries){const row=node('div','','listrow'),desc=node('div',''),buttons=node('div','','actions');desc.append(node('strong',x.label),node('div',x.kind+(x.parent?' · '+x.parent:''),'muted'));buttons.append(action('Edit',()=>{editing=x.id;$('kind').value=x.kind;$('label').value=x.label;$('parent').value=x.parent;$('save').textContent='Save draft';$('cancel').hidden=false;$('label').focus()}),action('Delete',()=>{if(confirm('Delete this local draft?')&&persist(entries.filter(y=>y.id!==x.id))){if(editing===x.id)reset();render()}}));row.append(desc,buttons);box.append(row)}}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==b.dataset.view)}));
+$('search').addEventListener('input',()=>{const q=$('search').value.trim().toLowerCase();let n=0;document.querySelectorAll('#workspaceCards .card').forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(q);if(!a.hidden)n++});$('noResults').hidden=n!==0});
+$('draftForm').addEventListener('submit',e=>{e.preventDefault();const label=$('label').value.trim(),parent=$('parent').value.trim(),kind=$('kind').value;if(!label||!kinds.includes(kind))return;if(editing&&!entries.some(x=>x.id===editing))return;const id=editing||(globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));const entry={id,kind,label,parent};if(!valid(entry))return;const next=editing?entries.map(x=>x.id===editing?entry:x):[...entries,entry];if(persist(next)){reset();render()}});
+$('cancel').addEventListener('click',reset);
+$('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,scope:'local-planning-only',drafts:entries},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='reports-configuration-drafts.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('save').disabled=!writable;render();
+})();
+</script>
+</body>
+</html>
