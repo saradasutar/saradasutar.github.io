@@ -42,7 +42,7 @@
 
   <link rel="dns-prefetch" href="//script.googleusercontent.com">
 
-  <link rel="preload" href="portal-v1767.js?v=17757" as="script">
+  <link rel="preload" href="portal-v1767.js?v=22.0.0" as="script">
 
   <link rel="preload" href="sticky-v1767.js?v=17757" as="script">
 
@@ -5870,18 +5870,69 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 .adgb-8cpc-panel .adgb8cpc-hidden-record{display:none!important}
 .adgb-8cpc-footnote{display:block;margin-top:12px;color:#607b90;font-size:10px}
 @media(max-width:760px){.adgb-8cpc-panel{padding:12px}.adgb-8cpc-quality{grid-template-columns:repeat(2,minmax(0,1fr))}.adgb-8cpc-panel .compiled-readonly-record .groups,.adgb-8cpc-panel .compiled-readonly-record .fields{grid-template-columns:1fr}.adgb-8cpc-panel .compiled-annexure>summary{align-items:flex-start;flex-direction:column}.adgb-8cpc-toolbar input{max-width:none;width:100%}}
-@media print{body *{visibility:hidden!important}.adgb-8cpc-panel,.adgb-8cpc-panel *{visibility:visible!important}.adgb-8cpc-panel{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0;box-shadow:none}.adgb-8cpc-actions,.adgb-8cpc-toolbar,.adgb-8cpc-footnote{display:none!important}.adgb-8cpc-panel .compiled-annexure{break-inside:auto}.adgb-8cpc-panel .compiled-readonly-record,.adgb-8cpc-panel .compiled-readonly-record .groups details{break-inside:avoid}}
+@media print{body.adgb-cpc-print-mode *{visibility:hidden!important}body.adgb-cpc-print-mode .adgb-8cpc-panel,body.adgb-cpc-print-mode .adgb-8cpc-panel *{visibility:visible!important}body.adgb-cpc-print-mode .adgb-8cpc-panel{display:block!important;position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0;box-shadow:none;page:adgbCpcReturn}body.adgb-cpc-print-mode .adgb-8cpc-actions,body.adgb-cpc-print-mode .adgb-8cpc-toolbar,body.adgb-cpc-print-mode .adgb-8cpc-footnote{display:none!important}.adgb-8cpc-panel .compiled-annexure{break-inside:auto}.adgb-8cpc-panel .compiled-readonly-record,.adgb-8cpc-panel .compiled-readonly-record .groups details{break-inside:avoid}}
 \n
 .adgb8cpc-print-meta{margin:6px 0 10px;color:#607b90;font-size:11px}
 .adgb8cpc-signatures{display:none}
 @media print{
- @page{size:A4 portrait;margin:12mm}
+ @page adgbCpcReturn{size:A4 portrait;margin:12mm}
  .adgb8cpc-print-meta{display:block!important;margin:8px 0 12px;color:#333}
  .adgb8cpc-signatures{display:flex!important;justify-content:space-between;gap:24px;margin:36px 12px 18px;break-inside:avoid}
  .adgb8cpc-signatures div{width:30%;border-top:1px solid #333;padding-top:7px;text-align:center;font-size:11px;color:#222}
  .adgb-8cpc-panel .compiled-annexure>summary{break-after:avoid}
  .adgb-8cpc-panel .compiled-readonly-record .groups details{break-inside:avoid}
 }
+
+/* V17.7.108 — high-visibility, colour-coded primary navigation */
+.adgb-side-nav>.adgb-nav-item,
+.adgb-side-nav>.adgb-information-projects-nav{
+  min-height:47px;padding:10px 13px;border:1px solid transparent;border-left:4px solid transparent;
+  border-radius:11px;font-size:12px;font-weight:900;letter-spacing:.005em;
+  box-shadow:0 2px 7px rgba(0,0,0,.09);transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.adgb-side-nav>.adgb-nav-item:hover,
+.adgb-side-nav>.adgb-information-projects-nav:hover{transform:translateX(2px);box-shadow:0 5px 12px rgba(0,0,0,.16)}
+.adgb-side-nav>[data-adgb-nav="dashboard"]{background:linear-gradient(105deg,#e4f1ff,#d6e9ff);color:#123f79;border-left-color:#3185df;border-color:#b9d7f7}
+.adgb-side-nav>[data-adgb-nav="matrix"]{background:linear-gradient(105deg,#dff8f5,#c9f0e9);color:#075e58;border-left-color:#0d9b8b;border-color:#a9e2d9}
+.adgb-side-nav>[data-adgb-nav="actions"]{background:linear-gradient(105deg,#fff0e5,#ffe0cf);color:#93400f;border-left-color:#ed7a32;border-color:#f4c8a8}
+.adgb-side-nav>[data-adgb-nav="analytics"]{background:linear-gradient(105deg,#f0eaff,#e4d9ff);color:#56328d;border-left-color:#8b5bd6;border-color:#d3c2f5}
+.adgb-side-nav>[data-adgb-nav="pending"]{background:linear-gradient(105deg,#fff7d9,#ffedb5);color:#795300;border-left-color:#e2a900;border-color:#f0dda0}
+.adgb-side-nav>[data-adgb-nav="importantLinks"]{background:linear-gradient(105deg,#e3f8e9,#cef0d9);color:#176238;border-left-color:#32a45a;border-color:#b8e5c5}
+.adgb-side-nav>.adgb-information-projects-nav{background:linear-gradient(105deg,#e1f4ff,#cceaff);color:#07547d;border-left-color:#1499c8;border-color:#b3def2}
+.adgb-side-nav>.adgb-nav-item.active,
+.adgb-side-nav>.adgb-information-projects-nav:focus-visible{
+  color:#fff!important;border-color:rgba(255,255,255,.48)!important;
+  box-shadow:0 5px 14px rgba(6,30,65,.25),inset 0 1px 0 rgba(255,255,255,.22);
+  transform:translateX(2px);
+}
+.adgb-side-nav>[data-adgb-nav="dashboard"].active{background:linear-gradient(110deg,#1769bd,#328fe0)!important}
+.adgb-side-nav>[data-adgb-nav="matrix"].active{background:linear-gradient(110deg,#087c78,#12a99a)!important}
+.adgb-side-nav>[data-adgb-nav="actions"].active{background:linear-gradient(110deg,#c95720,#f08a42)!important}
+.adgb-side-nav>[data-adgb-nav="analytics"].active{background:linear-gradient(110deg,#6540a8,#9266dc)!important}
+.adgb-side-nav>[data-adgb-nav="pending"].active{background:linear-gradient(110deg,#a87500,#d9a51b)!important}
+.adgb-side-nav>[data-adgb-nav="importantLinks"].active{background:linear-gradient(110deg,#197443,#35a967)!important}
+.adgb-side-nav>.adgb-information-projects-nav:focus-visible{background:linear-gradient(110deg,#08749d,#1b9cc9)!important}
+.adgb-side-nav .adgb-nav-more{min-height:43px;border:1px solid #6d91b5;background:linear-gradient(100deg,#244f7c,#315f8b);color:#fff;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.adgb-side-nav .adgb-nav-more:hover,.adgb-side-nav .adgb-nav-more[aria-expanded="true"]{background:linear-gradient(100deg,#386fa5,#4a83b6);border-color:#a9d6f3}
+.adgb-advanced-nav .adgb-nav-item{background:rgba(226,239,255,.10);border-color:rgba(191,218,245,.22);border-left:3px solid #83b8e6}
+.adgb-advanced-nav .adgb-nav-item:hover{background:linear-gradient(100deg,#dceeff,#e8e0ff);color:#153f70}
+.adgb-advanced-nav .adgb-nav-item.active{background:linear-gradient(100deg,#315fa4,#7050b4);color:#fff;border-color:#a9c8f0}
+.adgb-cycle-tab{min-height:39px;padding:7px 15px;border-radius:10px;font-size:12px;font-weight:950;box-shadow:0 2px 7px rgba(28,55,100,.10);transition:transform .16s ease,box-shadow .16s ease}
+.adgb-cycle-tab[data-adgb-nav="matrix"]{background:linear-gradient(105deg,#e1f5ff,#ccecff);color:#15517f;border:1px solid #9ccbe9}
+.adgb-cycle-tab[data-adgb-nav="subjects"]{background:linear-gradient(105deg,#fff1d6,#ffe2a6);color:#79500b;border:1px solid #edca7e}
+.adgb-cycle-tab[data-adgb-nav="matrix"].active{background:linear-gradient(110deg,#1769bd,#328fe0);color:#fff;border-color:#1769bd}
+.adgb-cycle-tab[data-adgb-nav="subjects"].active{background:linear-gradient(110deg,#b8750b,#e3a52c);color:#fff;border-color:#b8750b}
+.adgb-cycle-tab:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(28,55,100,.17)}
+.adgb-nav-item:focus-visible,.adgb-cycle-tab:focus-visible,.adgb-nav-more:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@media(max-width:760px){
+  .adgb-side-nav>.adgb-nav-item,.adgb-side-nav>.adgb-information-projects-nav{min-height:43px;padding:8px 12px;font-size:11px;flex:none}
+  .adgb-side-nav{padding:3px 1px 6px;scroll-snap-type:x proximity}
+  .adgb-side-nav>.adgb-nav-item,.adgb-side-nav>.adgb-information-projects-nav{scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){
+  .adgb-side-nav>.adgb-nav-item,.adgb-side-nav>.adgb-information-projects-nav,.adgb-cycle-tab{transition:none}
+}
+
 </style>
 
 
@@ -5926,53 +5977,53 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
   </script>
 
-<style id="adgb-report-compact-v36">
-/* V36.1 – regular reports density, scoped to the existing ADG(B) portal. */
-@media screen {
-.header-inner{padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}
-.adgb-shell main.page{padding-top:8px!important}
-.adgb-shell .cycle-bar{min-height:0!important;padding:6px 10px!important;margin-bottom:7px!important;gap:8px!important;box-shadow:0 2px 6px #17365d0a}
-.adgb-shell .cycle-main,.adgb-shell .cycle-side{gap:7px!important;min-width:0}
-.adgb-shell #cycleName{min-height:30px!important;max-width:none!important;padding:4px 8px!important;font-size:13px!important;line-height:1.25!important}
-.adgb-shell .cycle-label{font-size:12px!important}
-.adgb-shell .cycle-side .system-line{font-size:12px!important;line-height:1.3}
-.adgb-shell .cycle-bar button,.adgb-header-actions button{min-height:32px!important;padding:5px 10px!important;font-size:12px!important;line-height:1.25!important}
-#adgbNoticeStrip.adgb-two-lane-strip{margin-top:0!important;margin-bottom:6px!important;height:48px!important;min-height:48px!important;padding-block:2px!important}
-#adgbNoticeStrip.adgb-two-lane-strip.adgb-single-active-lane{height:30px!important;min-height:30px!important}
-#adgbNoticeStrip.adgb-two-lane-strip.adgb-single-active-lane>.adgb-notice-window.adgb-notice-lanes{grid-template-rows:22px!important;height:22px!important;min-height:22px!important}
-#adgbNoticeStrip.adgb-two-lane-strip .adgb-notice-lane[hidden],#adgbNoticeStrip[hidden]{display:none!important}
-#adgbNoticeStrip .adgb-notice-track:not(.adgb-notice-static){animation-name:adgbNoticeContinuous!important}
+<link rel="stylesheet" href="portal-ux-v201.css?v=20.1.0">
+<link rel="stylesheet" href="portal-clean-v22.css?v=22.0.1">
+<link rel="stylesheet" href="portal-intelligent-v23.css?v=23.0.1">
+<link rel="stylesheet" href="portal-mobile-v24.css?v=24.0.0">
+<link rel="stylesheet" href="portal-focus-v25.css?v=25.1.0">
+<style id="adgb-report-density-v36">
+/* Reporting-first density: loaded after all five existing UX stylesheets. */
+@media screen{
+#adgbNoticeStrip[hidden],#adgbNoticeStrip .adgb-notice-lane[hidden]{display:none!important}
+body.v22-home #adgbNoticeStrip.adgb-two-lane-strip{height:46px!important;min-height:46px!important;margin:0 0 6px!important;padding-block:2px!important}
+body.v22-home #adgbNoticeStrip.adgb-single-active-lane{height:30px!important;min-height:30px!important}
+body.v22-home #adgbNoticeStrip.adgb-single-active-lane>.adgb-notice-window.adgb-notice-lanes{grid-template-rows:22px!important;height:22px!important;min-height:22px!important}
 #adgbNoticeStrip .adgb-notice-track.paused{animation-play-state:paused!important}
 #adgbNoticeStrip .adgb-notice-track.adgb-notice-static{animation:none!important;transform:none!important}
-#connectionNotice:not(.hidden){padding:6px 10px!important;margin:0 0 6px!important;min-height:0!important;font-size:12px!important;line-height:1.35}
-#connectionNotice button{padding:4px 8px!important;min-height:28px!important;font-size:12px!important}
-.adgb-shell .adgb-primary-column .stats-grid{gap:8px!important;margin-bottom:8px!important}
-.adgb-shell .adgb-primary-column .stat-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:3px!important;align-content:center!important;min-height:72px!important;height:auto!important;padding:8px 11px!important;border-radius:10px!important;box-shadow:none!important}
-.adgb-shell .adgb-primary-column .stat-icon{display:none!important}
-.adgb-shell .adgb-primary-column .stat-label{grid-column:1!important;grid-row:1!important;font-size:12px!important;margin:0!important;line-height:1.3!important;white-space:normal!important}
-.adgb-shell .adgb-primary-column .stat-value{grid-column:1!important;grid-row:2!important;font-size:clamp(23px,2vw,30px)!important;line-height:1.05!important;margin:0!important}
-.adgb-shell .adgb-primary-column .stat-note{display:none!important}
-.adgb-shell .adgb-primary-column .mini-progress{grid-column:1!important;grid-row:3!important;height:4px!important;margin:2px 0 0!important}
-.adgb-shell .adgb-primary-column .matrix-top{min-height:0!important;padding:8px 12px!important;gap:6px!important}
-.adgb-shell .adgb-primary-column .matrix-top h2{margin:2px 0!important;line-height:1.2!important}
-.adgb-shell .adgb-primary-column .matrix-top p{margin:2px 0!important;font-size:12px!important}
+body.v22-home.v22-home #v22DataMessage:not([hidden]),body.v22-home.v22-home #connectionNotice:not(.hidden){padding:5px 9px!important;min-height:0!important;margin:0 0 6px!important;font-size:12px!important;line-height:1.4!important}
 }
-@media screen and (min-width:1050px){
-.adgb-shell #cycleName{white-space:nowrap!important}
-.adgb-shell .cycle-main{flex-wrap:nowrap!important}
+@media screen and (min-width:761px){
+body.v22-home.v22-home>header .header-inner{min-height:0!important;padding-block:6px!important;gap:9px!important}
+body.v22-home.v22-home .brand-copy strong{font-size:clamp(17px,1.65vw,23px)!important;line-height:1.15!important}
+body.v22-home.v22-home .brand-copy small{font-size:11px!important;line-height:1.2!important}
+body.v22-home.v22-home .adgb-shell>.page{padding-top:8px!important;padding-bottom:14px!important}
+body.v22-home.v22-home .ux21-shortcuts{gap:6px!important;margin:0 0 6px!important;padding:0!important;min-height:0!important}
+body.v22-home.v22-home .v22-page-title{flex:1 1 150px!important;min-width:0}
+body.v22-home.v22-home .v22-page-title h1{font-size:22px!important;line-height:1.15!important;margin:0!important}
+body.v22-home.v22-home .v22-page-title p{display:none!important}
+body.v22-home.v22-home .ux21-shortcuts button{min-height:30px!important;padding:4px 9px!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap}
+body.v22-home.v22-home .cycle-bar{gap:6px!important;min-height:0!important;padding:5px 9px!important;margin:0 0 6px!important;border-radius:8px!important}
+body.v22-home.v22-home .cycle-main{gap:6px!important;flex:0 1 auto!important;min-width:0}
+body.v22-home.v22-home #cycleName{max-width:none!important;min-height:0!important;padding:3px 7px!important;font-size:13px!important;line-height:1.25!important;border:0!important;background:transparent!important}
+body.v22-home.v22-home .cycle-label{font-size:11px!important;white-space:nowrap}
+body.v22-home.v22-home .cycle-side{gap:7px!important}
+body.v22-home.v22-home .cycle-side .system-line{font-size:11px!important}
+body.v22-home.v22-home .cycle-side .refresh-button{min-height:30px!important;padding:4px 9px!important;font-size:12px!important}
+body.v22-home.v22-home .portal-tabs{min-height:0!important;margin:0 0 6px!important;gap:4px!important}
+body.v22-home.v22-home .portal-tabs .portal-tab{min-height:28px!important;padding:4px 10px!important;font-size:12px!important;line-height:1.2!important}
+body.v22-home.v22-home .adgb-primary-column .stats-grid:not(.hidden){gap:7px!important;margin:0 0 7px!important}
+body.v22-home.v22-home .adgb-primary-column .stats-grid .stat-card{min-height:60px!important;padding:6px 10px!important;gap:2px!important;border-radius:8px!important}
+body.v22-home.v22-home .stats-grid .stat-label{font-size:11px!important;line-height:1.2!important;margin:0!important}
+body.v22-home.v22-home .stats-grid .stat-value{font-size:25px!important;line-height:1.05!important;margin:0!important}
+body.v22-home.v22-home .stats-grid .mini-progress{height:3px!important;margin:2px 0 0!important}
+body.v22-home.v22-home .matrix-section .matrix-top{min-height:0!important;padding:7px 10px!important;gap:6px!important}
+body.v22-home.v22-home .matrix-top h2{font-size:18px!important;margin:0!important;line-height:1.25!important}
+body.v22-home.v22-home .matrix-heading-copy p{font-size:11px!important;margin:2px 0 0!important}
 }
-@media screen and (max-width:760px){
-.adgb-shell .cycle-bar{padding:6px 8px!important;flex-wrap:wrap!important}
-.adgb-shell .cycle-main,.adgb-shell .cycle-side{flex-wrap:wrap!important}
-.adgb-shell #cycleName{white-space:normal!important}
-.adgb-shell .adgb-primary-column .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-.adgb-shell .adgb-primary-column .stat-card{min-height:60px!important;padding:7px 8px!important}
-.adgb-shell .adgb-primary-column .stat-value{font-size:24px!important}
-.adgb-shell .adgb-primary-column .stat-label{font-size:11px!important}
-}
-@media screen and (max-width:350px){.adgb-shell .adgb-primary-column .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media screen and (min-width:1250px){body.v22-home.v22-home #cycleName{white-space:nowrap!important}}
 @media screen and (prefers-reduced-motion:reduce){
-#adgbNoticeStrip .adgb-notice-track{animation:none!important;transform:none!important}
+#adgbNoticeStrip.adgb-two-lane-strip .adgb-notice-track{animation:none!important;transform:none!important}
 #adgbNoticeStrip .adgb-notice-lane{overflow-x:auto!important}
 }
 </style>
@@ -5980,13 +6031,14 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
 
 
-<body>
+<body class="adgb-ux21 ux21-home v22-home v22-unverified">
 
   <div class="top-stripe" aria-hidden="true"></div>
 
 
 
-  <header>
+  <a class="v251-skip-link" href="#top">Skip to reporting workspace</a>
+<header>
 
     <div class="header-inner">
 
@@ -5996,7 +6048,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         <span class="brand-copy">
 
-          <strong>ADG(B) Report Submission Portal</strong>
+          <strong><span class="v25-desktop-brand">ADG(B) Report Submission Portal</span><span class="v25-mobile-only">ADG(B) Reports</span></strong>
 
           <small>O/o Additional Director General (B), CPWD, Bengaluru</small>
 
@@ -6027,22 +6079,28 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
     <aside class="adgb-sidebar" aria-label="Portal sections">
 
       <nav class="adgb-side-nav" aria-label="Main navigation">
+<a class="v22-workspace-label" href="../../">ADG Bengaluru<small>CPWD · Organisation directory ↗</small></a>
+<div class="v22-nav-caption" aria-hidden="true">REPORTING</div>
 
-        <button type="button" class="adgb-nav-item active" data-adgb-nav="dashboard">⌂ <span>Dashboard</span></button>
+        <button type="button" class="adgb-nav-item" data-adgb-nav="dashboard">⌂ <span>Overview</span></button>
 
-        <button type="button" class="adgb-nav-item" data-adgb-nav="matrix">▤ <span>Reports Matrix</span></button>
+        <button type="button" class="adgb-nav-item active" data-adgb-nav="matrix">▤ <span>Regular reports</span></button>
 
         <button type="button" class="adgb-nav-item" data-adgb-nav="actions">⚑ <span>Action Required</span></button>
 
         <button type="button" class="adgb-nav-item" data-adgb-nav="analytics">▥ <span>Office Analytics</span></button>
 
         <button type="button" class="adgb-nav-item" data-adgb-nav="pending">◷ <span>Pending Reports</span></button>
-        <button type="button" class="adgb-nav-item adgb-important-links-nav" data-adgb-nav="importantLinks">🔗 <span>Important Links</span></button>
+        <div class="v22-nav-caption" aria-hidden="true">WORKSPACES</div>
+<a class="adgb-nav-item v22-nav-link" href="./8cpc.html">▦ <span>8th CPC returns</span></a>
+<a class="adgb-nav-item v22-nav-link" href="./8cpc.html?view=projects">▦ <span>Project centre</span></a>
+<button type="button" class="adgb-nav-item adgb-important-links-nav" data-adgb-nav="importantLinks">🔗 <span>Important Links</span></button>
 <a class="adgb-nav-item adgb-information-projects-nav" href="./information-projects.html" title="Information Collection Projects" style="text-decoration:none">▦ <span>Information Projects</span></a>
 
         
 
-        <button type="button" id="adgbMoreTools" class="adgb-nav-more" aria-expanded="false" aria-controls="adgbAdvancedNav">＋ More tools <span aria-hidden="true">⌄</span></button>
+        <div class="v22-nav-caption" aria-hidden="true">MANAGEMENT &amp; TOOLS</div>
+<button type="button" id="adgbMoreTools" class="adgb-nav-more" aria-expanded="false" aria-controls="adgbAdvancedNav">＋ More tools <span aria-hidden="true">⌄</span></button>
 
         <div id="adgbAdvancedNav" class="adgb-advanced-nav" hidden>
 
@@ -6066,11 +6124,12 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
       </nav>
 
+      <div class="v22-bottom-links"><a href="../../">← All organisations</a><a href="./reporting-guide-v20.html">Help &amp; user guide ↗</a></div>
       <div class="adgb-sidebar-foot"><span class="adgb-sidebar-dot"></span><strong>Portal status</strong><small id="adgbSidebarStatus">Connecting…</small></div>
 
     </aside>
 
-    <main class="page" id="top">
+    <main class="page" id="top" tabindex="-1">
       <section id="adgbImportantLinksPanel" class="adgb-important-links-panel" hidden aria-labelledby="adgbImportantLinksTitle">
         <div class="adgb-il-hero">
           <div class="adgb-il-hero-icon">↗</div>
@@ -6122,11 +6181,14 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
 
 
-    <section class="cycle-bar" aria-label="Current reporting cycle">
+    <div class="ux21-shortcuts" aria-label="Workspace controls"><div class="v22-page-title"><h1>Regular reports</h1><p>Monitor and manage office submissions.</p></div><button type="button" class="ux21-wide-button" data-ux21-wide aria-pressed="false">Hide sidebar</button><button type="button" data-ux21-launch aria-label="Find a section, report or workspace"><span class="v24-desktop-only">Find a section <kbd>Ctrl K</kbd></span><span class="v24-mobile-only">☰ Menu</span></button><button type="button" data-v22-settings>Preferences</button><button type="button" id="v24ToolsToggle" aria-expanded="false" aria-controls="v24WorkspaceTools">Tools ▾</button></div>
+<dialog id="v22Preferences" class="v22-settings" aria-labelledby="v22PrefTitle"><h2 id="v22PrefTitle">Appearance &amp; preferences</h2><p>Light theme · Regular reports home</p><label>Display density<select id="v22Density"><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select></label><label>Sidebar<select id="v22Sidebar"><option value="expanded">Expanded</option><option value="collapsed">Collapsed</option></select></label><label><input type="checkbox" id="v22Remember"> Remember report type and status filters on this browser</label><button type="button" id="v22SavePreferences">Save preferences</button> <button type="button" id="v22ResetPreferences">Reset defaults</button><form method="dialog"><button type="submit">Close</button></form></dialog>
+<div id="v22DataMessage" class="v22-stale-message" role="status">Connecting to the reporting service. Figures will appear after verification.</div>
+<section class="cycle-bar" aria-label="Current reporting cycle">
 
       <div class="cycle-main">
 
-        <span class="cycle-label">Reporting cycle</span>
+        <span class="cycle-label">Reporting period</span>
 
         <strong id="cycleName">Current month</strong>
 
@@ -6182,7 +6244,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         <span class="stat-icon" aria-hidden="true">▤</span><span class="stat-label">Total reports</span>
 
-        <strong class="stat-value" id="totalCount">0</strong>
+        <strong class="stat-value" id="totalCount">—</strong>
 
         <small class="stat-note" id="totalNote">Across all offices</small>
 
@@ -6192,7 +6254,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         <span class="stat-icon" aria-hidden="true">✓</span><span class="stat-label">Submitted</span>
 
-        <strong class="stat-value" id="completeCount">0</strong>
+        <strong class="stat-value" id="completeCount">—</strong>
 
         <small class="stat-note">Reports received</small>
 
@@ -6202,7 +6264,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         <span class="stat-icon" aria-hidden="true">◷</span><span class="stat-label">Pending</span>
 
-        <strong class="stat-value" id="awaitingCount">0</strong>
+        <strong class="stat-value" id="awaitingCount">—</strong>
 
         <small class="stat-note">Awaiting upload</small>
 
@@ -6212,7 +6274,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         <span class="stat-icon" aria-hidden="true">▣</span><span class="stat-label">Due today</span>
 
-        <strong class="stat-value" id="adgbDueTodayCount">0</strong>
+        <strong class="stat-value" id="adgbDueTodayCount">—</strong>
 
         <small class="stat-note">Subjects with today's deadline</small>
 
@@ -6222,7 +6284,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         <span class="stat-icon" aria-hidden="true">▥</span><span class="stat-label">Completion</span>
 
-        <strong class="stat-value" id="progressPercent">0%</strong>
+        <strong class="stat-value" id="progressPercent">—</strong>
 
         <div class="mini-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
 
@@ -6298,7 +6360,8 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
 
 
-        <div class="matrix-tools">
+        <div class="v25-mobile-only v25-report-tools"><strong>Reports</strong><button type="button" id="v25FilterToggle" aria-expanded="false" aria-controls="v25FilterArea">Filters</button></div>
+<div class="matrix-tools" id="v25FilterArea">
 
           <div class="filter-buttons">
 
@@ -6317,6 +6380,9 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
             <button type="button" data-adgb-kind="MONTHLY" aria-pressed="false">Monthly</button>
 
             <button type="button" data-adgb-kind="QUARTERLY" aria-pressed="false">Quarterly</button>
+
+            <button type="button" data-adgb-kind="HALF_YEARLY" aria-pressed="false" title="Existing half-yearly or semi-annual report records">Half-yearly</button>
+            <button type="button" data-adgb-kind="ANNUAL" aria-pressed="false" title="Annual report records currently returned by the server, including legacy reports named Annual or Yearly">Annual</button>
 
             <button type="button" data-adgb-kind="FORTNIGHTLY" aria-pressed="false">Fortnightly</button>
 
@@ -6354,6 +6420,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
 
 
+        <button type="button" id="v22ClearFilters" class="v22-control">Clear filters</button>
         <div class="result-count" id="resultCount">Loading report subjects…</div><p class="adgb-matrix-scroll-hint" id="adgbMatrixScrollHint">All five office columns are available. Use ‹ › above or scroll the table sideways to view them.</p>
 
         <div id="matrixContent"><div class="matrix-loading">Loading report subjects…</div></div>
@@ -6363,7 +6430,8 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
       </div>
 
 
-    <section id="adgb8cpcConsolidated" class="adgb-8cpc-panel" aria-labelledby="adgb8cpcTitle">
+    <details class="v22-details" id="v22CpcDetails" data-portal-report-section="1"><summary>8th CPC consolidated return <small>Open when needed · secure compilation</small></summary>
+<section id="adgb8cpcConsolidated" class="adgb-8cpc-panel" aria-labelledby="adgb8cpcTitle">
       <div class="adgb-8cpc-head">
         <div><span class="panel-kicker">SPECIAL REPORT · INTEGRATED MASTER RETURN</span>
           <h2 id="adgb8cpcTitle">8th Central Pay Commission — ADG(B) Consolidated Return</h2>
@@ -6388,17 +6456,20 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
       <div class="adgb8cpc-signatures" aria-label="Official verification and approval signatures"><div>Prepared by</div><div>Checked by</div><div>Approved by</div></div>
       <small class="adgb-8cpc-footnote">Read-only consolidated view. Individual office sections are intentionally not repeated. Source submissions remain unchanged; data-quality flags identify items for review and never alter submitted values.</small>
     </section>
-\n\n    <!-- PG/RTI monitoring removed from portal UI intentionally; backend registers, Drive PDFs and existing data are unchanged. -->
+\n\n    </details>
+    <!-- PG/RTI monitoring removed from portal UI intentionally; backend registers, Drive PDFs and existing data are unchanged. -->
 
-    <section class="adgb-office-overview" aria-label="Sub-office submission status after report submission matrix">
+    <details class="v22-details" id="v22OfficeProgress" data-portal-report-section="1"><summary>Office-wise progress</summary>
+<section class="adgb-office-overview" aria-label="Sub-office submission status after report submission matrix">
 
       <div id="adgbOfficePanelMount"></div>
 
-    </section>
+    </section></details>
 
       </div>
 
-      <aside class="adgb-right-panel" aria-label="Reporting tools">
+      <details class="v22-details" id="v22Activity" data-portal-report-section="1"><summary>Timeline, recent submissions &amp; reporting tools</summary>
+<aside class="adgb-right-panel" aria-label="Reporting tools">
 
         <section class="adgb-side-card adgb-timeline">
 
@@ -6434,7 +6505,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         </section>
 
-      </aside>
+      </aside></details>
 
       </div>
 
@@ -7055,7 +7126,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
     </div>
 
-    <span>Secure document submission portal · <b id="footerDate"></b> · <span id="footerBuild">Portal file build: 17.11.0</span></span>
+    <span>Secure document submission portal · <b id="footerDate"></b> · <span id="footerBuild">Portal file build: 26.0.0</span></span>
 
   </footer>
 
@@ -8031,50 +8102,34 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
 
 
+    function adgbStartupStep_(name,fn){try{fn();}catch(e){console.error('ADGB startup: '+name,e);}}
+    function adgbV22Data_(detail){window.dispatchEvent(new CustomEvent('adgb-v22-data',{detail}));}
     document.addEventListener('DOMContentLoaded',()=>{
-
-      bindEvents();
-
-      adgbPerfInit_();
-
-      adgbOverviewInit_();
-
-      adgbInitLayout();
-
-      adgbInitInsights();
-      adgbImportantLinksInit_();
-
-      adgbInitArchive();
-
-      adgbAlignPreviewLayout();
-
-      adgbInitPremiumControls();
-
-      loadRecentStatusWrites();
-
-      const now=new Date();
-
-      $('#footerDate').textContent=new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(now);
-
-      $('#cycleName').textContent=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric'}).format(now)+' submission cycle';
-
-      if($('#newOneTimeCycle'))$('#newOneTimeCycle').value=now.toISOString().slice(0,7);
-
-      syncNewSubjectScheduleFields();
-
-      syncNewSubjectTimeBoundField();
-
-      initialiseAutomaticDateRollover();
-
-      initialiseAutomaticSelfHeal();
-
-      loadPortal();
-
+      adgbStartupStep_('core events',bindEvents);
+      adgbStartupStep_('navigation',adgbInitLayout);
+      adgbStartupStep_('report filters',adgbInitPremiumControls);
+      adgbStartupStep_('diagnostics',adgbPerfInit_);
+      adgbStartupStep_('overview',adgbOverviewInit_);
+      adgbStartupStep_('insights',adgbInitInsights);
+      adgbStartupStep_('important links',adgbImportantLinksInit_);
+      adgbStartupStep_('archive',adgbInitArchive);
+      adgbStartupStep_('layout',adgbAlignPreviewLayout);
+      adgbStartupStep_('recent status',loadRecentStatusWrites);
+      adgbStartupStep_('cycle date',()=>{
+        const now=new Date();
+        $('#footerDate').textContent=new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(now);
+        $('#cycleName').textContent=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(now)+' submission cycle';
+        if($('#newOneTimeCycle'))$('#newOneTimeCycle').value=now.toISOString().slice(0,7);
+        syncNewSubjectScheduleFields();syncNewSubjectTimeBoundField();
+      });
+      adgbStartupStep_('date rollover',initialiseAutomaticDateRollover);
+      adgbStartupStep_('self heal',initialiseAutomaticSelfHeal);
+      void loadPortal().catch(e=>{
+        console.error('ADGB report startup failed',e);
+        adgbV22Data_({verified:false,retained:false});
+        setNotice('Report startup could not finish. Use Retry connection.',true);
+      });
     });
-
-
-
-
 
     let portalDateKey='';
 
@@ -8835,6 +8890,8 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
     async function adgbLoadPortalInternal_(forceFresh=false){
 
       const perfStart=performance.now();let perfSuccess=false;
+      const retainedBeforeLoad=state.connected===true;
+      adgbV22Data_({loading:true,retained:retainedBeforeLoad});
 
       setNotice('',false);
 
@@ -8859,6 +8916,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
         renderAll();
 
         setNotice('Portal setup is incomplete: Apps Script URL is not configured.',true);
+        adgbV22Data_({verified:false,retained:false});
 
         if(refresh)setBusy(refresh,false,'↻ Refresh');
 
@@ -9000,7 +9058,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
           if(data.backendVersion&&$('#footerBuild')){
 
-            $('#footerBuild').textContent='Portal file build: 17.10.0 · Live backend: v'+data.backendVersion;
+            $('#footerBuild').textContent='Portal file build: 26.0.0 · Live backend: v'+data.backendVersion;
 
           }
 
@@ -9009,6 +9067,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
           if(data.cycleName&&$('#cycleName'))$('#cycleName').textContent=String(data.cycleName);
 
           renderAll(data.lastUpdated);
+          adgbV22Data_({verified:true,retained:false});
 
         }else{
 
@@ -9050,12 +9109,18 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
           renderAll();
 
-          setNotice('Could not refresh the report database. The last confirmed dashboard state is being retained.',true);
+          setNotice(hadLiveState?'Could not refresh the report database. The last confirmed dashboard state is being retained.':'Could not connect to the report database. No live records have been verified.',true);
+          adgbV22Data_({verified:false,retained:hadLiveState});
 
           if(!hadLiveState)showToast(error.message||'Connection failed.','error');
 
         }
 
+      }catch(error){
+        console.error('ADGB report rendering failed',error);
+        state.connected=retainedBeforeLoad;perfSuccess=false;
+        adgbV22Data_({verified:false,retained:retainedBeforeLoad});
+        setNotice('Report loading or rendering could not finish. Use Retry connection.',true);
       }finally{
 
         adgbPerfData_.samples.push({durationMs:Math.round(performance.now()-perfStart),ok:perfSuccess});
@@ -12603,7 +12668,6 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
       const safeColour=/^#[0-9a-fA-F]{6}$/.test(colour)&&adgbNoticeContrast_(colour,background)>=4.5?colour:(adgbNoticeContrast_('#ffffff',background)>=4.5?'#ffffff':'#111827');
 
 
-      // A link-only lane is still a visible notice lane.
       const populated=lanes.map((messages,index)=>messages.length>0||noticeLinks[index].length>0);
       strip.hidden=!populated.some(Boolean);
       strip.classList.toggle('adgb-single-active-lane',populated.filter(Boolean).length===1);
@@ -12612,7 +12676,10 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
         track.style.color=safeColour;
         track.style.fontSize=Math.max(12,Math.min(24,size))+'px';
         track.style.fontWeight=weight===700?'700':'900';
-        track.classList.toggle('adgb-notice-static',laneModes[index]==='static');
+        const isStatic=laneModes[index]==='static';
+        track.classList.toggle('adgb-notice-static',isStatic);
+        track.style.width=isStatic?'100%':'max-content';
+        track.style.whiteSpace=isStatic?'normal':'';
       });
 
       if(strip.hidden){track1.replaceChildren();track2.replaceChildren();adgbNoticeLastRenderedKey_='';return;}
@@ -14431,7 +14498,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 
         if(nav==='print'){const btn=document.getElementById('printPendingButton');if(btn&&!btn.classList.contains('hidden')){btn.click();return;}showToast('Print pending status is available to authorised administrators.','info');return;}
 
-        (nav==='dashboard'?document.getElementById('top'):document.getElementById('matrixTitle'))?.scrollIntoView({behavior:'smooth',block:'start'});
+        (nav==='dashboard'?document.getElementById('top'):matchMedia('(max-width:760px)').matches&&document.body.classList.contains('v25-ready')?document.getElementById('v25FilterToggle'):document.getElementById('matrixTitle'))?.scrollIntoView({behavior:'smooth',block:'start'});
 
       }));
 
@@ -14788,6 +14855,7 @@ body.adgb-important-links-active .adgb-side-nav [data-adgb-nav="importantLinks"]
 // V17.7.62: preview-aligned UI; keep existing backend/API unchanged.
 
 function adgbAlignPreviewLayout(){
+  if(document.body.classList.contains('v22-home'))return;
 
   const headerSide=document.querySelector('.cycle-side');
 
@@ -14813,7 +14881,26 @@ function adgbAlignPreviewLayout(){
 
     let adgbKindFilter='ALL',adgbShowAllRecent=false;
 
-    function adgbKindOf(subject){const k=String(subject?.reportKind||'MONTHLY').toUpperCase();return k==='QUARTERLY_ONLY'?'QUARTERLY':k;}
+    function adgbKindOf(subject){
+      const k=String(subject?.reportKind||'MONTHLY').trim().toUpperCase().replace(/[\s-]+/g,'_');
+      if(k==='QUARTERLY_ONLY')return 'QUARTERLY';
+      if(['HALF_YEARLY','HALFYEARLY','HALF_YEARLY_ONLY','HALFYEARLY_ONLY','SEMI_ANNUAL','SEMIANNUAL','HALF_YEAR'].includes(k))return 'HALF_YEARLY';
+      if(['ANNUAL','ANNUALLY','YEARLY','YEARLY_ONLY','ANNUAL_ONLY'].includes(k))return 'ANNUAL';
+      return k;
+    }
+
+    // Display classification only. Never change report IDs, recurrence or submission cycles.
+    // Legacy annual-named records remain visible under their original scheduled category too.
+    function adgbMatchesKind_(subject,filter){
+      if(filter==='ALL'||adgbKindOf(subject)===filter)return true;
+      if(!['ANNUAL','HALF_YEARLY'].includes(filter))return false;
+      const mode=String(subject?.recurrenceMode||'').trim().toUpperCase().replace(/[\s-]+/g,'_');
+      const title=String(subject?.baseName||subject?.name||'');
+      if(filter==='HALF_YEARLY')return ['HALF_YEARLY','HALFYEARLY','HALF_YEARLY_ONLY','HALFYEARLY_ONLY','SEMI_ANNUAL','SEMIANNUAL','HALF_YEAR'].includes(mode)||/\b(?:half[\s-]*yearly|semi[\s-]*annual)\b/i.test(title);
+      if(['ANNUAL','ANNUALLY','YEARLY','YEARLY_ONLY','ANNUAL_ONLY'].includes(mode))return true;
+      // Exclude half-yearly, semi-annual, biannual and similar non-annual labels.
+      return /(?:^|[^\w-])(?:annual|yearly)(?:\s|$|[,:;()])/i.test(title)&&!/\b(?:half[\s-]*yearly|semi[\s-]*annual|bi[\s-]*annual|bi[\s-]*yearly|biennial)\b/i.test(title);
+    }
 
     function adgbUpdateClock(){const el=document.getElementById('adgbClock');if(el)el.textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date())+' IST';}
 
@@ -14899,13 +14986,10 @@ function adgbAlignPreviewLayout(){
 
       updateSummary();
 
-      adgbRenderLivePanels();
-
-      adgbRefreshInsights();
-
-      adgbOverviewRender_();
-
-      renderAdminSubjects();
+      adgbStartupStep_('live panels',adgbRenderLivePanels);
+      adgbStartupStep_('insights refresh',adgbRefreshInsights);
+      adgbStartupStep_('overview refresh',adgbOverviewRender_);
+      adgbStartupStep_('subject administration',renderAdminSubjects);
 
       setSystemState(state.connected?'System ready':'Setup required',state.connected,lastUpdated);
 
@@ -14914,6 +14998,7 @@ function adgbAlignPreviewLayout(){
       if(state.connected&&adgbPerfData_.firstReadyMs===null)adgbPerfData_.firstReadyMs=Math.round(performance.now()-adgbPerfData_.started);
 
       adgbPerfShow_();
+      window.dispatchEvent(new CustomEvent('adgb-v23-render'));
 
     }
 
@@ -14945,7 +15030,7 @@ function adgbAlignPreviewLayout(){
 
       return state.subjects.filter(subject=>{
 
-        if(adgbKindFilter!=='ALL'&&adgbKindOf(subject)!==adgbKindFilter)return false;
+        if(!adgbMatchesKind_(subject,adgbKindFilter))return false;
 
         if(state.search&&!subject.name.toLowerCase().includes(state.search))return false;
 
@@ -14994,12 +15079,18 @@ function adgbAlignPreviewLayout(){
 
 
     function renderMatrix(){
+      if(document.body.classList.contains('v22-home')&&!state.connected){
+        $('#resultCount').textContent='Live report subjects not verified';
+        $('#matrixContent').innerHTML='<div class="matrix-loading">Connect to the reporting service to display current report subjects.</div>';
+        adgbUpdateMatrixScrollControls_();return;
+      }
 
       // Keep the current office-column position when filters or status updates repaint the matrix.
 
       const previousTable=$('#matrixContent .table-wrap');
 
       const previousScrollLeft=previousTable?.scrollLeft||0;
+      const expandedCards=new Set([...document.querySelectorAll('#matrixContent .v25-report-card[open]')].map(el=>el.dataset.reportId));
 
       const subjects=getVisibleSubjects();
 
@@ -15035,7 +15126,7 @@ function adgbAlignPreviewLayout(){
 
       if(!subjects.length){
 
-        $('#matrixContent').innerHTML='<div class="empty-result">No report subjects match the selected filters.</div>';
+        $('#matrixContent').innerHTML='<div class="empty-result">'+(adgbKindFilter==='ANNUAL'?'No annual-labelled report is available in the current reporting cycle and selected filters. Check Subjects or the historical archive for other periods.':'No report subjects match the selected filters.')+'</div>';
 
         adgbUpdateMatrixScrollControls_();
 
@@ -15074,30 +15165,15 @@ function adgbAlignPreviewLayout(){
 
 
       const cards=subjects.map((s,index)=>{
-
-        const disabled=s.submissionEnabled===false;
-
-        const urgent=s.urgent===true;
-
-        const overdue=isUrgentOverdue(s);
-
-        const timeBound=s.timeBound===true;
-
-        return '<article class="subject-card '+(disabled?'disabled-subject-card':'')+(urgent?' urgent-subject-card':'')+(overdue?' overdue-subject-card':'')+(timeBound?' time-bound-subject-card':'')+'"'+
-
-          (disabled?' aria-disabled="true"':'')+'><div class="subject-card-title"><span>'+
-
-          (urgent?'<span class="urgent-star" title="Marked urgent">★</span>':'')+
-
-          String(index+1).padStart(2,'0')+'</span><span class="subject-title-column"><h3>'+renderSubjectTitle(s)+'</h3>'+urgentDueDateChip(s)+timeBoundBadge(s)+'</span></div>'+
-
-          '<div class="office-list">'+offices.map(o=>renderMobileCell(s,o)).join('')+'</div>'+
-
-          (isAdmin?renderNoteCard(s):'')+'</article>';
-
+        const disabled=s.submissionEnabled===false,urgent=s.urgent===true,overdue=isUrgentOverdue(s),timeBound=s.timeBound===true;
+        const submitted=offices.reduce((n,o)=>n+(reportStatusFor(s,o)?.submitted?1:0),0);
+        const count=offices.length,progress=count?Math.round(submitted/count*100):0;
+        const open=expandedCards.has(String(s.id))||state.remarkEditingSubjectId===(s.masterId||s.id);
+        const status=submitted===count&&count?'Complete':disabled?'Closed':overdue?'Overdue':urgent?'Urgent':'Pending';
+        return '<details class="subject-card v25-report-card '+(disabled?'disabled-subject-card ':'')+(urgent?'urgent-subject-card ':'')+(overdue?'overdue-subject-card ':'')+(timeBound?'time-bound-subject-card':'')+'" data-report-id="'+escapeAttr(s.id)+'"'+(open?' open':'')+'>'+
+          '<summary class="v25-report-summary"><span class="v25-report-name">'+escapeHtml(s.name)+'</span><span class="v25-card-meta"><span>'+escapeHtml(adgbKindOf(s).replaceAll('_',' '))+' · '+escapeHtml(status)+'</span><strong>'+submitted+'/'+count+' submitted</strong></span><span class="v25-card-track" aria-hidden="true"><span style="width:'+progress+'%"></span></span></summary>'+
+          '<div class="v25-report-content"><div class="v25-expanded-title">'+renderSubjectTitle(s)+urgentDueDateChip(s)+timeBoundBadge(s)+'</div><div class="office-list">'+offices.map(o=>renderMobileCell(s,o)).join('')+'</div>'+(isAdmin?renderNoteCard(s):'')+'</div></details>';
       }).join('');
-
-
 
       $('#matrixContent').innerHTML=
 
@@ -15121,7 +15197,7 @@ function adgbAlignPreviewLayout(){
 
       if(state.remarkEditingSubjectId){
 
-        setTimeout(()=>document.querySelector('[data-remark-input="'+CSS.escape(state.remarkEditingSubjectId)+'"]')?.focus(),30);
+        setTimeout(()=>adgbVisibleRemarkControl_('data-remark-input',state.remarkEditingSubjectId)?.focus(),30);
 
       }
 
@@ -16047,11 +16123,16 @@ function adgbAlignPreviewLayout(){
 
 
 
+    function adgbVisibleRemarkControl_(attr,id){
+      const nodes=[...document.querySelectorAll('['+attr+'="'+CSS.escape(id)+'"]')];
+      return nodes.find(el=>el.getClientRects().length>0)||nodes[0];
+    }
+
     function updateRemarkCharCount(masterId){
 
-      const textarea=document.querySelector('[data-remark-input="'+CSS.escape(masterId)+'"]');
+      const textarea=adgbVisibleRemarkControl_('data-remark-input',masterId);
 
-      const counter=document.querySelector('[data-remark-count="'+CSS.escape(masterId)+'"]');
+      const counter=adgbVisibleRemarkControl_('data-remark-count',masterId);
 
       if(textarea&&counter)counter.textContent=String(textarea.value.length);
 
@@ -16061,9 +16142,9 @@ function adgbAlignPreviewLayout(){
 
     async function saveRemarkInline(masterId){
 
-      const textarea=document.querySelector('[data-remark-input="'+CSS.escape(masterId)+'"]');
+      const textarea=adgbVisibleRemarkControl_('data-remark-input',masterId);
 
-      const button=document.querySelector('[data-save-remark="'+CSS.escape(masterId)+'"]');
+      const button=adgbVisibleRemarkControl_('data-save-remark',masterId);
 
       if(!textarea)return;
 
@@ -16240,6 +16321,7 @@ function adgbAlignPreviewLayout(){
 
 
     function updateSummary(){
+      if(document.body.classList.contains('v22-home')&&!state.connected){for(const id of ['totalCount','completeCount','awaitingCount','adgbDueTodayCount','progressPercent']){const el=document.getElementById(id);if(el)el.textContent='—';}return;}
 
       const offices=state.officeFilter?state.offices.filter(o=>o.id===state.officeFilter):state.offices;
 
@@ -16939,58 +17021,7 @@ function adgbAlignPreviewLayout(){
 
       try{
 
-        viewer.document.write('<!doctype html><title>Opening report…</title><style>body{font-family:Arial;display:grid;place-items:center;min-height:90vh;color:#31576d;background:#eef4f6}
-/* V17.7.108 — high-visibility, colour-coded primary navigation */
-.adgb-side-nav>.adgb-nav-item,
-.adgb-side-nav>.adgb-information-projects-nav{
-  min-height:47px;padding:10px 13px;border:1px solid transparent;border-left:4px solid transparent;
-  border-radius:11px;font-size:12px;font-weight:900;letter-spacing:.005em;
-  box-shadow:0 2px 7px rgba(0,0,0,.09);transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
-}
-.adgb-side-nav>.adgb-nav-item:hover,
-.adgb-side-nav>.adgb-information-projects-nav:hover{transform:translateX(2px);box-shadow:0 5px 12px rgba(0,0,0,.16)}
-.adgb-side-nav>[data-adgb-nav="dashboard"]{background:linear-gradient(105deg,#e4f1ff,#d6e9ff);color:#123f79;border-left-color:#3185df;border-color:#b9d7f7}
-.adgb-side-nav>[data-adgb-nav="matrix"]{background:linear-gradient(105deg,#dff8f5,#c9f0e9);color:#075e58;border-left-color:#0d9b8b;border-color:#a9e2d9}
-.adgb-side-nav>[data-adgb-nav="actions"]{background:linear-gradient(105deg,#fff0e5,#ffe0cf);color:#93400f;border-left-color:#ed7a32;border-color:#f4c8a8}
-.adgb-side-nav>[data-adgb-nav="analytics"]{background:linear-gradient(105deg,#f0eaff,#e4d9ff);color:#56328d;border-left-color:#8b5bd6;border-color:#d3c2f5}
-.adgb-side-nav>[data-adgb-nav="pending"]{background:linear-gradient(105deg,#fff7d9,#ffedb5);color:#795300;border-left-color:#e2a900;border-color:#f0dda0}
-.adgb-side-nav>[data-adgb-nav="importantLinks"]{background:linear-gradient(105deg,#e3f8e9,#cef0d9);color:#176238;border-left-color:#32a45a;border-color:#b8e5c5}
-.adgb-side-nav>.adgb-information-projects-nav{background:linear-gradient(105deg,#e1f4ff,#cceaff);color:#07547d;border-left-color:#1499c8;border-color:#b3def2}
-.adgb-side-nav>.adgb-nav-item.active,
-.adgb-side-nav>.adgb-information-projects-nav:focus-visible{
-  color:#fff!important;border-color:rgba(255,255,255,.48)!important;
-  box-shadow:0 5px 14px rgba(6,30,65,.25),inset 0 1px 0 rgba(255,255,255,.22);
-  transform:translateX(2px);
-}
-.adgb-side-nav>[data-adgb-nav="dashboard"].active{background:linear-gradient(110deg,#1769bd,#328fe0)!important}
-.adgb-side-nav>[data-adgb-nav="matrix"].active{background:linear-gradient(110deg,#087c78,#12a99a)!important}
-.adgb-side-nav>[data-adgb-nav="actions"].active{background:linear-gradient(110deg,#c95720,#f08a42)!important}
-.adgb-side-nav>[data-adgb-nav="analytics"].active{background:linear-gradient(110deg,#6540a8,#9266dc)!important}
-.adgb-side-nav>[data-adgb-nav="pending"].active{background:linear-gradient(110deg,#a87500,#d9a51b)!important}
-.adgb-side-nav>[data-adgb-nav="importantLinks"].active{background:linear-gradient(110deg,#197443,#35a967)!important}
-.adgb-side-nav>.adgb-information-projects-nav:focus-visible{background:linear-gradient(110deg,#08749d,#1b9cc9)!important}
-.adgb-side-nav .adgb-nav-more{min-height:43px;border:1px solid #6d91b5;background:linear-gradient(100deg,#244f7c,#315f8b);color:#fff;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.12)}
-.adgb-side-nav .adgb-nav-more:hover,.adgb-side-nav .adgb-nav-more[aria-expanded="true"]{background:linear-gradient(100deg,#386fa5,#4a83b6);border-color:#a9d6f3}
-.adgb-advanced-nav .adgb-nav-item{background:rgba(226,239,255,.10);border-color:rgba(191,218,245,.22);border-left:3px solid #83b8e6}
-.adgb-advanced-nav .adgb-nav-item:hover{background:linear-gradient(100deg,#dceeff,#e8e0ff);color:#153f70}
-.adgb-advanced-nav .adgb-nav-item.active{background:linear-gradient(100deg,#315fa4,#7050b4);color:#fff;border-color:#a9c8f0}
-.adgb-cycle-tab{min-height:39px;padding:7px 15px;border-radius:10px;font-size:12px;font-weight:950;box-shadow:0 2px 7px rgba(28,55,100,.10);transition:transform .16s ease,box-shadow .16s ease}
-.adgb-cycle-tab[data-adgb-nav="matrix"]{background:linear-gradient(105deg,#e1f5ff,#ccecff);color:#15517f;border:1px solid #9ccbe9}
-.adgb-cycle-tab[data-adgb-nav="subjects"]{background:linear-gradient(105deg,#fff1d6,#ffe2a6);color:#79500b;border:1px solid #edca7e}
-.adgb-cycle-tab[data-adgb-nav="matrix"].active{background:linear-gradient(110deg,#1769bd,#328fe0);color:#fff;border-color:#1769bd}
-.adgb-cycle-tab[data-adgb-nav="subjects"].active{background:linear-gradient(110deg,#b8750b,#e3a52c);color:#fff;border-color:#b8750b}
-.adgb-cycle-tab:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(28,55,100,.17)}
-.adgb-nav-item:focus-visible,.adgb-cycle-tab:focus-visible,.adgb-nav-more:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-@media(max-width:760px){
-  .adgb-side-nav>.adgb-nav-item,.adgb-side-nav>.adgb-information-projects-nav{min-height:43px;padding:8px 12px;font-size:11px;flex:none}
-  .adgb-side-nav{padding:3px 1px 6px;scroll-snap-type:x proximity}
-  .adgb-side-nav>.adgb-nav-item,.adgb-side-nav>.adgb-information-projects-nav{scroll-snap-align:start}
-}
-@media(prefers-reduced-motion:reduce){
-  .adgb-side-nav>.adgb-nav-item,.adgb-side-nav>.adgb-information-projects-nav,.adgb-cycle-tab{transition:none}
-}
-
-</style><p>Preparing secure report…</p>');
+        viewer.document.write('<!doctype html><title>Opening report…</title><style>body{font-family:Arial;display:grid;place-items:center;min-height:90vh;color:#31576d;background:#eef4f6}</style><p>Preparing secure report…</p>');
 
         viewer.document.close();
 
@@ -19154,6 +19185,9 @@ function renderAdminSubjects(){
 
   </script>
 
-<script src="adgb-8cpc-consolidated.js?v=1.4.0"></script>\n</body>
+<script src="adgb-8cpc-consolidated.js?v=1.5.1"></script>\n<script src="portal-ux-v201.js?v=25.0.0"></script>
+<script src="portal-clean-v22.js?v=26.0.0"></script>
+<script src="portal-intelligent-v23.js?v=26.0.0"></script>
+</body>
 
 </html> 
