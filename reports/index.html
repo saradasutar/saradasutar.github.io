@@ -22,12 +22,12 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brandgroup"><div class="brandmark" aria-hidden="true">R</div><div><div class="brand">Report Submission Portal</div><div class="version">Reporting workspace · V34</div></div></div><div class="header-actions"><span class="context">Report submission</span><button type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">☰</button></div></div></header>
+<header><div class="wrap"><div class="brandgroup"><div class="brandmark" aria-hidden="true">R</div><div><div class="brand">Report Submission Portal</div><div class="version">Reporting workspace · V35</div></div></div><div class="header-actions"><span class="context">Report submission</span><button type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">☰</button></div></div></header>
 <div class="shell" id="shell"><aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
 <div class="navlabel">REPORTS</div>
 <nav class="side-nav" aria-label="Reporting sections">
 <button type="button" aria-pressed="true" data-view="workspaces"><span aria-hidden="true">⌂</span><span>Overview</span></button>
-<a href="cpwd/adgb/"><span aria-hidden="true">▤</span><span>Regular reports</span></a>
+<a href="cpwd/adgb/"><span aria-hidden="true">▤</span><span>Regular reports</span></a><a href="schedule.html"><span aria-hidden="true">◷</span><span>Reporting schedule</span></a>
 <button type="button" aria-pressed="false" data-view="projects"><span aria-hidden="true">◇</span><span>Special projects</span></button>
 <a href="collection.html"><span aria-hidden="true">☷</span><span>Data collection</span></a>
 <a href="export.html"><span aria-hidden="true">▧</span><span>Compilation &amp; export</span></a>
@@ -47,7 +47,7 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 <a class="card report-primary" href="cpwd/adgb/"><span class="pill">ADG Bengaluru</span><h3>Regular report submission</h3><div class="muted">Monthly, quarterly, annual and other configured returns. Upload reports, check progress and access history in the existing portal.</div><span class="go">Open regular reports →</span></a>
 <a class="card" href="cpwd/adgb/8cpc.html"><span class="pill">Special project</span><h3>8th CPC data collection</h3><div class="muted">Office-wise annexures and compilation</div><span class="go">Open 8th CPC →</span></a>
 <a class="card" href="cpwd/adgb/information-projects.html"><span class="pill">Special reports</span><h3>Information collection</h3><div class="muted">Existing ADG(B) information projects</div><span class="go">Open projects →</span></a>
-<a class="card" href="collection.html"><span class="pill">Backend setup required</span><h3>Template-based data collection</h3><div class="muted">New reporting cycles, data entry and submission progress</div><span class="go">Open data collection →</span></a>
+<a class="card" href="schedule.html"><span class="pill">V35 backend required</span><h3>Reporting schedule</h3><div class="muted">Open recurring or one-time cycles, set deadlines and check pending returns</div><span class="go">Open schedule →</span></a><a class="card" href="collection.html"><span class="pill">Backend setup required</span><h3>Template-based data collection</h3><div class="muted">New reporting cycles, data entry and submission progress</div><span class="go">Open data collection →</span></a>
 <a class="card" href="export.html"><span class="pill">Backend setup required</span><h3>Compilation &amp; export</h3><div class="muted">New engine: office returns, main-office confirmations, PDF and Excel</div><span class="go">Open report centre →</span></a>
 </div><p id="noResults" hidden role="status">No matching reporting workspace.</p></div>
 <div class="quiet-links"><a href="cpwd/">CPWD reporting directory</a><span aria-hidden="true">·</span><a href="https://saradasutar.github.io/ADG-B-Report-Portal/">Original ADG(B) portal</a></div>
@@ -59,7 +59,7 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 <a class="card" href="collection.html"><h3>New template-based returns</h3><div class="muted">Requires consolidated backend deployment and verification</div><span class="go">Open collection →</span></a>
 </div></section>
 <section id="settings" class="view" hidden>
-<p class="notice">Settings are for reporting purposes only. These links do not grant administrator access. The new universal reporting modules require V29–V33 backend deployment and verification.</p>
+<p class="notice">Settings are for reporting purposes only. These links do not grant administrator access. The new universal reporting modules require V29–V35 backend deployment and verification.</p>
 <div class="panel settings-list">
 <a href="builder.html"><strong>Report templates</strong><span class="muted">Design reusable reporting forms and annexures</span></a>
 <a href="registry.html"><strong>Reporting organisation &amp; office registry</strong><span class="muted">Configure new reporting workspaces</span></a>
@@ -87,7 +87,7 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 <div class="listrow"><div><strong>Report templates, compilation and audit</strong><div class="muted">V31–V33 interfaces prepared; consolidated backend deployment and live testing required. Existing office implementations remain unchanged.</div></div><span class="pill">Not connected</span></div>
 <div class="listrow"><div><strong>Health checks and backups</strong><div class="muted">No polling, triggers or automatic background requests added.</div></div><span class="pill">On demand</span></div>
 </div></section>
-<footer>Independent reporting workspaces · Existing permissions preserved · V34 reporting workspace</footer>
+<footer>Independent reporting workspaces · Existing permissions preserved · V35 reporting workspace</footer>
 </main></div>
 <nav class="mobile-nav" aria-label="Mobile reporting navigation"><button type="button" aria-pressed="true" data-view="workspaces"><span aria-hidden="true">⌂</span>Reports</button><button type="button" aria-pressed="false" data-view="projects"><span aria-hidden="true">◇</span>Projects</button><a href="export.html"><span aria-hidden="true">▧</span>Compile</a><button type="button" aria-pressed="false" data-view="settings"><span aria-hidden="true">⚙</span>Settings</button></nav>
 <script>
