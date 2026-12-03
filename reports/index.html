@@ -19,7 +19,7 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brandgroup"><div class="brandmark" aria-hidden="true">R</div><div><div class="brand">Reports</div><div class="version">Management Centre · V29</div></div></div><div class="header-actions"><span class="context">Workspace directory</span><button type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">☰</button></div></div></header>
+<header><div class="wrap"><div class="brandgroup"><div class="brandmark" aria-hidden="true">R</div><div><div class="brand">Reports</div><div class="version">Management Centre · V30</div></div></div><div class="header-actions"><span class="context">Workspace directory</span><button type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">☰</button></div></div></header>
 <div class="shell" id="shell"><aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
 <div class="navlabel">WORKSPACE</div>
 <nav class="side-nav" aria-label="Workspace sections">
@@ -31,7 +31,7 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 <a href="cpwd/adgb/information-projects.html"><span aria-hidden="true">◇</span><span>Information projects</span></a>
 </nav>
 <div class="navlabel">MANAGEMENT</div>
-<nav class="side-nav" aria-label="Management sections"><a href="registry.html"><span aria-hidden="true">▦</span><span>Organisation registry</span></a>
+<nav class="side-nav" aria-label="Management sections"><a href="registry.html"><span aria-hidden="true">▦</span><span>Organisation registry</span></a><a href="access.html"><span aria-hidden="true">♙</span><span>People &amp; access</span></a>
 <button type="button" aria-pressed="false" data-view="planning"><span aria-hidden="true">✎</span><span>Configuration drafts</span></button>
 <button type="button" aria-pressed="false" data-view="status"><span aria-hidden="true">⚙</span><span>System status</span></button>
 </nav>
@@ -42,7 +42,7 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 
 <section id="workspaces" class="view"><div class="metrics" aria-label="Directory summary"><div class="metric"><strong>1</strong><span>Listed organisation</span></div><div class="metric"><strong>1</strong><span>Office workspace</span></div><div class="metric"><strong>2</strong><span>Special project links</span></div></div>
 <div class="toolbar"><input type="search" id="search" aria-label="Search available workspaces" placeholder="Find an office or report…"></div>
-<div class="block"><h2>Quick access</h2><div class="panel"><h3>Organisation &amp; office registry</h3><p class="muted">Administrator-only management of permanent organisation and office records. V29 backend deployment required.</p><a href="registry.html">Open registry →</a></div><div class="cards" id="workspaceCards">
+<div class="block"><h2>Quick access</h2><div class="panel"><h3>Organisation &amp; office registry</h3><p class="muted">Administrator-only management of permanent organisation and office records. V29 backend deployment required.</p><a href="registry.html">Open registry →</a></div><div class="panel"><h3>People &amp; access</h3><p class="muted">Assign existing accounts to new organisation or office scopes, revoke access and copy sign-in-required workspace URLs. V29–V30 backend deployment required.</p><a href="access.html">Open people &amp; access →</a></div><div class="cards" id="workspaceCards">
 <a class="card" href="cpwd/"><span class="pill">Department</span><h3>Central Public Works Department</h3><div class="muted">CPWD office directory</div><span class="go">Open directory →</span></a>
 <a class="card" href="cpwd/adgb/"><span class="pill">Office</span><h3>ADG Bengaluru</h3><div class="muted">Regular monthly, quarterly and annual reports</div><span class="go">Open portal →</span></a>
 <a class="card" href="cpwd/adgb/8cpc.html"><span class="pill">Special project</span><h3>8th CPC data collection</h3><div class="muted">Annexures, compilation and existing access controls</div><span class="go">Open project →</span></a>
@@ -67,11 +67,11 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 <div class="listrow"><div><strong>Existing office portals</strong><div class="muted">Navigation configured; production availability not checked here.</div></div><span class="pill">Linked</span></div>
 <div class="listrow"><div><strong>Configuration drafts</strong><div class="muted">Browser-local planning; export available.</div></div><span class="pill">Local only</span></div>
 <div class="listrow"><div><strong>Organisation and office registry</strong><div class="muted">Registry interface prepared. V29 Apps Script deployment and live verification required.</div></div><span class="pill">Not connected</span></div>
-<div class="listrow"><div><strong>Roles and scoped access links</strong><div class="muted">Requires server-side authorization and revocation. No new access is granted here.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Roles and scoped access links</strong><div class="muted">V30 scoped assignment interface prepared. Requires V29–V30 backend deployment; existing report access is unchanged.</div></div><span class="pill">Not connected</span></div>
 <div class="listrow"><div><strong>Report templates, compilation and audit</strong><div class="muted">Existing office implementations remain unchanged. Central integration pending.</div></div><span class="pill">Not connected</span></div>
 <div class="listrow"><div><strong>Health checks and backups</strong><div class="muted">No polling, triggers or automatic background requests added.</div></div><span class="pill">On demand</span></div>
 </div></section>
-<footer>Independent reporting workspaces · Existing permissions preserved · V29 unified workspace</footer>
+<footer>Independent reporting workspaces · Existing permissions preserved · V30 unified workspace</footer>
 </main></div>
 <nav class="mobile-nav" aria-label="Mobile workspace navigation"><button type="button" aria-pressed="true" data-view="workspaces"><span aria-hidden="true">⌂</span>Overview</button><button type="button" aria-pressed="false" data-view="planning"><span aria-hidden="true">✎</span>Drafts</button><button type="button" aria-pressed="false" data-view="status"><span aria-hidden="true">⚙</span>Status</button></nav>
 <script>
