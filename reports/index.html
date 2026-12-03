@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>Reports | Management Centre</title>
+<title>Report Submission Portal</title>
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#172b43;--muted:#52657b;--line:#dbe3ed;--accent:#174e9c;--soft:#eaf1fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}a{color:var(--accent)}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4987d7}header{background:#17365d;color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}.wrap{width:min(1080px,100%);margin:auto;padding-inline:24px}.brand{font-size:21px;font-weight:750;letter-spacing:-.4px}.version{font-size:12px;color:#d4e4ff}main{padding-block:28px 40px}.hero h1{font-size:clamp(25px,4vw,35px);letter-spacing:-1px;margin:0}.hero p{margin:6px 0 18px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}.tabs button{border:0;background:none;padding:12px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-weight:650}.tabs [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}h2{font-size:19px;margin:0 0 12px}h3{font-size:17px;margin:0 0 5px}.muted{color:var(--muted);font-size:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;text-decoration:none;color:inherit;min-height:110px}.card:hover{border-color:#769bd0}.card .go{color:var(--accent);display:block;font-weight:650;margin-top:10px}.pill{display:inline-block;border-radius:99px;background:var(--soft);color:var(--accent);font-size:12px;padding:3px 9px;margin-bottom:8px;font-weight:650}.block{margin-bottom:24px}.notice{border-left:3px solid #769bd0;padding:10px 14px;background:var(--panel);margin:0 0 18px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.toolbar input{flex:1;min-width:160px}input,select{width:100%;padding:10px;border:1px solid #aebed1;border-radius:8px;background:var(--panel);color:var(--ink)}button.action{border:1px solid #aebed1;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--panel);color:var(--ink)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;align-items:end}.formgrid label{display:grid;gap:5px;font-weight:600}.listrow{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}[hidden]{display:none!important}footer{color:var(--muted);font-size:13px;padding-top:16px;border-top:1px solid var(--line)}@media(max-width:560px){.wrap{padding-inline:15px}main{padding-top:20px}.tabs button{padding:10px 8px;font-size:14px}.listrow{align-items:flex-start;flex-direction:column}.card{min-height:auto}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a28;--panel:#172537;--ink:#e9eff8;--muted:#b1c0d3;--line:#34455b;--accent:#94bfff;--soft:#223c5c}button.primary{color:#10213b}}
 
@@ -16,47 +16,63 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 @media(max-width:740px){header .wrap{padding-inline:15px}.header-actions .context,#sidebarToggle{display:none}.shell,.shell.compact{display:block;min-height:auto}.sidebar{display:none}.shell main.wrap{padding:18px 15px 90px}.mobile-nav{display:flex;position:fixed;z-index:11;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 7px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;gap:3px}.mobile-nav button{flex:1;background:none;border:0;color:var(--muted);padding:8px 3px;font-size:11px;font-weight:650;border-radius:7px;cursor:pointer}.mobile-nav [aria-pressed=true]{background:var(--soft);color:var(--accent)}.mobile-nav span{display:block;font-size:17px;line-height:1.2;margin-bottom:3px}.metrics{gap:7px;margin-bottom:16px}.metric{padding:10px 8px}.metric strong{font-size:21px}.metric span{font-size:11px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:12px;min-height:0}.card h3{font-size:14px}.card .muted{font-size:12px}.card .go{font-size:12px}.card .pill{padding:2px 6px;font-size:10px}.hero p{font-size:13px}.formgrid{grid-template-columns:1fr}}
 @media(max-width:340px){.cards{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metric{display:flex;align-items:center;gap:8px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* V34 reporting-first layout */
+.report-primary{border-left:4px solid var(--accent)}.quiet-links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin:20px 0}.settings-list{padding:4px 16px}.settings-list a,.settings-list button{display:grid;gap:3px;padding:14px 0;width:100%;text-align:left;text-decoration:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;font:inherit}.settings-list :last-child{border-bottom:0}.settings-list a:hover strong,.settings-list button:hover strong{color:var(--accent)}.settings-list .muted{font-size:13px}.mobile-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);padding:8px 3px;font-size:11px;font-weight:650;border-radius:7px}.brand{font-size:clamp(15px,2.6vw,21px)}@media(max-width:740px){.report-primary{grid-column:1/-1}.report-primary .muted{font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brandgroup"><div class="brandmark" aria-hidden="true">R</div><div><div class="brand">Reports</div><div class="version">Management Centre · V33</div></div></div><div class="header-actions"><span class="context">Workspace directory</span><button type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">☰</button></div></div></header>
+<header><div class="wrap"><div class="brandgroup"><div class="brandmark" aria-hidden="true">R</div><div><div class="brand">Report Submission Portal</div><div class="version">Reporting workspace · V34</div></div></div><div class="header-actions"><span class="context">Report submission</span><button type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation">☰</button></div></div></header>
 <div class="shell" id="shell"><aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
-<div class="navlabel">WORKSPACE</div>
-<nav class="side-nav" aria-label="Workspace sections">
+<div class="navlabel">REPORTS</div>
+<nav class="side-nav" aria-label="Reporting sections">
 <button type="button" aria-pressed="true" data-view="workspaces"><span aria-hidden="true">⌂</span><span>Overview</span></button>
-<a href="cpwd/"><span aria-hidden="true">▦</span><span>Organisations</span></a>
-<a href="cpwd/adgb/office-directory.html"><span aria-hidden="true">☷</span><span>Offices</span></a>
 <a href="cpwd/adgb/"><span aria-hidden="true">▤</span><span>Regular reports</span></a>
-<a href="cpwd/adgb/8cpc.html"><span aria-hidden="true">▧</span><span>8th CPC</span></a>
-<a href="cpwd/adgb/information-projects.html"><span aria-hidden="true">◇</span><span>Information projects</span></a>
+<button type="button" aria-pressed="false" data-view="projects"><span aria-hidden="true">◇</span><span>Special projects</span></button>
+<a href="collection.html"><span aria-hidden="true">☷</span><span>Data collection</span></a>
+<a href="export.html"><span aria-hidden="true">▧</span><span>Compilation &amp; export</span></a>
 </nav>
-<div class="navlabel">MANAGEMENT</div>
-<nav class="side-nav" aria-label="Management sections"><a href="registry.html"><span aria-hidden="true">▦</span><span>Organisation registry</span></a><a href="access.html"><span aria-hidden="true">♙</span><span>People &amp; access</span></a><a href="builder.html"><span aria-hidden="true">▤</span><span>Report builder</span></a><a href="collection.html"><span aria-hidden="true">☷</span><span>Collection &amp; compilation</span></a><a href="export.html"><span aria-hidden="true">▧</span><span>Reporting &amp; export</span></a>
-<button type="button" aria-pressed="false" data-view="planning"><span aria-hidden="true">✎</span><span>Configuration drafts</span></button>
-<button type="button" aria-pressed="false" data-view="status"><span aria-hidden="true">⚙</span><span>System status</span></button>
+<div class="navlabel">SETTINGS</div>
+<nav class="side-nav" aria-label="Reporting settings">
+<button type="button" aria-pressed="false" data-view="settings"><span aria-hidden="true">⚙</span><span>Reporting settings</span></button>
 </nav>
-<div class="side-note">Existing office permissions apply.</div>
+<div class="side-note">Report submission only. Existing office permissions apply.</div>
 </aside>
 <main class="wrap" id="mainContent">
-<div class="crumb" id="breadcrumb">Reports / Overview</div><div class="hero"><h1 id="pageTitle">Management overview</h1><p id="pageDescription">Open regular reports, special projects and office directories from one place.</p></div>
+<div class="crumb" id="breadcrumb">Reports / Overview</div><div class="hero"><h1 id="pageTitle">Report submission</h1><p id="pageDescription">Submit reports, collect office returns and compile figures in one place.</p></div>
 
-<section id="workspaces" class="view"><div class="metrics" aria-label="Directory summary"><div class="metric"><strong>1</strong><span>Listed organisation</span></div><div class="metric"><strong>1</strong><span>Office workspace</span></div><div class="metric"><strong>2</strong><span>Special project links</span></div></div>
-<div class="toolbar"><input type="search" id="search" aria-label="Search available workspaces" placeholder="Find an office or report…"></div>
-<div class="block"><h2>Quick access</h2><div class="panel"><h3>Organisation &amp; office registry</h3><p class="muted">Administrator-only management of permanent organisation and office records. V29 backend deployment required.</p><a href="registry.html">Open registry →</a></div><div class="panel"><h3>People &amp; access</h3><p class="muted">Assign existing accounts to new organisation or office scopes, revoke access and copy sign-in-required workspace URLs. V29–V30 backend deployment required.</p><a href="access.html">Open people &amp; access →</a></div><div class="panel"><h3>Report &amp; project builder</h3><p class="muted">Design reusable templates, annexures and fields. Saving requires V29–V31 backend deployment. No live submissions or compilation in this release.</p><a href="builder.html">Open report builder →</a></div><div class="panel"><h3>Data collection &amp; compilation</h3><p class="muted">Open reporting cycles, collect authenticated office returns and compile submitted numeric fields. V29–V32 backend deployment required.</p><a href="collection.html">Open collection workspace →</a></div><div class="panel"><h3>Professional reporting &amp; export</h3><p class="muted">Print A4/A3 reports, download native Excel workbooks and confirm main-office submissions. V29–V33 backend deployment required.</p><a href="export.html">Open reporting &amp; export →</a></div><div class="cards" id="workspaceCards">
-<a class="card" href="cpwd/"><span class="pill">Department</span><h3>Central Public Works Department</h3><div class="muted">CPWD office directory</div><span class="go">Open directory →</span></a>
-<a class="card" href="cpwd/adgb/"><span class="pill">Office</span><h3>ADG Bengaluru</h3><div class="muted">Regular monthly, quarterly and annual reports</div><span class="go">Open portal →</span></a>
-<a class="card" href="cpwd/adgb/8cpc.html"><span class="pill">Special project</span><h3>8th CPC data collection</h3><div class="muted">Annexures, compilation and existing access controls</div><span class="go">Open project →</span></a>
-<a class="card" href="cpwd/adgb/information-projects.html"><span class="pill">Projects</span><h3>Information collection</h3><div class="muted">ADG(B) special information projects</div><span class="go">Open projects →</span></a>
-<a class="card" href="cpwd/adgb/office-directory.html"><span class="pill">Directory</span><h3>ADG(B) office directory</h3><div class="muted">Main offices and sub-offices</div><span class="go">Open directory →</span></a>
-<a class="card" href="https://saradasutar.github.io/ADG-B-Report-Portal/"><span class="pill">Continuity</span><h3>Original ADG(B) portal</h3><div class="muted">Existing address retained</div><span class="go">Open original →</span></a>
-</div><p id="noResults" hidden role="status">No matching workspace.</p></div>
-<p class="muted">Each existing portal continues to enforce its own access controls. Opening a directory does not grant administrative access.</p>
+<section id="workspaces" class="view">
+<div class="toolbar"><input type="search" id="search" aria-label="Search reporting workspaces" placeholder="Find a report or reporting workspace…"></div>
+<div class="block"><h2>Reporting workspaces</h2><div class="cards" id="workspaceCards">
+<a class="card report-primary" href="cpwd/adgb/"><span class="pill">ADG Bengaluru</span><h3>Regular report submission</h3><div class="muted">Monthly, quarterly, annual and other configured returns. Upload reports, check progress and access history in the existing portal.</div><span class="go">Open regular reports →</span></a>
+<a class="card" href="cpwd/adgb/8cpc.html"><span class="pill">Special project</span><h3>8th CPC data collection</h3><div class="muted">Office-wise annexures and compilation</div><span class="go">Open 8th CPC →</span></a>
+<a class="card" href="cpwd/adgb/information-projects.html"><span class="pill">Special reports</span><h3>Information collection</h3><div class="muted">Existing ADG(B) information projects</div><span class="go">Open projects →</span></a>
+<a class="card" href="collection.html"><span class="pill">Backend setup required</span><h3>Template-based data collection</h3><div class="muted">New reporting cycles, data entry and submission progress</div><span class="go">Open data collection →</span></a>
+<a class="card" href="export.html"><span class="pill">Backend setup required</span><h3>Compilation &amp; export</h3><div class="muted">New engine: office returns, main-office confirmations, PDF and Excel</div><span class="go">Open report centre →</span></a>
+</div><p id="noResults" hidden role="status">No matching reporting workspace.</p></div>
+<div class="quiet-links"><a href="cpwd/">CPWD reporting directory</a><span aria-hidden="true">·</span><a href="https://saradasutar.github.io/ADG-B-Report-Portal/">Original ADG(B) portal</a></div>
+<p class="muted">Existing report access and submission permissions continue to apply.</p>
 </section>
+<section id="projects" class="view" hidden><div class="cards">
+<a class="card" href="cpwd/adgb/8cpc.html"><h3>8th CPC</h3><div class="muted">Existing annexure-based reporting project</div><span class="go">Open project →</span></a>
+<a class="card" href="cpwd/adgb/information-projects.html"><h3>Information collection</h3><div class="muted">Existing ADG(B) special reports</div><span class="go">Open projects →</span></a>
+<a class="card" href="collection.html"><h3>New template-based returns</h3><div class="muted">Requires consolidated backend deployment and verification</div><span class="go">Open collection →</span></a>
+</div></section>
+<section id="settings" class="view" hidden>
+<p class="notice">Settings are for reporting purposes only. These links do not grant administrator access. The new universal reporting modules require V29–V33 backend deployment and verification.</p>
+<div class="panel settings-list">
+<a href="builder.html"><strong>Report templates</strong><span class="muted">Design reusable reporting forms and annexures</span></a>
+<a href="registry.html"><strong>Reporting organisation &amp; office registry</strong><span class="muted">Configure new reporting workspaces</span></a>
+<a href="access.html"><strong>Report access permissions</strong><span class="muted">Assign or revoke reporting access for existing accounts</span></a>
+<a href="cpwd/adgb/office-directory.html"><strong>Existing ADG(B) office directory</strong><span class="muted">Manage existing reporting offices</span></a>
+<button type="button" data-view="status" aria-pressed="false"><strong>System status &amp; backup information</strong><span class="muted">Integration and deployment status</span></button>
+<button type="button" data-view="planning" aria-pressed="false"><strong>Report configuration drafts</strong><span class="muted">Local planning only; existing drafts retained</span></button>
+</div></section>
 <section id="planning" class="view" hidden>
-<h2>Configuration drafts</h2><p class="notice">Local planning only. Drafts are stored in this browser, not in Google Sheets. They cannot create live offices, accounts, permissions or share links. Do not enter employee details, credentials or confidential information.</p>
+<h2>Report configuration drafts</h2><p class="notice">Local planning only. Drafts are stored in this browser, not in Google Sheets. They cannot create live offices, accounts, permissions or share links. Do not enter personal records, credentials or confidential information.</p>
 <p id="storageStatus" class="muted" role="status"></p>
-<form id="draftForm" class="panel"><h3>Plan a configuration</h3><div class="formgrid">
-<label>Type<select id="kind"><option>Organisation</option><option>Office</option><option>Sub-office</option><option>Report project</option><option>Report template</option><option>Role</option></select></label>
+<form id="draftForm" class="panel"><h3>Plan a reporting configuration</h3><div class="formgrid">
+<label>Type<select id="kind"><option>Organisation</option><option>Office</option><option>Sub-office</option><option>Report project</option><option>Report template</option><option value="Role">Reporting access role</option></select></label>
 <label>Label<input id="label" required maxlength="100" placeholder="e.g. New quarterly return"></label>
 <label>Parent / scope (optional)<input id="parent" maxlength="100" placeholder="e.g. CPWD / ADG Bengaluru"></label>
 <button class="action primary" id="save" type="submit">Add draft</button>
@@ -66,14 +82,14 @@ header .wrap{width:min(1440px,100%);padding-block:12px}
 <section id="status" class="view" hidden><h2>Integration status</h2><div class="panel">
 <div class="listrow"><div><strong>Existing office portals</strong><div class="muted">Navigation configured; production availability not checked here.</div></div><span class="pill">Linked</span></div>
 <div class="listrow"><div><strong>Configuration drafts</strong><div class="muted">Browser-local planning; export available.</div></div><span class="pill">Local only</span></div>
-<div class="listrow"><div><strong>Organisation and office registry</strong><div class="muted">Registry interface prepared. V29 Apps Script deployment and live verification required.</div></div><span class="pill">Not connected</span></div>
-<div class="listrow"><div><strong>Roles and scoped access links</strong><div class="muted">V30 scoped assignment interface prepared. Requires V29–V30 backend deployment; existing report access is unchanged.</div></div><span class="pill">Not connected</span></div>
-<div class="listrow"><div><strong>Report templates, compilation and audit</strong><div class="muted">Existing office implementations remain unchanged. Central integration pending.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Organisation and office registry</strong><div class="muted">Registry interface prepared; consolidated backend deployment and verification required.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Reporting access permissions</strong><div class="muted">Reporting-scope assignment interface prepared; consolidated backend deployment and verification required.</div></div><span class="pill">Not connected</span></div>
+<div class="listrow"><div><strong>Report templates, compilation and audit</strong><div class="muted">V31–V33 interfaces prepared; consolidated backend deployment and live testing required. Existing office implementations remain unchanged.</div></div><span class="pill">Not connected</span></div>
 <div class="listrow"><div><strong>Health checks and backups</strong><div class="muted">No polling, triggers or automatic background requests added.</div></div><span class="pill">On demand</span></div>
 </div></section>
-<footer>Independent reporting workspaces · Existing permissions preserved · V33 unified workspace</footer>
+<footer>Independent reporting workspaces · Existing permissions preserved · V34 reporting workspace</footer>
 </main></div>
-<nav class="mobile-nav" aria-label="Mobile workspace navigation"><button type="button" aria-pressed="true" data-view="workspaces"><span aria-hidden="true">⌂</span>Overview</button><button type="button" aria-pressed="false" data-view="planning"><span aria-hidden="true">✎</span>Drafts</button><button type="button" aria-pressed="false" data-view="status"><span aria-hidden="true">⚙</span>Status</button></nav>
+<nav class="mobile-nav" aria-label="Mobile reporting navigation"><button type="button" aria-pressed="true" data-view="workspaces"><span aria-hidden="true">⌂</span>Reports</button><button type="button" aria-pressed="false" data-view="projects"><span aria-hidden="true">◇</span>Projects</button><a href="export.html"><span aria-hidden="true">▧</span>Compile</a><button type="button" aria-pressed="false" data-view="settings"><span aria-hidden="true">⚙</span>Settings</button></nav>
 <script>
 'use strict';
 (()=>{
@@ -86,8 +102,8 @@ function node(tag,text,cls){const e=document.createElement(tag);e.textContent=te
 function action(text,fn){const e=node('button',text,'action');e.type='button';e.disabled=!writable;e.addEventListener('click',fn);return e}
 function reset(){editing=null;$('draftForm').reset();$('save').textContent='Add draft';$('cancel').hidden=true}
 function render(){const box=$('drafts');box.replaceChildren();if(!entries.length){box.append(node('p','No configuration drafts yet.','muted'));return}for(const x of entries){const row=node('div','','listrow'),desc=node('div',''),buttons=node('div','','actions');desc.append(node('strong',x.label),node('div',x.kind+(x.parent?' · '+x.parent:''),'muted'));buttons.append(action('Edit',()=>{editing=x.id;$('kind').value=x.kind;$('label').value=x.label;$('parent').value=x.parent;$('save').textContent='Save draft';$('cancel').hidden=false;$('label').focus()}),action('Delete',()=>{if(confirm('Delete this local draft?')&&persist(entries.filter(y=>y.id!==x.id))){if(editing===x.id)reset();render()}}));row.append(desc,buttons);box.append(row)}}
-const views={workspaces:['Overview','Management overview','Open regular reports, special projects and office directories from one place.'],planning:['Configuration drafts','Configuration planning','Prepare reusable configuration drafts without changing production records.'],status:['System status','Integration status','See which management features are linked and which need backend integration.']};
-function showView(view){if(!Object.prototype.hasOwnProperty.call(views,view))return;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===view)));document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==view);$('breadcrumb').textContent='Reports / '+views[view][0];$('pageTitle').textContent=views[view][1];$('pageDescription').textContent=views[view][2];}
+const views={workspaces:['Overview','Report submission','Submit reports, collect office returns and compile figures in one place.'],projects:['Special projects','Special reporting projects','Open annexure-based and one-time reporting projects.'],settings:['Settings','Reporting settings','Configure reporting templates, office workspaces and access permissions.'],planning:['Settings / Drafts','Report configuration drafts','Prepare reusable reporting configurations without changing production records.'],status:['Settings / Status','Reporting system status','Check integration information and deployment requirements.']};
+function showView(view){if(!Object.prototype.hasOwnProperty.call(views,view))return;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===view||x.dataset.view==='settings'&&['planning','status'].includes(view))));document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==view);$('breadcrumb').textContent='Reports / '+views[view][0];$('pageTitle').textContent=views[view][1];$('pageDescription').textContent=views[view][2];}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);window.scrollTo(0,0)}));
 $('sidebarToggle').addEventListener('click',()=>{const compact=$('shell').classList.toggle('compact');$('sidebarToggle').setAttribute('aria-expanded',String(!compact));$('sidebarToggle').setAttribute('aria-label',compact?'Expand navigation':'Collapse navigation')});
 showView('workspaces');
