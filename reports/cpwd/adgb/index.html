@@ -6103,7 +6103,7 @@ body.v22-home .v38-status{max-width:100%;text-align:left}
 #adgbArchivePanel .adgb-insights-toolbar select,#adgbArchivePanel .adgb-insights-toolbar input{min-height:40px}
 }
 </style>
-<link rel="stylesheet" href="workspace-v26.css?v=41.0.0">
+<link rel="stylesheet" href="workspace-v26.css?v=52.0.0">
 <style id="adgb-quality-v42">
 /* Preserve configured notice appearance instead of older forced moving-lane defaults. */
 @media screen{
@@ -8291,7 +8291,7 @@ body.adgb-ux21 #adgbNoticeStrip.adgb-two-lane-strip .adgb-notice-track{animation
 
       document.addEventListener('visibilitychange',()=>{
 
-        if(document.visibilityState==='visible')autoRefreshIfDue(30000);
+        if(document.visibilityState==='visible')autoRefreshIfDue(90000);
 
       });
 
@@ -8943,7 +8943,8 @@ body.adgb-ux21 #adgbNoticeStrip.adgb-two-lane-strip .adgb-notice-track{animation
 
     let adgbBootstrapTask_=null,adgbBootstrapForceQueued_=false,adgbBootstrapScope_='';
     // V40: automatic reads pause when hidden or offline. Explicit user actions remain available.
-    function adgbV40BackgroundAllowed_(){return document.visibilityState==='visible'&&navigator.onLine!==false&&!document.documentElement.classList.contains('adgb-auth-locking');}
+    /* V54: defer automatic refresh during report upload, history or administration. Explicit refresh is unchanged. */
+    function adgbV40BackgroundAllowed_(){return document.visibilityState==='visible'&&navigator.onLine!==false&&!document.documentElement.classList.contains('adgb-auth-locking')&&!document.querySelector('#uploadBackdrop:not(.hidden),#historyBackdrop:not(.hidden),#adminBackdrop:not(.hidden)');}
     function adgbV40Scope_(){return String(window.ADGB_AUTH?.token||'');}
 
     function loadPortal(forceFresh=false){
@@ -19257,9 +19258,9 @@ function renderAdminSubjects(){
 
   </script>
 
-<script src="adgb-8cpc-consolidated.js?v=1.5.1"></script>\n<script src="portal-ux-v201.js?v=36.1.1"></script>
+<script src="adgb-8cpc-consolidated.js?v=1.50.0"></script>\n<script src="portal-ux-v201.js?v=36.1.1"></script>
 <script src="portal-clean-v22.js?v=26.0.0"></script>
-<script src="portal-intelligent-v23.js?v=47.0.0"></script>
+<script src="portal-intelligent-v23.js?v=52.0.0"></script>
 </body>
 
 </html> 
