@@ -480,7 +480,7 @@ body.calendar-home.high-contrast { --line: var(--muted); }
 .calendar-home .leave-planner-card summary { cursor: pointer; font-weight: 700; }
 .calendar-home .leave-planner-card[open] summary { margin-bottom: 12px; }
 .calendar-home .rail-card h2 { font-size: 1.02rem; margin: 0 0 10px; color: var(--ink); }
-.calendar-home .calendar-cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.calendar-home .calendar-cover-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .calendar-home .calendar-cover-card { min-width: 0; border: 1px solid var(--line); border-radius: 9px; }
 .calendar-home .calendar-cover-link { border: 0; padding: 7px; }
 .calendar-home .calendar-cover-link:hover strong { text-decoration: underline; }
@@ -502,7 +502,6 @@ body.calendar-home.high-contrast { --line: var(--muted); }
 @media (max-width: 850px) {
   .calendar-home main { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 24px; gap: 16px; }
   .calendar-home .right-rail, .calendar-home .main-column { grid-column: 1; grid-row: auto; }
-  .calendar-home .calendar-cover-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr)); }
 }
 @media (max-width: 640px) {
   .calendar-home .topbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 3px 8px; padding: 7px 12px; }
