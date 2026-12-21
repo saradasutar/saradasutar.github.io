@@ -110,6 +110,7 @@ function updateDoptShortlistCount(){$('doptShortlistCount').textContent=doptSave
 function toggleDoptRH(date){const index=doptSavedRH.indexOf(date);if(index>=0)doptSavedRH.splice(index,1);else doptSavedRH.push(date);writeStore('india-dopt-rh-shortlist',doptSavedRH);renderDoptCalendar();}
 function renderDoptCalendar(){
  const first=new Date(doptYear,doptMonth,1),days=new Date(doptYear,doptMonth+1,0).getDate(),grid=$('doptMonthGrid');
+ $('doptShareStatus').textContent='';
  $('doptMonthLabel').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
  $('doptJumpMonth').value=String(doptMonth);$('doptJumpYear').value=String(doptYear);
  grid.replaceChildren();
@@ -160,6 +161,17 @@ $('doptNext').onclick=()=>{if(doptYear===2027&&doptMonth===11)return;const d=new
 for(const id of ['doptJumpMonth','doptJumpYear'])$(id).onchange=()=>{doptMonth=Number($('doptJumpMonth').value);doptYear=Number($('doptJumpYear').value);doptSelected='';renderDoptCalendar();};
 $('doptToday').onclick=()=>{const now=new Date();if(now.getFullYear()<2026||now.getFullYear()>2027)return;doptYear=now.getFullYear();doptMonth=now.getMonth();doptSelected=localISO(now);renderDoptCalendar();};
 $('doptToday').hidden=new Date().getFullYear()<2026||new Date().getFullYear()>2027;
+$('doptShare').onclick = () => {
+  const url = new URL('./', location.href);
+  url.searchParams.set('month', doptYear + '-' + String(doptMonth + 1).padStart(2, '0'));
+  url.hash = 'calendar';
+  const title = $('doptMonthLabel').textContent + ' · Government holidays';
+  const status = $('doptShareStatus');
+  if (window.SaradaDashboardLayout?.shareLink) {
+    return window.SaradaDashboardLayout.shareLink(title, url.href, status, 'Month link copied.');
+  }
+  return copyText(url.href, status, 'Month link copied.');
+};
 $('doptPrint').onclick=()=>{document.body.classList.add('print-dopt');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-dopt'));
 renderDoptCalendar();

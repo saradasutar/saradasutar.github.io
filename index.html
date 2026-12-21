@@ -5,8 +5,8 @@
   <meta name="description" content="Browse Central Government holidays, download Karnataka and Delhi calendar PDFs, and read Sarada Sutar’s blog.">
   <meta property="og:title" content="Sarada Sutar · Holiday calendars and blog"><meta property="og:description" content="Central Government holiday calendars, downloadable PDFs, and the Sarada Sutar blog."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Holiday calendars and blog</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=3.4">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard-layout.js?v=4" defer></script><script src="./dashboard.js?v=3.1" defer></script>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=3.5">
+  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard-layout.js?v=5" defer></script><script src="./dashboard.js?v=3.2" defer></script>
 </head>
 <body class="calendar-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -79,7 +79,11 @@
         <aside class="dopt-month-agenda" aria-label="Holidays this month"><div class="dopt-agenda-title">Holidays this month</div><div id="doptHolidayList"></div><p id="doptSelectedDate" class="dopt-selected-date" aria-live="polite">Select a date to see its details.</p></aside>
       </div>
       <p id="nextHoliday" class="next-holiday" role="status"></p>
-      <button id="doptPrint" type="button" class="quiet-button">Print month</button>
+      <div class="month-actions">
+        <button id="doptPrint" type="button" class="quiet-button">Print month</button>
+        <button id="doptShare" type="button" class="quiet-button">Share month</button>
+        <p id="doptShareStatus" role="status"></p>
+      </div>
       <details class="dopt-extra"><summary>Restricted holidays and sources</summary>
       <div class="dopt-calendar-controls">
         <div class="dopt-source-toggles">

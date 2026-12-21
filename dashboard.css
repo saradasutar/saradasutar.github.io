@@ -474,7 +474,11 @@ body.calendar-home.high-contrast { --line: var(--muted); }
 .calendar-home .dopt-month-nav { justify-content: flex-start; row-gap: 7px; }
 .calendar-home .dopt-jump { flex-wrap: wrap; gap: 6px; }
 .calendar-home .dopt-month-nav button { white-space: nowrap; font-size: .875rem; }
-.calendar-home #doptPrint { display: inline-flex; margin-top: 10px; }
+.month-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; }
+.month-actions button { min-height: 40px; }
+.month-actions p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+.month-actions p:empty { display: none; }
+@media print { .month-actions { display: none !important; } }
 .calendar-home .dopt-extra { margin-top: 6px; }
 .calendar-home .leave-planner-card { padding: 12px 16px; }
 .calendar-home .leave-planner-card summary { cursor: pointer; font-weight: 700; }

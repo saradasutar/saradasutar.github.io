@@ -33,9 +33,7 @@
     }
   }
 
-  async function shareCalendar(file, status) {
-    const url = new URL(file.pdf, location.href).href;
-    const title = file.name + ' · ' + file.year + ' holiday calendar';
+  async function shareLink(title, url, status, copiedMessage) {
     status.textContent = '';
     if (typeof navigator.share === 'function') {
       try {
@@ -47,10 +45,15 @@
     }
     try {
       await navigator.clipboard.writeText(url);
-      status.textContent = 'Calendar link copied.';
+      status.textContent = copiedMessage;
     } catch {
       status.textContent = 'Copy this link: ' + url;
     }
+  }
+
+  function shareCalendar(file, status) {
+    const url = new URL(file.pdf, location.href).href;
+    return shareLink(file.name + ' · ' + file.year + ' holiday calendar', url, status, 'Calendar link copied.');
   }
 
   function showCalendarPreview(file, dialog) {
@@ -244,5 +247,5 @@
     return {load, reset: () => load(null, []), hasUnsavedChanges: () => dirty};
   }
 
-  window.SaradaDashboardLayout = {applyLabels, renderCalendarCards, initAdmin};
+  window.SaradaDashboardLayout = {applyLabels, renderCalendarCards, initAdmin, shareLink};
 })();
