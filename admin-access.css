@@ -103,3 +103,22 @@
   .admin-login-intro p { max-width: none; margin-top: 9px; }
   .admin-login-main { padding: 21px; }
 }
+
+.credential-editor { margin: 13px 0 0; }
+.credential-editor details {
+  margin: 11px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #d8e4f3;
+  border-radius: 10px;
+}
+.credential-editor summary {
+  min-height: 42px;
+  padding-block: 8px;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.credential-editor details > label { margin: 8px 0 5px; }
+.credential-editor details > input { margin-bottom: 5px; }
+.credential-editor .muted { margin: 5px 0 4px; }
+#verifyAdminByEmail { margin-top: 6px; }

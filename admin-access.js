@@ -1,11 +1,15 @@
 (function () {
   'use strict';
 
-  function init({request, signIn, notifyLogin}) {
+  function init({request, signIn, notifyLogin, reauthenticate}) {
     const $ = id => document.getElementById(id);
     const passwordForm = $('passwordForm');
-    const signInSettings = $('adminAccessPanel');
     const generated = $('generatedPassword');
+    const credentialForm = $('managedCredentialsForm');
+    const credentialPassword = $('credentialPassword');
+    const confirmation = $('confirmCredentialPassword');
+    let endpointUrl = '';
+    let passwordMode = 'legacy';
     let configured = false;
     let supported = null;
     let passwordEnabled = null;
@@ -16,14 +20,16 @@
     let working = false;
     let generation = 0;
 
-    function message(text) {
-      $('adminAccessStatus').textContent = text;
+    function message(text, error = false) {
+      const status = $('adminAccessStatus');
+      status.textContent = text;
+      status.classList.toggle('is-error', error);
     }
 
     function showMethod(method, focus = false) {
       const usePassword = method === 'password';
       $('emailLogin').hidden = usePassword;
-      passwordForm.hidden = !usePassword;
+      $('passwordLogin').hidden = !usePassword;
       $('emailChoice').setAttribute('aria-pressed', String(!usePassword));
       $('passwordChoice').setAttribute('aria-pressed', String(usePassword));
       if (!usePassword) {
@@ -34,16 +40,25 @@
       }
       if (focus) {
         notifyLogin('');
-        $(usePassword ? 'loginId' : ($('codeForm').hidden ? 'email' : 'code')).focus();
+        if (usePassword) {
+          $(passwordEnabled === false ? 'useEmailCode' : 'loginId').focus();
+        } else {
+          $($('codeForm').hidden ? 'email' : 'code').focus();
+        }
       }
     }
 
     function showChoices() {
+      const setupNeeded = passwordEnabled === false;
+      const focusInForm = passwordForm.contains(document.activeElement);
       $('loginMethods').hidden = !configured;
-      $('passwordSignIn').disabled = !configured || passwordEnabled === false || signingIn;
-      $('passwordLoginHelp').textContent = supported === false
+      passwordForm.hidden = setupNeeded;
+      $('passwordSetupPrompt').hidden = !setupNeeded;
+      $('passwordSignIn').disabled = !configured || setupNeeded || signingIn;
+      $('passwordSetupHelp').textContent = supported === false
         ? 'Update to Apps Script v1.3, then sign in with an email code to set up a password.'
-        : (passwordEnabled === false ? 'First sign in with an email code and set up a password in Admin sign-in.' : 'Forgot your password? Switch to Email code.');
+        : 'Sign in with an email code, then open Admin sign-in to create your ID and password.';
+      if (setupNeeded && focusInForm) $('useEmailCode').focus();
     }
 
     function togglePassword(input, button) {
@@ -53,12 +68,48 @@
       button.setAttribute('aria-pressed', String(visible));
     }
 
+    function clearCredentialPassword() {
+      credentialPassword.value = confirmation.value = '';
+      credentialPassword.type = 'password';
+      $('showCredentialPassword').textContent = 'Show';
+      $('showCredentialPassword').setAttribute('aria-pressed', 'false');
+    }
+
+    function hex(bytes) {
+      return Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function passwordProof(password, salt, iterations) {
+      if (!globalThis.crypto?.subtle || !/^[a-f0-9]{32}$/.test(salt || '') || iterations !== 600000) {
+        throw Error('Open the secure admin page to use password sign-in.');
+      }
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+      const saltBytes = Uint8Array.from(salt.match(/.{2}/g), value => parseInt(value, 16));
+      const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations}, key, 256);
+      return hex(new Uint8Array(bits));
+    }
+
+    async function readHealth() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(endpointUrl, {credentials: 'omit', cache: 'no-store', signal: controller.signal});
+        const result = await response.json();
+        return response.ok && result.ready ? result : null;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function updateControls() {
       $('prepareAdminPassword').disabled = working;
       $('activateAdminPassword').disabled = working || !prepared;
       $('disableAdminPassword').disabled = working;
       $('newAdminId').disabled = working;
       $('clearGeneratedPassword').disabled = working;
+      for (const field of credentialForm.elements) field.disabled = working;
     }
 
     function clearPrepared() {
@@ -75,31 +126,45 @@
 
     function showSettings(summary) {
       access = summary || null;
-      $('adminAccessForm').hidden = !access?.canManage;
+      const current = $('adminAccessCurrent');
+      current.classList.toggle('is-active', Boolean(access?.passwordEnabled));
+      const custom = Boolean(access?.controls);
+      $('adminAccessForm').hidden = !access?.canManage || custom;
+      credentialForm.hidden = !custom || !access?.canManage;
+      $('verifyAdminByEmail').hidden = !custom || Boolean(access?.canManage);
       $('adminAccessActions').hidden = !access?.canManage || !access?.passwordEnabled;
       if (!access) {
-        $('adminAccessCurrent').textContent = 'To use an admin ID and password, update your Apps Script deployment to version 1.3.';
-        $('adminAccessHint').textContent = '';
+        current.textContent = 'Password setup requires Apps Script v1.3.';
+        $('adminAccessHint').textContent = 'Update the existing deployment, then sign in again with an email code.';
         return;
       }
       supported = true;
       passwordEnabled = access.passwordEnabled;
       showChoices();
       $('newAdminId').value = access.adminId || 'sarada-admin';
-      $('adminAccessCurrent').textContent = passwordEnabled ? 'Password sign-in is enabled for ' + access.adminId + '.' : 'Password sign-in is off.';
-      $('adminAccessHint').textContent = access.canManage
-        ? 'Generate a password and save it privately before activating it. Email sign-in stays available.'
-        : 'Sign in again with an email code to change your admin ID or password.';
+      $('prepareAdminPassword').textContent = passwordEnabled ? 'Generate new password' : 'Generate password';
+      current.textContent = passwordEnabled ? 'Active for ' + access.adminId : 'Password sign-in is off.';
+      if (custom) {
+        const hasCustomPassword = access.managed && access.passwordEnabled;
+        passwordMode = access.managed ? (access.passwordEnabled ? 'managed' : 'off')
+          : (access.passwordEnabled ? 'legacy' : 'off');
+        clearCredentialPassword();
+        $('credentialUsername').value = access.adminId || '';
+        $('credentialPasswordFields').open = !hasCustomPassword;
+        $('adminAccessHint').textContent = access.canManage
+          ? (hasCustomPassword ? 'Edit your Admin ID or open Change password.' : 'Choose your username and password to set up the new controls.')
+          : 'Verify with a recent email code to change your Admin ID or password.';
+      } else {
+        $('adminAccessHint').textContent = access.canManage
+          ? 'Choose your ID, then generate, save and activate your password.'
+          : 'Sign in with an email code to change your ID or password.';
+      }
     }
 
     function load(summary) {
       clearPrepared();
       message('');
       showSettings(summary);
-      if (location.hash === '#adminAccessPanel') {
-        signInSettings.open = true;
-        signInSettings.scrollIntoView({block: 'start'});
-      }
     }
 
     function reset() {
@@ -107,7 +172,8 @@
       working = false;
       clearPrepared();
       passwordForm.reset();
-      signInSettings.open = false;
+      credentialForm.reset();
+      clearCredentialPassword();
       message('');
       showMethod('email');
     }
@@ -121,7 +187,7 @@
       try {
         await work(active);
       } catch (error) {
-        if (active()) message(error.message);
+        if (active()) message(error.message, true);
       } finally {
         if (active()) {
           working = false;
@@ -132,6 +198,7 @@
 
     $('emailChoice').onclick = () => { if (!signingIn) showMethod('email', true); };
     $('passwordChoice').onclick = () => { if (!signingIn) showMethod('password', true); };
+    $('useEmailCode').onclick = () => { if (!signingIn) showMethod('email', true); };
     $('toggleLoginPassword').onclick = () => togglePassword($('loginPassword'), $('toggleLoginPassword'));
     passwordForm.onsubmit = async event => {
       event.preventDefault();
@@ -140,8 +207,20 @@
       for (const id of ['emailChoice', 'passwordChoice', 'passwordSignIn']) $(id).disabled = true;
       notifyLogin('Signing in…');
       try {
-        const session = await request('loginPassword', {adminId: $('loginId').value.trim(), password: $('loginPassword').value});
+        const adminId = $('loginId').value.trim();
+        const password = $('loginPassword').value;
         $('loginPassword').value = '';
+        const health = await readHealth();
+        if (health) passwordMode = health.passwordMode || (health.passwordEnabled ? 'legacy' : 'off');
+        if (passwordMode === 'off') throw Error('Password sign-in is off. Use an email code.');
+        let session;
+        if (passwordMode === 'managed') {
+          const {salt, iterations} = health?.passwordKdf || {};
+          const proof = await passwordProof(password, salt, iterations);
+          session = await request('loginManagedPassword', {adminId, proof});
+        } else {
+          session = await request('loginPassword', {adminId, password});
+        }
         await signIn(session);
       } catch (error) {
         $('loginPassword').value = '';
@@ -153,7 +232,59 @@
       }
     };
 
-    $('adminAccessNav').onclick = () => { signInSettings.open = true; };
+    $('verifyAdminByEmail').onclick = reauthenticate;
+    $('showCredentialPassword').onclick = () => togglePassword(credentialPassword, $('showCredentialPassword'));
+
+    credentialForm.onsubmit = event => {
+      event.preventDefault();
+      if (!access?.controls || !access.canManage) return;
+      const adminId = $('credentialUsername').value.trim().toLowerCase();
+      if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(adminId)) {
+        message('Use 3 to 40 letters, numbers, dots, hyphens or underscores. Start with a letter or number.', true);
+        return;
+      }
+      const password = credentialPassword.value;
+      const changePassword = Boolean(password || confirmation.value);
+      if (!changePassword && (!access.managed || !access.passwordEnabled)) {
+        message('Enter and confirm a new password.', true);
+        credentialPassword.focus();
+        return;
+      }
+      if (changePassword && (Array.from(password).length < 15 || !password.trim() || password !== confirmation.value)) {
+        message('Enter matching passwords of at least 15 characters.', true);
+        credentialPassword.focus();
+        return;
+      }
+      if (!changePassword && adminId === access.adminId) {
+        message('Enter a different username or choose a new password.');
+        return;
+      }
+
+      run(async active => {
+        message('Saving sign-in details…');
+        const input = {adminId, changePassword};
+        try {
+          if (changePassword) {
+            input.salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+            input.proof = await passwordProof(password, input.salt, 600000);
+          }
+          if (!active()) return;
+          const summary = await request('saveAdminCredentials', input);
+          if (!active()) return;
+          showSettings(summary);
+          message(changePassword ? 'Sign-in details saved. Use your new password next time.' : 'Username changed. Use it next time you sign in.');
+        } catch (error) {
+          if (active() && /recent email code/.test(error.message)) {
+            showSettings({...access, canManage: false});
+            $('verifyAdminByEmail').focus();
+          }
+          throw error;
+        } finally {
+          if (active()) clearCredentialPassword();
+        }
+      });
+    };
+
     $('newAdminId').oninput = () => {
       if (!prepared) return;
       clearPrepared();
@@ -163,7 +294,7 @@
       event.preventDefault();
       const adminId = $('newAdminId').value.trim().toLowerCase();
       if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(adminId)) {
-        message('Use 3 to 40 letters, numbers, dots, hyphens or underscores for the ID. Start with a letter or number.');
+        message('Use 3 to 40 letters, numbers, dots, hyphens or underscores for the ID. Start with a letter or number.', true);
         return;
       }
       run(async active => {
@@ -177,7 +308,7 @@
         $('generatedPasswordBox').hidden = false;
         setupTimer = setTimeout(() => {
           clearPrepared();
-          message('This setup expired. Generate a new password.');
+          message('This setup expired. Generate a new password.', true);
         }, Math.max(0, prepared.expires - Date.now()));
         message('Save the generated password, then select Activate password sign-in.');
       });
@@ -207,14 +338,19 @@
         prepared = null;
         showSettings(summary);
         $('activateAdminPassword').hidden = true;
-        message('Password sign-in is active. Save this password before closing the page.');
+        message('Password sign-in is active. Choose ID and password the next time you sign in.');
       });
     };
     $('disableAdminPassword').onclick = () => {
       if (!confirm('Turn off password sign-in and end all sessions started with the password?')) return;
       run(async active => {
-        const summary = await request('disableAdminPassword');
+        const action = access?.managed ? 'disableManagedPassword' : 'disableAdminPassword';
+        let summary = await request(action);
         if (!active()) return;
+        if (access?.controls && !access.managed) {
+          summary = (await request('adminGet')).access;
+          if (!active()) return;
+        }
         clearPrepared();
         showSettings(summary);
         message('Password sign-in is off. You can still use an email code.');
@@ -222,22 +358,15 @@
     };
 
     async function check(endpoint) {
+      endpointUrl = endpoint;
       configured = true;
       showChoices();
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
-      try {
-        const result = await fetch(endpoint, {credentials: 'omit', cache: 'no-store', signal: controller.signal});
-        const health = await result.json();
-        if (access || !result.ok || !health.ready) return;
-        supported = Array.isArray(health.features) && health.features.includes('adminPassword');
-        passwordEnabled = supported && health.passwordEnabled === true;
-        showChoices();
-      } catch (_) {
-        // Email sign-in remains available if the optional status check fails.
-      } finally {
-        clearTimeout(timer);
-      }
+      const health = await readHealth();
+      if (access || !health) return;
+      supported = Array.isArray(health.features) && health.features.includes('adminPassword');
+      passwordEnabled = supported && health.passwordEnabled === true;
+      passwordMode = health.passwordMode || (passwordEnabled ? 'legacy' : 'off');
+      showChoices();
     }
 
     return {load, reset, check};

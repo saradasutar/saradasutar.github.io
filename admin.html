@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f3f6fb;color:#19304d;font:15px/1.6 system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:22px max(20px,5vw);background:white;border-bottom:1px solid #dce5f0}a{color:#285dba}.brand{font-size:22px;font-weight:800;text-decoration:none;color:#19304d}.brand span{background:#3166ce;color:white;padding:6px 11px;border-radius:10px;margin-right:9px}main{max-width:1060px;margin:34px auto;padding:0 20px}.login{max-width:480px;margin:50px auto;background:white;border:1px solid #dce5f0;border-radius:22px;padding:32px;box-shadow:0 18px 55px #25446b0b}h1{font-size:28px;line-height:1.2;letter-spacing:-.7px}h2{font-size:20px;margin:0 0 14px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#285dba;font-weight:750}.muted{color:#5c6f87;font-size:13px}label{display:block;font-weight:650;font-size:14px;margin:14px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd7e6;border-radius:10px;font:16px system-ui;background:#fbfcfe}input[type=checkbox]{width:auto}button{background:#285dba;border:0;color:white;border-radius:10px;padding:12px 18px;min-height:44px;font:650 14px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#eaf0f9;color:#2a4d7a}.wide{width:100%;margin-top:20px}.message{padding:13px 16px;background:#fff7e4;color:#6d501c;border:1px solid #ecdbb5;border-radius:11px;white-space:pre-wrap}.message:empty{display:none}.workspace{display:grid;gap:20px}.panel{background:white;border:1px solid #dce5f0;border-radius:16px;padding:24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{padding:20px;background:#edf4ff;border-radius:13px}.stat:nth-child(2){background:#edf7f1}.stat strong{display:block;font-size:30px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:140px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.calendar-entry{padding:18px 0;border-top:1px solid #e0e7f0}.calendar-entry h3{margin:0 0 4px}.calendar-entry p{margin:3px 0 12px;overflow-wrap:anywhere}.calendar-entry button{padding:8px 13px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf1;text-align:left}details summary{cursor:pointer;font-weight:650}footer{text-align:center;font-size:12px;color:#61728a;padding:28px}:focus-visible{outline:3px solid #d59a2d;outline-offset:3px}@media(max-width:600px){main{padding:0 14px;margin:20px auto}.login{margin:22px auto;padding:25px}.panel{padding:20px}.brand{font-size:19px}header{padding:18px}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:25px}header a:last-child{font-size:12px}}
-</style><link rel="stylesheet" href="./admin.css?v=2.5"><link rel="stylesheet" href="./blog/blog.css?v=2"><link rel="stylesheet" href="./admin-access.css?v=1"></head><body><header><a class="brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a><a href="./">← Public dashboard</a></header><main>
+</style><link rel="stylesheet" href="./admin.css?v=2.5"><link rel="stylesheet" href="./blog/blog.css?v=2"><link rel="stylesheet" href="./admin-access.css?v=4"></head><body><header><a class="brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a><a href="./">← Public dashboard</a></header><main>
 <section id="login" class="login admin-login" aria-labelledby="adminLoginTitle">
   <div class="admin-login-intro">
     <div class="login-mark" aria-hidden="true">SS</div>
@@ -27,17 +27,23 @@
       </form>
       <p class="muted">Email codes expire in 10 minutes.</p>
     </div>
-    <form id="passwordForm" hidden>
-      <label for="loginId">Admin ID</label>
-      <input id="loginId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required>
-      <label for="loginPassword">Password</label>
-      <div class="admin-secret-field">
-        <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="60" required>
-        <button type="button" id="toggleLoginPassword" class="secondary" aria-controls="loginPassword" aria-pressed="false">Show</button>
+    <div id="passwordLogin" hidden>
+      <div id="passwordSetupPrompt" hidden>
+        <h3>Set up password sign-in</h3>
+        <p class="muted" id="passwordSetupHelp"></p>
       </div>
-      <button id="passwordSignIn" type="submit" class="wide" disabled>Sign in</button>
-      <p class="muted" id="passwordLoginHelp"></p>
-    </form>
+      <form id="passwordForm">
+        <label for="loginId">Admin ID</label>
+        <input id="loginId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required>
+        <label for="loginPassword">Password</label>
+        <div class="admin-secret-field">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button type="button" id="toggleLoginPassword" class="secondary" aria-controls="loginPassword" aria-pressed="false">Show</button>
+        </div>
+        <button id="passwordSignIn" type="submit" class="wide" disabled>Sign in</button>
+      </form>
+      <button id="useEmailCode" type="button" class="secondary">Use an email code</button>
+    </div>
     <p id="loginStatus" class="message" role="status">Checking backend connection…</p>
     <p class="muted">Your session ends when you reload, close the page, or sign out.</p>
   </div>
@@ -148,6 +154,23 @@
   <summary>Admin sign-in</summary>
   <p id="adminAccessCurrent" class="admin-access-current"></p>
   <p id="adminAccessHint" class="muted"></p>
+    <button id="verifyAdminByEmail" type="button" class="secondary" hidden>Verify with an email code</button>
+    <form id="managedCredentialsForm" class="credential-editor" hidden>
+      <label for="credentialUsername">Admin ID</label>
+      <input id="credentialUsername" name="username" autocomplete="username" spellcheck="false" autocapitalize="none" minlength="3" maxlength="40" required>
+      <details id="credentialPasswordFields">
+        <summary>Change password</summary>
+        <label for="credentialPassword">New password</label>
+        <div class="admin-secret-field">
+          <input id="credentialPassword" name="new-password" type="password" autocomplete="new-password" maxlength="128" aria-describedby="credentialPasswordHint">
+          <button id="showCredentialPassword" type="button" class="secondary" aria-controls="credentialPassword" aria-pressed="false">Show</button>
+        </div>
+        <p id="credentialPasswordHint" class="muted">Use at least 15 characters. A long passphrase is fine.</p>
+        <label for="confirmCredentialPassword">Confirm new password</label>
+        <input id="confirmCredentialPassword" type="password" autocomplete="new-password" maxlength="128">
+      </details>
+      <div class="actions"><button id="saveManagedCredentials" type="submit">Save sign-in details</button></div>
+    </form>
   <form id="adminAccessForm" hidden>
     <label for="newAdminId">Admin ID</label>
     <input id="newAdminId" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="3" maxlength="40" required>
@@ -174,7 +197,7 @@
   </div>
 </section></main><footer>Sarada Sutar · Website administration</footer>
 <script src="./admin-backup.js?v=2.2"></script>
-<script src="./admin-access.js?v=1"></script>
+<script src="./admin-access.js?v=4"></script>
 <script src="./blog/blog-ui.js?v=2"></script>
 <script src="./blog/blog-admin.js?v=2"></script>
 <script>
@@ -425,7 +448,8 @@ $('applyBackup').onclick=()=>{if(!pendingBackup)return;if(editorDirty&&!confirm(
 
 const blogAdmin=window.SaradaBlogAdmin?.init(api);
 const adminAccess=window.SaradaAdminAccess?.init({
-  request:api, signIn:completeSignIn, notifyLogin:(text)=>status(text,true)
+  request:api, signIn:completeSignIn, notifyLogin:(text)=>status(text,true),
+  reauthenticate: () => $('logout').click()
 });
 (async()=>{try{const config=await fetch('./india-config.json',{cache:'no-store'}).then(r=>r.json());if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(config.backendUrl||''))throw Error('Setup pending: deploy the Apps Script backend and connect its Web app URL.');endpoint=config.backendUrl;$('send').disabled=false;status('',true);adminAccess?.check(endpoint);}catch(e){status(e.message,true);}})();
 </script></body></html>
