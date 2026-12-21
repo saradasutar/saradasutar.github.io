@@ -2,6 +2,9 @@
 'use strict';
 const $ = id => document.getElementById(id), Core = window.IndiaTools;
 const icons = {
+  menu:'M4 6h16M4 12h16M4 18h16',
+  download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',
+  lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
   home:'M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9',
   calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4M17 3v4M3 11h18M7 15h2M15 15h2',
   book:'M4 3h13a2 2 0 0 1 2 2v16H6a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2ZM3 17h16M7 7h8M7 11h6',
@@ -28,6 +31,33 @@ function applyView() {
 }
 applyView();
 $('themeToggle').onclick=()=>{view.theme=view.theme==='dark'?'light':'dark';applyView();writeStore('india-view',view);};
+const sidebar = $('siteSidebar');
+const sidebarToggle = $('sidebarToggle');
+const narrowLayout = matchMedia('(max-width: 760px)');
+
+function setSidebar(open, restoreFocus = false) {
+  sidebar.classList.toggle('is-open', open);
+  sidebarToggle.setAttribute('aria-expanded', String(open));
+  if (open) $('sidebarClose').focus();
+  else if (restoreFocus) sidebarToggle.focus();
+}
+sidebarToggle.onclick = () => setSidebar(!sidebar.classList.contains('is-open'), true);
+$('sidebarClose').onclick = () => setSidebar(false, true);
+narrowLayout.addEventListener('change', () => setSidebar(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.classList.contains('is-open')) setSidebar(false, true);
+});
+document.addEventListener('pointerdown', event => {
+  if (sidebar.classList.contains('is-open') && !sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+    setSidebar(false, sidebar.contains(document.activeElement));
+  }
+});
+for (const link of sidebar.querySelectorAll('.site-nav a')) {
+  link.addEventListener('click', () => {
+    if (narrowLayout.matches) setSidebar(false, link.hash === location.hash || link.getAttribute('href').startsWith('#'));
+  });
+}
+
 function highlightNavigation() {
   const hash = location.hash || '#main';
   for (const link of document.querySelectorAll('.site-nav a')) {
