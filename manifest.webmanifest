@@ -1,0 +1,20 @@
+{
+  "name": "Sarada Sutar · Everyday, made easier.",
+  "short_name": "Sarada Sutar",
+  "description": "Free everyday calendars, calculators and useful tools for India.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fb",
+  "theme_color": "#245bc2",
+  "icons": [
+    {
+      "src": "./favicon.svg?v=2.3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "/in/"
+}

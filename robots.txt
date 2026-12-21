@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /in/admin.html
+Sitemap: https://saradasutar.github.io/sitemap.xml
