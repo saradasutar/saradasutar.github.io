@@ -5,8 +5,8 @@
   <meta name="description" content="Browse Central Government holidays, download Karnataka and Delhi calendar PDFs, and read Sarada Sutar’s blog.">
   <meta property="og:title" content="Sarada Sutar · Holiday calendars and blog"><meta property="og:description" content="Central Government holiday calendars, downloadable PDFs, and the Sarada Sutar blog."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Holiday calendars and blog</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=3.5">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard-layout.js?v=5" defer></script><script src="./dashboard.js?v=3.2" defer></script>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=3.6">
+  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard-layout.js?v=5" defer></script><script src="./dashboard.js?v=3.3" defer></script>
 </head>
 <body class="calendar-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,6 +74,7 @@
         <div><h2 id="doptCalendarTitle">Holidays by month</h2><p>Central Government · Bengaluru office reference</p></div>
         <div class="dopt-month-nav"><button id="doptPrev" type="button" class="icon-button" aria-label="Previous month">‹</button><strong id="doptMonthLabel" aria-live="polite"></strong><button id="doptNext" type="button" class="icon-button" aria-label="Next month">›</button><div class="dopt-jump"><select id="doptJumpMonth" aria-label="Jump to holiday month"></select><select id="doptJumpYear" aria-label="Jump to holiday year"><option value="2026">2026</option><option value="2027">2027</option></select><button id="doptToday" type="button" class="secondary">Today</button></div></div>
       </div>
+      <button id="doptListView" class="quiet-button" type="button" aria-pressed="false" aria-controls="doptMonthGrid">List view</button>
       <div class="dopt-calendar-layout">
         <div class="dopt-month-grid" id="doptMonthGrid" role="group" aria-label="Monthly calendar with DoPT holidays"></div>
         <aside class="dopt-month-agenda" aria-label="Holidays this month"><div class="dopt-agenda-title">Holidays this month</div><div id="doptHolidayList"></div><p id="doptSelectedDate" class="dopt-selected-date" aria-live="polite">Select a date to see its details.</p></aside>

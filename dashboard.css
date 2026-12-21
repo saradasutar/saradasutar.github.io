@@ -705,3 +705,23 @@ body.calendar-home { --sidebar-width: 218px; padding-inline-start: var(--sidebar
   overflow-wrap: anywhere;
 }
 .calendar-share-status:not(:empty) { padding-block: 6px; }
+
+.calendar-home #doptListView {
+  min-height: 40px;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.calendar-home #doptListView[aria-pressed="true"] {
+  color: var(--soft-ink);
+  background: var(--soft);
+  border-color: var(--primary);
+}
+.calendar-home .is-list-view .dopt-calendar-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media print {
+  #doptListView { display: none !important; }
+  body.print-dopt .is-list-view .dopt-calendar-layout { grid-template-columns: 1fr !important; }
+}

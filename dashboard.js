@@ -108,6 +108,22 @@ function doptSelectedRH(){return [...(doptShowCG.checked?doptBengaluruRH2026:[])
 function doptAllSelectedEvents(date){return [...doptByDate(date).map(h=>({...h,kind:'compulsory'})),...doptBengaluruClosed2026.filter(h=>h.date===date).map(h=>({...h,kind:'bengaluru-closed'})),...doptSelectedRH().filter(h=>h.date===date).map(h=>({...h,kind:doptShowCG.checked&&doptBengaluruRH2026.includes(h)?'bengaluru-rh':doptShowKarnataka.checked&&doptKarnatakaRH2027.includes(h)?'karnataka-rh':'delhi-rh'}))];}
 function updateDoptShortlistCount(){$('doptShortlistCount').textContent=doptSavedRH.length+' saved in my RH shortlist';}
 function toggleDoptRH(date){const index=doptSavedRH.indexOf(date);if(index>=0)doptSavedRH.splice(index,1);else doptSavedRH.push(date);writeStore('india-dopt-rh-shortlist',doptSavedRH);renderDoptCalendar();}
+const listViewToggle = $('doptListView');
+function setHolidayListView(useList) {
+  listViewToggle.setAttribute('aria-pressed', String(useList));
+  $('doptMonthGrid').hidden = useList;
+  $('doptCalendarCard').classList.toggle('is-list-view', useList);
+  if (!doptSelected) {
+    $('doptSelectedDate').textContent = useList ? 'Select a holiday to see its details.' : 'Select a date to see its details.';
+  }
+}
+setHolidayListView(readStore('sarada-holiday-list-view', false) === true);
+listViewToggle.onclick = () => {
+  const useList = listViewToggle.getAttribute('aria-pressed') !== 'true';
+  setHolidayListView(useList);
+  writeStore('sarada-holiday-list-view', useList);
+};
+
 function renderDoptCalendar(){
  const first=new Date(doptYear,doptMonth,1),days=new Date(doptYear,doptMonth+1,0).getDate(),grid=$('doptMonthGrid');
  $('doptShareStatus').textContent='';
@@ -149,7 +165,8 @@ function renderDoptCalendar(){
  [...monthEvents,...monthClosed,...monthRH].forEach(addAgenda);
  $('doptPrev').disabled=doptYear===2026&&doptMonth===0;$('doptNext').disabled=doptYear===2027&&doptMonth===11;
  updateDoptShortlistCount();
- if(doptSelected&&doptSelected.startsWith(monthKey))showDoptDate(doptSelected);else $('doptSelectedDate').textContent='Select a date to see its details.';
+ if(doptSelected&&doptSelected.startsWith(monthKey))showDoptDate(doptSelected);else $('doptSelectedDate').textContent = $('doptMonthGrid').hidden
+  ? 'Select a holiday to see its details.' : 'Select a date to see its details.';
 }
 function showDoptDate(key){
  const events=doptAllSelectedEvents(key),d=new Date(key+'T00:00:00');
