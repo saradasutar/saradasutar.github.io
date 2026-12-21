@@ -33,11 +33,25 @@
     }
   }
 
+  function showCalendarPreview(file, dialog) {
+    const title = file.name + ' · ' + file.year;
+    $('calendarPreviewTitle').textContent = title;
+    const image = $('calendarPreviewImage');
+    image.alt = title + ' calendar preview';
+    image.src = file.image;
+    $('calendarPreviewOpen').href = file.pdf;
+    const download = $('calendarPreviewDownload');
+    download.hidden = !file.featured;
+    download.href = file.pdf;
+    dialog.showModal();
+  }
+
   function renderCalendarCards(layout, calendars, pdfSettings) {
     const section = $('dashboardCalendarPdfs');
     if (!section) return;
     const list = $('dashboardCalendarCards');
     list.replaceChildren();
+    const preview = $('calendarPreview');
     const choices = new Map((pdfSettings?.items || []).map(({id, mode}) => [id, mode]));
     const files = editions.map(({id, name, year, file}) => ({
       id, name, year, pdf: editionFolder + file + '.pdf', image: editionFolder + file + '.webp', featured: true
@@ -68,7 +82,8 @@
       icon.className = 'calendar-cover-type';
       icon.textContent = 'PDF';
       cover.append(icon);
-      if (file.image && choices.get(file.id) !== 'link') {
+      const hasImage = file.image && choices.get(file.id) !== 'link';
+      if (hasImage) {
         const image = document.createElement('img');
         image.alt = '';
         image.loading = 'lazy';
@@ -82,6 +97,16 @@
       label.textContent = file.name;
       const year = document.createElement('small');
       year.textContent = file.year + ' · Open PDF ↗';
+      if (hasImage && typeof preview?.showModal === 'function') {
+        year.textContent = file.year + ' · Enlarge preview';
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (!cover.querySelector('img')) return;
+          event.preventDefault();
+          showCalendarPreview(file, preview);
+        });
+      }
       link.append(cover, label, year);
       card.append(link);
       if (file.featured) {

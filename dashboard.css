@@ -633,3 +633,34 @@ body.calendar-home { --sidebar-width: 218px; padding-inline-start: var(--sidebar
   .calendar-home #sidebarToggle .glyph { width: 18px; height: 18px; }
 }
 @media print { .premium-sidebar, .sidebar-mobile-bar { display: none !important; } }
+
+.calendar-home .calendar-preview {
+  width: min(94vw, 1060px);
+  max-width: 1060px;
+  max-height: 92dvh;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.calendar-preview::backdrop { background: #081d29ba; }
+.calendar-preview-header, .calendar-preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calendar-preview-header h2 { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.35rem); }
+.calendar-preview-header button { min-height: 40px; }
+.calendar-preview img {
+  display: block;
+  width: 100%;
+  max-height: 68dvh;
+  margin-block: 12px;
+  object-fit: contain;
+  background: var(--bg);
+}
+.calendar-preview-actions a { color: var(--primary); font-weight: 700; }
+@media print { .calendar-preview { display: none !important; } }
