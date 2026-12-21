@@ -33,6 +33,26 @@
     }
   }
 
+  async function shareCalendar(file, status) {
+    const url = new URL(file.pdf, location.href).href;
+    const title = file.name + ' · ' + file.year + ' holiday calendar';
+    status.textContent = '';
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({title, url});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Calendar link copied.';
+    } catch {
+      status.textContent = 'Copy this link: ' + url;
+    }
+  }
+
   function showCalendarPreview(file, dialog) {
     const title = file.name + ' · ' + file.year;
     $('calendarPreviewTitle').textContent = title;
@@ -43,6 +63,9 @@
     const download = $('calendarPreviewDownload');
     download.hidden = !file.featured;
     download.href = file.pdf;
+    const status = $('calendarPreviewShareStatus');
+    status.textContent = '';
+    $('calendarPreviewShare').onclick = () => shareCalendar(file, status);
     dialog.showModal();
   }
 
@@ -109,6 +132,8 @@
       }
       link.append(cover, label, year);
       card.append(link);
+      const actions = document.createElement('div');
+      actions.className = 'calendar-card-actions';
       if (file.featured) {
         const download = document.createElement('a');
         download.className = 'calendar-cover-download';
@@ -116,8 +141,19 @@
         download.download = '';
         download.textContent = 'Download PDF';
         download.setAttribute('aria-label', 'Download ' + file.name + ' ' + file.year + ' PDF');
-        card.append(download);
+        actions.append(download);
       }
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'calendar-share-button';
+      share.textContent = 'Share';
+      share.setAttribute('aria-label', 'Share ' + file.name + ' ' + file.year + ' calendar');
+      const status = document.createElement('p');
+      status.className = 'calendar-share-status';
+      status.setAttribute('role', 'status');
+      share.onclick = () => shareCalendar(file, status);
+      actions.append(share);
+      card.append(actions, status);
       list.append(card);
     }
   }

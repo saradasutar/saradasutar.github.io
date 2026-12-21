@@ -664,3 +664,40 @@ body.calendar-home { --sidebar-width: 218px; padding-inline-start: var(--sidebar
 }
 .calendar-preview-actions a { color: var(--primary); font-weight: 700; }
 @media print { .calendar-preview { display: none !important; } }
+
+.calendar-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+}
+.calendar-home .calendar-card-actions .calendar-cover-download,
+.calendar-home .calendar-card-actions .calendar-share-button {
+  flex: 1 1 auto;
+  min-height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+}
+.calendar-home .calendar-share-button {
+  padding: 7px 10px;
+  color: var(--primary);
+  background: transparent;
+  box-shadow: none;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.calendar-home .calendar-card-actions .calendar-cover-download + .calendar-share-button {
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0 0 8px 0;
+}
+.calendar-home .calendar-share-button:hover { background: var(--soft); }
+.calendar-share-status {
+  margin: 0;
+  padding-inline: 8px;
+  color: var(--muted);
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+.calendar-share-status:not(:empty) { padding-block: 6px; }
