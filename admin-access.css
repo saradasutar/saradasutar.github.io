@@ -122,3 +122,9 @@
 .credential-editor details > input { margin-bottom: 5px; }
 .credential-editor .muted { margin: 5px 0 4px; }
 #verifyAdminByEmail { margin-top: 6px; }
+
+.dashboard-layout-admin fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.dashboard-layout-admin details { border: 1px solid #d8e4f3; padding: 10px 12px; border-radius: 10px; margin: 12px 0; }
+.dashboard-layout-admin summary { cursor: pointer; font-weight: 700; }
+.layout-label-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px 16px; margin: 10px 0 16px; }
+.layout-label-fields label { display: grid; gap: 5px; min-width: 0; }

@@ -5,8 +5,8 @@
   <meta name="description" content="Free calendars by Sarada Sutar, date calculators, GST and loan EMI calculators, number tools and text utilities for everyday life. No public account needed.">
   <meta property="og:title" content="Sarada Sutar · Everyday, made easier."><meta property="og:description" content="Your everyday toolkit: calendars, calculations and useful little shortcuts. Free to use."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Everyday, made easier.</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=2.4">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard.js?v=2.4" defer></script>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=2.5">
+  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard-layout.js?v=1" defer></script><script src="./dashboard.js?v=2.5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -14,19 +14,21 @@
   <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SS</span>Sarada Sutar</a>
   <div class="side-label">YOUR EVERYDAY TOOLKIT</div>
   <nav aria-label="Main navigation">
-    <a href="#main" class="active" aria-current="location"><i data-icon="home"></i><span>Overview</span></a>
-    <a href="#tools"><i data-icon="grid"></i><span>All tools</span></a>
-    <a href="#calendar"><i data-icon="calendar"></i><span>Calendar</span></a>
-    <a href="./govt-calendar.html"><i data-icon="book"></i><span>Govt calendars</span></a>
-    <a href="#leavePlanner"><i data-icon="calendar"></i><span>Leave planner</span></a>
-    <a href="./blog/"><i data-icon="book"></i><span>Blog &amp; Photos</span></a>
+    <a href="#main" class="active" aria-current="location"><i data-icon="home"></i><span data-tab-label="overview">Overview</span></a>
+    <a href="#tools"><i data-icon="grid"></i><span data-tab-label="tools">All tools</span></a>
+    <a href="#calendar"><i data-icon="calendar"></i><span data-tab-label="calendar">Calendar</span></a>
+    <a href="./govt-calendar.html"><i data-icon="book"></i><span data-tab-label="government">Govt calendars</span></a>
+    <a href="#leavePlanner"><i data-icon="calendar"></i><span data-tab-label="leave">Leave planner</span></a>
+    <a href="./blog/"><i data-icon="book"></i><span data-tab-label="blog">Blog &amp; Photos</span></a>
   </nav>
   <div class="sidebar-bottom"><div class="side-note"><strong>A little easier, every day.</strong>Useful tools, thoughtfully made.<br>Free for everyone.</div><a class="side-admin" href="./admin.html"><i data-icon="lock"></i>Admin login<i data-icon="arrow"></i></a></div>
 </aside>
+<div class="dashboard-chrome" id="dashboardChrome">
 <header class="topbar">
   <div class="top-title"><span class="desktop-title">Your daily dashboard</span><span class="mobile-brand">Sarada Sutar</span><small>A little clarity for your everyday.</small></div>
   <div class="top-actions"><time id="headerDate"></time><button id="themeToggle" class="icon-button theme-button" type="button" aria-label="Use dark theme" aria-pressed="false"><i data-icon="moon"></i><span id="themeLabel">Dark mode</span></button></div>
 </header>
+</div>
 <section class="notice-board" id="noticeBoard" aria-label="Notice board" hidden>
   <strong class="notice-label"><i data-icon="bell"></i><span id="noticeLabel">Notice</span></strong>
   <div class="notice-lanes">
@@ -40,6 +42,7 @@
     </div>
   </div>
 </section>
+<div id="noticeHome" hidden></div>
 <main id="main" tabindex="-1">
   <div class="main-column">
     <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
@@ -89,6 +92,10 @@
     </section>
   </div>
   <aside class="right-rail" aria-label="Calendar and preferences">
+    <section class="rail-card calendar-cover-panel" id="dashboardCalendarPdfs" aria-labelledby="dashboardCalendarPdfsTitle" hidden>
+      <h3 id="dashboardCalendarPdfsTitle">Government calendar PDFs</h3>
+      <div id="dashboardCalendarCards" class="calendar-cover-grid"></div>
+    </section>
     <section id="calendar" class="calendar" aria-label="Gregorian calendar"><div class="print-title">Sarada Sutar</div><div class="rail-title"><i data-icon="calendar"></i>A moment to plan</div><div class="calhead"><button id="prev" aria-label="Previous month" class="icon-button"><i data-icon="left"></i></button><h2 id="month" aria-live="polite"></h2><button id="next" aria-label="Next month" class="icon-button"><i data-icon="right"></i></button></div><form class="cal-jump" id="jumpForm"><select id="jumpMonth" aria-label="Choose month"></select><input id="jumpYear" aria-label="Choose year" type="number" min="1900" max="2100" step="1" required><button>Go</button></form><div class="grid" id="days" role="group" aria-label="Calendar dates"></div><p id="monthStatus" class="calendar-status" role="status"></p><p id="dateCaption" class="caption"></p><div class="cal-actions"><button id="current" class="secondary">Today</button><button id="print">Print month</button></div><button id="shareMonth" class="share-month quiet-button">Copy month link</button><p class="calendar-note">Gregorian dates · Government holidays are in the collection below.</p></section>
     <section class="rail-card"><div class="mini-icon"><i data-icon="book"></i></div><h3>A calendar you can keep.</h3><p>Find yearly government calendars and links to follow published holidays in Google Calendar.</p><a href="./govt-calendar.html">Open Govt Calendar →</a></section>
     <details class="rail-card view-controls"><summary>Make yourself comfortable</summary><div class="options"><label for="textSize">Text size<select id="textSize"><option value="normal">Standard</option><option value="large">Larger</option></select></label><label><input id="contrast" type="checkbox"> Stronger contrast</label><label><input id="lessMotion" type="checkbox"> Reduce motion</label><button id="resetView">Reset appearance</button><small>Saved on this browser. Press / to find a tool.</small></div></details>

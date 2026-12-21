@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f3f6fb;color:#19304d;font:15px/1.6 system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:22px max(20px,5vw);background:white;border-bottom:1px solid #dce5f0}a{color:#285dba}.brand{font-size:22px;font-weight:800;text-decoration:none;color:#19304d}.brand span{background:#3166ce;color:white;padding:6px 11px;border-radius:10px;margin-right:9px}main{max-width:1060px;margin:34px auto;padding:0 20px}.login{max-width:480px;margin:50px auto;background:white;border:1px solid #dce5f0;border-radius:22px;padding:32px;box-shadow:0 18px 55px #25446b0b}h1{font-size:28px;line-height:1.2;letter-spacing:-.7px}h2{font-size:20px;margin:0 0 14px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#285dba;font-weight:750}.muted{color:#5c6f87;font-size:13px}label{display:block;font-weight:650;font-size:14px;margin:14px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd7e6;border-radius:10px;font:16px system-ui;background:#fbfcfe}input[type=checkbox]{width:auto}button{background:#285dba;border:0;color:white;border-radius:10px;padding:12px 18px;min-height:44px;font:650 14px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#eaf0f9;color:#2a4d7a}.wide{width:100%;margin-top:20px}.message{padding:13px 16px;background:#fff7e4;color:#6d501c;border:1px solid #ecdbb5;border-radius:11px;white-space:pre-wrap}.message:empty{display:none}.workspace{display:grid;gap:20px}.panel{background:white;border:1px solid #dce5f0;border-radius:16px;padding:24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{padding:20px;background:#edf4ff;border-radius:13px}.stat:nth-child(2){background:#edf7f1}.stat strong{display:block;font-size:30px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:140px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.calendar-entry{padding:18px 0;border-top:1px solid #e0e7f0}.calendar-entry h3{margin:0 0 4px}.calendar-entry p{margin:3px 0 12px;overflow-wrap:anywhere}.calendar-entry button{padding:8px 13px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf1;text-align:left}details summary{cursor:pointer;font-weight:650}footer{text-align:center;font-size:12px;color:#61728a;padding:28px}:focus-visible{outline:3px solid #d59a2d;outline-offset:3px}@media(max-width:600px){main{padding:0 14px;margin:20px auto}.login{margin:22px auto;padding:25px}.panel{padding:20px}.brand{font-size:19px}header{padding:18px}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:25px}header a:last-child{font-size:12px}}
-</style><link rel="stylesheet" href="./admin.css?v=2.5"><link rel="stylesheet" href="./blog/blog.css?v=2"><link rel="stylesheet" href="./admin-access.css?v=4"></head><body><header><a class="brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a><a href="./">← Public dashboard</a></header><main>
+</style><link rel="stylesheet" href="./admin.css?v=2.5"><link rel="stylesheet" href="./blog/blog.css?v=2"><link rel="stylesheet" href="./admin-access.css?v=5"></head><body><header><a class="brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a><a href="./">← Public dashboard</a></header><main>
 <section id="login" class="login admin-login" aria-labelledby="adminLoginTitle">
   <div class="admin-login-intro">
     <div class="login-mark" aria-hidden="true">SS</div>
@@ -57,12 +57,13 @@
   </div>
   <div class="admin-layout" id="management">
     <nav class="admin-nav" aria-label="Management sections">
-      <a href="#visitsPanel">Website visits</a>
-      <a href="#noticePanel">Notice board</a>
-      <a href="#calendarPanel">Government calendars</a>
-      <a href="#blogPanel" id="blogNav">Blog &amp; Photos</a>
-      <a href="#backupPanel">Settings backup</a>
-      <a href="#adminAccessPanel" id="adminAccessNav">Admin sign-in</a>
+      <a data-tab-label="visitsAdmin" href="#visitsPanel">Website visits</a>
+      <a data-tab-label="noticeAdmin" href="#noticePanel">Notice board</a>
+      <a data-tab-label="calendarAdmin" href="#calendarPanel">Government calendars</a>
+      <a data-tab-label="blogAdmin" href="#blogPanel" id="blogNav">Blog &amp; Photos</a>
+      <a data-tab-label="backupAdmin" href="#backupPanel">Settings backup</a>
+      <a href="#dashboardLayoutPanel" data-tab-label="layoutAdmin">Dashboard layout</a>
+      <a data-tab-label="accessAdmin" href="#adminAccessPanel" id="adminAccessNav">Admin sign-in</a>
     </nav>
     <div class="admin-content">
       <p id="draftStatus" class="draft-status" role="status" hidden></p>
@@ -150,6 +151,45 @@
   </form>
   </div>
 </details>
+<section id="dashboardLayoutPanel" class="panel dashboard-layout-admin" data-admin-panel aria-labelledby="dashboardLayoutTitle" hidden>
+  <h2 id="dashboardLayoutTitle">Dashboard layout</h2>
+  <form id="dashboardLayoutForm" hidden>
+    <fieldset id="layoutSaveFields">
+      <legend>Tab names and display</legend>
+      <p class="muted">Leave a tab name blank to use its default.</p>
+      <details open><summary>Public dashboard tabs</summary><div class="layout-label-fields">
+        <label>Overview<input type="text" data-label-key="overview" maxlength="32" placeholder="Overview"></label>
+        <label>All tools<input type="text" data-label-key="tools" maxlength="32" placeholder="All tools"></label>
+        <label>Calendar<input type="text" data-label-key="calendar" maxlength="32" placeholder="Calendar"></label>
+        <label>Govt calendars<input type="text" data-label-key="government" maxlength="32" placeholder="Govt calendars"></label>
+        <label>Leave planner<input type="text" data-label-key="leave" maxlength="32" placeholder="Leave planner"></label>
+        <label>Blog &amp; Photos<input type="text" data-label-key="blog" maxlength="32" placeholder="Blog &amp; Photos"></label>
+      </div></details>
+      <details><summary>Admin sidebar tabs</summary><div class="layout-label-fields">
+        <label>Website visits<input type="text" data-label-key="visitsAdmin" maxlength="32" placeholder="Website visits"></label>
+        <label>Notice board<input type="text" data-label-key="noticeAdmin" maxlength="32" placeholder="Notice board"></label>
+        <label>Government calendars<input type="text" data-label-key="calendarAdmin" maxlength="32" placeholder="Government calendars"></label>
+        <label>Blog &amp; Photos<input type="text" data-label-key="blogAdmin" maxlength="32" placeholder="Blog &amp; Photos"></label>
+        <label>Settings backup<input type="text" data-label-key="backupAdmin" maxlength="32" placeholder="Settings backup"></label>
+        <label>Admin sign-in<input type="text" data-label-key="accessAdmin" maxlength="32" placeholder="Admin sign-in"></label>
+        <label>Dashboard layout<input type="text" data-label-key="layoutAdmin" maxlength="32" placeholder="Dashboard layout"></label>
+      </div></details>
+      <div class="layout-label-fields">
+        <label>Public notice position<select id="layoutNoticePosition"><option value="pinned">Keep visible while scrolling</option><option value="top">Show at top only</option><option value="hidden">Hide notice</option></select></label>
+        <label>Notice text<select id="layoutNoticeMotion"><option value="scroll">Scrolling text</option><option value="static">Still text</option></select></label>
+      </div>
+      <p class="muted">Turn on Show notice in the notice editor to display your message.</p>
+      <label class="notice-toggle"><input id="layoutCalendarPreviews" type="checkbox"> Show government calendar PDFs on the right</label>
+      <details id="layoutThumbnailOptions" hidden>
+        <summary>Thumbnails for your published PDFs</summary>
+        <p class="muted">Paste a public HTTPS image link for each PDF you want to show with a custom thumbnail.</p>
+        <div id="layoutThumbnailFields" class="layout-label-fields"></div>
+      </details>
+      <button type="submit">Publish layout</button>
+    </fieldset>
+  </form>
+  <p id="dashboardLayoutStatus" class="message" role="status"></p>
+</section>
 <details class="panel admin-access-panel" id="adminAccessPanel" data-admin-panel hidden>
   <summary>Admin sign-in</summary>
   <p id="adminAccessCurrent" class="admin-access-current"></p>
@@ -165,9 +205,7 @@
           <input id="credentialPassword" name="new-password" type="password" autocomplete="new-password" maxlength="128" aria-describedby="credentialPasswordHint">
           <button id="showCredentialPassword" type="button" class="secondary" aria-controls="credentialPassword" aria-pressed="false">Show</button>
         </div>
-        <p id="credentialPasswordHint" class="muted">Use at least 15 characters. A long passphrase is fine.</p>
-        <label for="confirmCredentialPassword">Confirm new password</label>
-        <input id="confirmCredentialPassword" type="password" autocomplete="new-password" maxlength="128">
+        <p id="credentialPasswordHint" class="muted">Use at least 8 characters. Select Show to check your password before saving.</p>
       </details>
       <div class="actions"><button id="saveManagedCredentials" type="submit">Save sign-in details</button></div>
     </form>
@@ -197,7 +235,8 @@
   </div>
 </section></main><footer>Sarada Sutar · Website administration</footer>
 <script src="./admin-backup.js?v=2.2"></script>
-<script src="./admin-access.js?v=4"></script>
+<script src="./admin-access.js?v=5"></script>
+<script src="./dashboard-layout.js?v=1"></script>
 <script src="./blog/blog-ui.js?v=2"></script>
 <script src="./blog/blog-admin.js?v=2"></script>
 <script>
@@ -251,7 +290,7 @@ function updateDraftStatus() {
 }
 
 function hasUnsavedChanges() {
-  return noticeDirty || calendarDirty || editorDirty || blogAdmin?.hasUnsavedChanges();
+  return noticeDirty || calendarDirty || editorDirty || blogAdmin?.hasUnsavedChanges() || layoutAdmin?.hasUnsavedChanges();
 }
 
 window.addEventListener('beforeunload', event => {
@@ -264,6 +303,7 @@ async function api(action,data={}){if(!endpoint)throw Error('Backend setup is pe
 async function busy(button,fn){button.disabled=true;try{await fn();}catch(e){status(e.message,!token);}finally{button.disabled=false;}}
 function localLogout() {
   adminAccess?.reset();
+  layoutAdmin?.reset();
   blogAdmin?.reset();
   token = '';
   settings = null;
@@ -353,6 +393,7 @@ async function loadAdmin() {
   status('');
   showAdminSection(Boolean(location.hash));
   adminAccess?.load(data.access);
+  layoutAdmin?.load(data.dashboardLayout, calendars);
 }
 $('refresh').onclick=()=>{if(!publishing&&confirm('Reload saved data? Unsaved edits will be discarded.'))busy($('refresh'),loadAdmin);};
 function renderCalendars(){const query=$('calendarSearch').value.trim().toLowerCase(),visible=calendars.filter(c=>(c.year+' '+c.title+' '+c.jurisdiction).toLowerCase().includes(query));$('calendars').replaceChildren();$('calendarCount').textContent=visible.length+' of '+calendars.length+' calendars';$('calendarStat').textContent=settings.calendars.length.toLocaleString('en-IN');if(!visible.length){const empty=document.createElement('p');empty.className='calendar-empty';empty.textContent=calendars.length?'No calendar matches this search.':'No calendars published yet. Add the first yearly calendar below.';$('calendars').append(empty);}for(const c of visible){const box=document.createElement('div');box.className='calendar-entry';const h=document.createElement('h3');h.textContent=c.year+' · '+c.title;const p=document.createElement('p');p.textContent=c.jurisdiction;const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>openEditor(c);const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove from draft';remove.onclick=()=>{calendars=calendars.filter(x=>x.id!==c.id);renderCalendars();calendarDirty=true;updateDraftStatus();$('calendarPublishStatus').textContent='Removed from the draft. Select Publish calendars to update the public website.';};const actions=document.createElement('div');actions.className='actions';actions.append(edit,remove);box.append(h,p,actions);$('calendars').append(box);}}
@@ -447,6 +488,7 @@ $('backupFile').onchange=async()=>{pendingBackup=null;$('backupReview').hidden=t
 $('applyBackup').onclick=()=>{if(!pendingBackup)return;if(editorDirty&&!confirm('Discard edits in the open calendar before applying this backup?'))return;const {notice,calendars:items}=pendingBackup;fillNotice(notice);calendars=structuredClone(items);renderCalendars();editorDirty=false;$('calendarEditor').hidden=true;pendingBackup=null;$('backupReview').hidden=true;noticeDirty=calendarDirty=true;updateDraftStatus();$('backupStatus').textContent='Backup applied to the drafts. Review and publish each draft from its tab.';};
 
 const blogAdmin=window.SaradaBlogAdmin?.init(api);
+const layoutAdmin=window.SaradaDashboardLayout?.initAdmin(api);
 const adminAccess=window.SaradaAdminAccess?.init({
   request:api, signIn:completeSignIn, notifyLogin:(text)=>status(text,true),
   reauthenticate: () => $('logout').click()

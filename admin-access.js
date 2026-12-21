@@ -7,7 +7,6 @@
     const generated = $('generatedPassword');
     const credentialForm = $('managedCredentialsForm');
     const credentialPassword = $('credentialPassword');
-    const confirmation = $('confirmCredentialPassword');
     let endpointUrl = '';
     let passwordMode = 'legacy';
     let configured = false;
@@ -69,7 +68,7 @@
     }
 
     function clearCredentialPassword() {
-      credentialPassword.value = confirmation.value = '';
+      credentialPassword.value = '';
       credentialPassword.type = 'password';
       $('showCredentialPassword').textContent = 'Show';
       $('showCredentialPassword').setAttribute('aria-pressed', 'false');
@@ -244,14 +243,14 @@
         return;
       }
       const password = credentialPassword.value;
-      const changePassword = Boolean(password || confirmation.value);
+      const changePassword = Boolean(password);
       if (!changePassword && (!access.managed || !access.passwordEnabled)) {
-        message('Enter and confirm a new password.', true);
+        message('Enter a new password.', true);
         credentialPassword.focus();
         return;
       }
-      if (changePassword && (Array.from(password).length < 15 || !password.trim() || password !== confirmation.value)) {
-        message('Enter matching passwords of at least 15 characters.', true);
+      if (changePassword && (Array.from(password).length < 8 || !password.trim())) {
+        message('Enter a password of at least 8 characters.', true);
         credentialPassword.focus();
         return;
       }

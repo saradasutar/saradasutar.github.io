@@ -324,3 +324,64 @@ button:disabled{transform:none}
 
 .annual-print-year{display:none}
 @media print{body.print-annual #annualPrintYear{display:block!important;font-size:1.2rem;margin:18px 0 8px;color:#111!important}}
+
+/* The header and a pinned notice share the same sticky area. */
+.dashboard-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+}
+.dashboard-chrome .topbar { position: static; }
+.dashboard-chrome .notice-board:not([hidden]) {
+  margin-block: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html { scroll-padding-top: calc(var(--dashboard-chrome-height, 64px) + 10px); }
+.dashboard-chrome .notice-window { max-height: 21vh; overflow-y: auto; }
+body .notice-board.notice-static .notice-row { grid-template-columns: minmax(0, 1fr); }
+body .notice-board.notice-static .notice-row .notice-pause,
+body .notice-board.notice-static .notice-duplicate { display: none; }
+body .notice-board.notice-static .notice-row .notice-window .notice-track {
+  display: block;
+  width: auto;
+  white-space: normal;
+  animation: none;
+}
+body .notice-board.notice-static .notice-row .notice-window .notice-run { display: grid; min-width: 0; padding: 0; }
+body .notice-board.notice-static .notice-row .notice-window .notice-entry + .notice-entry { padding-inline-start: 0; border: 0; }
+
+.calendar-cover-panel { grid-column: 1 / -1; }
+.calendar-cover-panel h3 { margin: 0 0 12px; }
+.calendar-cover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 12px; }
+.calendar-cover-link {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+.calendar-cover-link:hover { border-color: currentColor; }
+.calendar-cover-link strong { font-size: .85rem; overflow-wrap: anywhere; }
+.calendar-cover-link small { font-size: .74rem; }
+.calendar-cover {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.42;
+  border-radius: 5px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.calendar-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.calendar-cover-type { font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+
+@media print {
+  .dashboard-chrome, .calendar-cover-panel { display: none !important; }
+}

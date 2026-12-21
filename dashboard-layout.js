@@ -1,0 +1,174 @@
+(function () {
+  'use strict';
+
+  const defaults = {
+    overview: 'Overview', tools: 'All tools', calendar: 'Calendar',
+    government: 'Govt calendars', leave: 'Leave planner', blog: 'Blog & Photos',
+    visitsAdmin: 'Website visits', noticeAdmin: 'Notice board',
+    calendarAdmin: 'Government calendars', blogAdmin: 'Blog & Photos',
+    backupAdmin: 'Settings backup', accessAdmin: 'Admin sign-in', layoutAdmin: 'Dashboard layout'
+  };
+  const $ = id => document.getElementById(id);
+
+  function applyLabels(labels) {
+    for (const node of document.querySelectorAll('[data-tab-label]')) {
+      const key = node.dataset.tabLabel;
+      const label = labels?.[key];
+      node.textContent = typeof label === 'string' && label.trim() && label.length <= 32 ? label : defaults[key];
+    }
+  }
+
+  const editionFolder = './in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/';
+  const editions = [
+    {id: 'edition:karnataka-2027', name: 'Karnataka', year: 2027, file: 'karnataka-2027'},
+    {id: 'edition:delhi-2027', name: 'Delhi / New Delhi', year: 2027, file: 'delhi-2027'}
+  ];
+
+  function safeHttps(raw) {
+    try {
+      const url = new URL(raw);
+      return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function renderCalendarCards(layout, calendars, pdfSettings) {
+    const section = $('dashboardCalendarPdfs');
+    if (!section) return;
+    const list = $('dashboardCalendarCards');
+    list.replaceChildren();
+    const choices = new Map((pdfSettings?.items || []).map(({id, mode}) => [id, mode]));
+    const files = editions.map(({id, name, year, file}) => ({
+      id, name, year, pdf: editionFolder + file + '.pdf', image: editionFolder + file + '.webp'
+    }));
+    for (const calendar of calendars) {
+      const pdf = safeHttps(calendar.pdf);
+      if (pdf) files.push({
+        id: 'saved:' + calendar.id, name: calendar.title, year: calendar.year,
+        pdf, image: safeHttps(layout?.thumbnails?.[calendar.id])
+      });
+    }
+    const visible = files.filter(file => choices.get(file.id) !== 'hidden');
+    section.hidden = layout?.calendarPreviews === false || pdfSettings?.enabled === false || !visible.length;
+    if (section.hidden) return;
+
+    for (const file of visible) {
+      const link = document.createElement('a');
+      link.className = 'calendar-cover-link';
+      link.href = file.pdf;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const cover = document.createElement('span');
+      cover.className = 'calendar-cover';
+      const icon = document.createElement('span');
+      icon.className = 'calendar-cover-type';
+      icon.textContent = 'PDF';
+      cover.append(icon);
+      if (file.image && choices.get(file.id) !== 'link') {
+        const image = document.createElement('img');
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.referrerPolicy = 'no-referrer';
+        image.addEventListener('error', () => image.remove(), {once: true});
+        image.src = file.image;
+        cover.append(image);
+      }
+      const label = document.createElement('strong');
+      label.textContent = file.name;
+      const year = document.createElement('small');
+      year.textContent = file.year + ' · Open PDF ↗';
+      link.append(cover, label, year);
+      list.append(link);
+    }
+  }
+
+  function initAdmin(request) {
+    const form = $('dashboardLayoutForm');
+    const status = $('dashboardLayoutStatus');
+    const names = [...form.querySelectorAll('[data-label-key]')];
+    const thumbnailFields = $('layoutThumbnailFields');
+    let saved = null;
+    let dirty = false;
+    let busy = false;
+    let generation = 0;
+
+    function load(layout, calendars) {
+      generation++;
+      saved = layout || null;
+      dirty = busy = false;
+      form.hidden = !saved;
+      thumbnailFields.replaceChildren();
+      status.textContent = saved ? '' : 'Publishing layout choices requires Apps Script v1.5.';
+      applyLabels(saved?.labels);
+      if (!saved) return;
+      for (const field of names) field.value = saved.labels[field.dataset.labelKey] || '';
+      $('layoutNoticePosition').value = saved.noticePosition;
+      $('layoutNoticeMotion').value = saved.noticeMotion;
+      $('layoutCalendarPreviews').checked = saved.calendarPreviews;
+      for (const calendar of calendars.filter(calendar => calendar.pdf)) {
+        const label = document.createElement('label');
+        label.textContent = calendar.title + ' thumbnail URL';
+        const field = document.createElement('input');
+        field.type = 'url';
+        field.maxLength = 600;
+        field.placeholder = 'https://…';
+        field.dataset.calendarId = calendar.id;
+        field.value = saved.thumbnails[calendar.id] || '';
+        label.append(field);
+        thumbnailFields.append(label);
+      }
+      $('layoutThumbnailOptions').hidden = !thumbnailFields.children.length;
+      $('layoutSaveFields').disabled = false;
+    }
+
+    form.oninput = () => {
+      dirty = true;
+      status.textContent = 'Layout changes are ready to publish.';
+    };
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (!saved || busy) return;
+      const thumbnails = Object.create(null);
+      for (const field of thumbnailFields.querySelectorAll('input')) {
+        if (!field.value.trim()) continue;
+        const url = safeHttps(field.value.trim());
+        if (!url) {
+          status.textContent = 'Use a public HTTPS image link.';
+          field.focus();
+          return;
+        }
+        thumbnails[field.dataset.calendarId] = url;
+      }
+      const current = generation;
+      const payload = {
+        revision: saved.revision,
+        labels: Object.fromEntries(names.map(field => [field.dataset.labelKey, field.value.trim()])),
+        noticePosition: $('layoutNoticePosition').value,
+        noticeMotion: $('layoutNoticeMotion').value,
+        calendarPreviews: $('layoutCalendarPreviews').checked,
+        thumbnails
+      };
+      busy = $('layoutSaveFields').disabled = true;
+      status.textContent = 'Publishing layout…';
+      try {
+        const result = await request('saveDashboardLayout', payload);
+        if (generation !== current) return;
+        saved = result;
+        applyLabels(saved.labels);
+        dirty = false;
+        status.textContent = 'Dashboard layout published.';
+      } catch (error) {
+        if (generation === current) status.textContent = error.message;
+      } finally {
+        if (generation === current) busy = $('layoutSaveFields').disabled = false;
+      }
+    };
+
+    return {load, reset: () => load(null, []), hasUnsavedChanges: () => dirty};
+  }
+
+  window.SaradaDashboardLayout = {applyLabels, renderCalendarCards, initAdmin};
+})();
