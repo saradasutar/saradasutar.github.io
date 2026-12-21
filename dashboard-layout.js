@@ -2,8 +2,8 @@
   'use strict';
 
   const defaults = {
-    overview: 'Overview', tools: 'All tools', calendar: 'Calendar',
-    government: 'Govt calendars', leave: 'Leave planner', blog: 'Blog & Photos',
+    overview: 'Home', calendar: 'Holidays',
+    government: 'Downloads', blog: 'Blog',
     visitsAdmin: 'Website visits', noticeAdmin: 'Notice board',
     calendarAdmin: 'Government calendars', blogAdmin: 'Blog & Photos',
     backupAdmin: 'Settings backup', accessAdmin: 'Admin sign-in', layoutAdmin: 'Dashboard layout'
@@ -40,13 +40,14 @@
     list.replaceChildren();
     const choices = new Map((pdfSettings?.items || []).map(({id, mode}) => [id, mode]));
     const files = editions.map(({id, name, year, file}) => ({
-      id, name, year, pdf: editionFolder + file + '.pdf', image: editionFolder + file + '.webp'
+      id, name, year, pdf: editionFolder + file + '.pdf', image: editionFolder + file + '.webp', featured: true
     }));
     for (const calendar of calendars) {
       const pdf = safeHttps(calendar.pdf);
-      if (pdf) files.push({
+      const image = safeHttps(layout?.thumbnails?.[calendar.id]);
+      if (pdf && image && !files.some(file => new URL(file.pdf, location.href).href === pdf)) files.push({
         id: 'saved:' + calendar.id, name: calendar.title, year: calendar.year,
-        pdf, image: safeHttps(layout?.thumbnails?.[calendar.id])
+        pdf, image
       });
     }
     const visible = files.filter(file => choices.get(file.id) !== 'hidden');
@@ -54,6 +55,8 @@
     if (section.hidden) return;
 
     for (const file of visible) {
+      const card = document.createElement('article');
+      card.className = 'calendar-cover-card';
       const link = document.createElement('a');
       link.className = 'calendar-cover-link';
       link.href = file.pdf;
@@ -80,7 +83,17 @@
       const year = document.createElement('small');
       year.textContent = file.year + ' · Open PDF ↗';
       link.append(cover, label, year);
-      list.append(link);
+      card.append(link);
+      if (file.featured) {
+        const download = document.createElement('a');
+        download.className = 'calendar-cover-download';
+        download.href = file.pdf;
+        download.download = '';
+        download.textContent = 'Download PDF';
+        download.setAttribute('aria-label', 'Download ' + file.name + ' ' + file.year + ' PDF');
+        card.append(download);
+      }
+      list.append(card);
     }
   }
 
@@ -145,7 +158,7 @@
       const current = generation;
       const payload = {
         revision: saved.revision,
-        labels: Object.fromEntries(names.map(field => [field.dataset.labelKey, field.value.trim()])),
+        labels: {...saved.labels, ...Object.fromEntries(names.map(field => [field.dataset.labelKey, field.value.trim()]))},
         noticePosition: $('layoutNoticePosition').value,
         noticeMotion: $('layoutNoticeMotion').value,
         calendarPreviews: $('layoutCalendarPreviews').checked,

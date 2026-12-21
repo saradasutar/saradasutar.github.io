@@ -1,13 +1,13 @@
 {
-  "name": "Sarada Sutar · Everyday, made easier.",
+  "name": "Sarada Sutar · Holiday calendars and blog",
   "short_name": "Sarada Sutar",
-  "description": "Free everyday calendars, calculators and useful tools for India.",
+  "description": "Central Government holiday calendars, PDF downloads and the Sarada Sutar blog.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f6fb",
-  "theme_color": "#245bc2",
+  "background_color": "#f6f8f9",
+  "theme_color": "#164a5c",
   "icons": [
     {
       "src": "./favicon.svg?v=2.3",
