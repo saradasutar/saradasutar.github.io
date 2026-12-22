@@ -40,6 +40,8 @@
     }
   }
 
+  request('public', {}).then(data => window.SaradaDashboardLayout?.applyLabels(data.dashboardLayout?.labels)).catch(() => {});
+
   function postCard(post, feature) {
     const article = node('article', 'blog-card' + (feature && post.cover?.data ? ' blog-card-feature' : ''));
     const link = node('a', 'blog-card-link');

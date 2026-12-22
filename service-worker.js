@@ -1,7 +1,7 @@
 'use strict';
 const CACHE_PREFIX = 'sarada-home-';
-const CACHE_NAME = CACHE_PREFIX + 'v9';
-const APP_SHELL=['./','./index.html','./dashboard.css?v=3.6','./dashboard.js?v=3.3','./dashboard-layout.js?v=5','./tool-core.js?v=0.8','./leave-window.js?v=2.0','./central-government-holidays.ics','./govt-calendar.html','./govt-calendar.css?v=2.3','./govt-calendar.js?v=2.2','./holiday-reference.json','./blog/','./blog/blog.css?v=2','./blog/blog-ui.js?v=2','./blog/blog.js?v=2','./blog/cubbon-park.webp','./favicon.svg?v=2.3','./manifest.webmanifest?v=3','./notice-board.json'];
+const CACHE_NAME = CACHE_PREFIX + 'v10';
+const APP_SHELL=['./','./index.html','./dashboard.css?v=4','./dashboard.js?v=4','./dashboard-layout.js?v=6','./tool-core.js?v=0.8','./leave-window.js?v=2.1','./central-government-holidays.ics','./govt-calendar.html','./govt-calendar.css?v=3','./govt-calendar.js?v=3','./calendar-editions.js?v=1','./calendar-editions.json?v=1','./site-sidebar.css?v=1','./site-sidebar.js?v=1','./blog/','./blog/blog.css?v=2','./blog/blog-ui.js?v=2','./blog/blog.js?v=3','./blog/cubbon-park.webp','./favicon.svg?v=2.3','./manifest.webmanifest?v=3','./notice-board.json'];
 const shellPaths = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).pathname));
 const offlinePages = new Set(['/', '/index.html', '/govt-calendar.html', '/blog/']);
 

@@ -5,10 +5,14 @@
   <meta name="description" content="Browse Central Government holidays, download Karnataka and Delhi calendar PDFs, and read Sarada Sutar’s blog.">
   <meta property="og:title" content="Sarada Sutar · Holiday calendars and blog"><meta property="og:description" content="Central Government holiday calendars, downloadable PDFs, and the Sarada Sutar blog."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Holiday calendars and blog</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=3.6">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard-layout.js?v=5" defer></script><script src="./dashboard.js?v=3.3" defer></script>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4">
+  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.1" defer></script><script src="./dashboard-layout.js?v=6" defer></script>
+  <link rel="stylesheet" href="./site-sidebar.css?v=1">
+  <script src="./site-sidebar.js?v=1" defer></script>
+  <script src="./calendar-editions.js?v=1" defer></script>
+  <script src="./dashboard.js?v=4" defer></script>
 </head>
-<body class="calendar-home">
+<body class="calendar-home with-site-sidebar">
 <a class="skip" href="#main">Skip to content</a>
 <div class="dashboard-chrome" id="dashboardChrome">
 <aside class="premium-sidebar" id="siteSidebar" aria-label="Site navigation">
@@ -62,21 +66,24 @@
     </section>
     <section class="rail-card calendar-digital" aria-labelledby="calendarDigitalTitle">
       <h2 id="calendarDigitalTitle">Digital calendar</h2>
-      <a href="./central-government-holidays.ics" download>Download iCal file</a>
+      <p id="feedOffice">Closed holidays</p>
+      <a id="editionFeedDownload" href="./central-government-holidays.ics" download>Download iCal file</a>
       <button id="copyHolidayFeed" class="quiet-button" type="button">Copy subscription link</button>
       <p class="small" id="feedStatus" role="status"></p>
-      <a class="calendar-catalogue-link" href="./govt-calendar.html">All published calendars and yearly lists →</a>
+      <a id="editionCatalogue" class="calendar-catalogue-link" href="./govt-calendar.html">All published calendars and yearly lists →</a>
     </section>
   </aside>
   <div class="main-column" id="calendar">
     <section class="dopt-calendar-card" id="doptCalendarCard" aria-labelledby="doptCalendarTitle">
       <div class="dopt-calendar-head">
-        <div><h2 id="doptCalendarTitle">Holidays by month</h2><p>Central Government · Bengaluru office reference</p></div>
-        <div class="dopt-month-nav"><button id="doptPrev" type="button" class="icon-button" aria-label="Previous month">‹</button><strong id="doptMonthLabel" aria-live="polite"></strong><button id="doptNext" type="button" class="icon-button" aria-label="Next month">›</button><div class="dopt-jump"><select id="doptJumpMonth" aria-label="Jump to holiday month"></select><select id="doptJumpYear" aria-label="Jump to holiday year"><option value="2026">2026</option><option value="2027">2027</option></select><button id="doptToday" type="button" class="secondary">Today</button></div></div>
+        <div><h2 id="doptCalendarTitle">Holidays by month</h2><p id="doptOfficeScope">Central Government offices</p></div>
+        <div class="dopt-month-nav"><button id="doptPrev" type="button" class="icon-button" aria-label="Previous month">‹</button><strong id="doptMonthLabel" aria-live="polite"></strong><button id="doptNext" type="button" class="icon-button" aria-label="Next month">›</button><div class="dopt-jump"><select id="doptJumpMonth" aria-label="Jump to holiday month"></select><select id="doptJumpYear" aria-label="Jump to holiday year"></select><button id="doptToday" type="button" class="secondary">Today</button></div></div>
       </div>
-      <button id="doptListView" class="quiet-button" type="button" aria-pressed="false" aria-controls="doptMonthGrid">List view</button>
+      <div class="edition-controls"><label>Office<select id="doptOffice" disabled></select></label>
+      <label>Show<select id="doptKind"><option value="all">All holidays</option><option value="closed">Closed holidays</option><option value="restricted">Restricted holidays</option></select></label>
+      <button id="doptListView" class="quiet-button" type="button" aria-pressed="false" aria-controls="doptMonthGrid">List view</button></div>
       <div class="dopt-calendar-layout">
-        <div class="dopt-month-grid" id="doptMonthGrid" role="group" aria-label="Monthly calendar with DoPT holidays"></div>
+        <div class="dopt-month-grid" id="doptMonthGrid" role="group" aria-label="Monthly government holidays"></div>
         <aside class="dopt-month-agenda" aria-label="Holidays this month"><div class="dopt-agenda-title">Holidays this month</div><div id="doptHolidayList"></div><p id="doptSelectedDate" class="dopt-selected-date" aria-live="polite">Select a date to see its details.</p></aside>
       </div>
       <p id="nextHoliday" class="next-holiday" role="status"></p>
@@ -85,17 +92,11 @@
         <button id="doptShare" type="button" class="quiet-button">Share month</button>
         <p id="doptShareStatus" role="status"></p>
       </div>
-      <details class="dopt-extra"><summary>Restricted holidays and sources</summary>
-      <div class="dopt-calendar-controls">
-        <div class="dopt-source-toggles">
-          <label class="dopt-toggle"><input id="doptShowCG" type="checkbox" checked> Bengaluru Central Govt RH (2026)</label>
-          <label class="dopt-toggle"><input id="doptShowKarnataka" type="checkbox"> Karnataka State RH (2027) · reference only</label>
-          <label class="dopt-toggle"><input id="doptShowDelhiRH" type="checkbox"> Delhi DoPT RH · reference only</label>
-        </div>
-        <span id="doptShortlistCount" class="dopt-shortlist-count">0 saved in my RH shortlist</span>
-      </div>
-      <div class="dopt-calendar-foot"><span><i class="dopt-dot dopt-dot-holiday"></i> Compulsory holiday</span><span><i class="dopt-dot dopt-dot-cg"></i> Bengaluru CGEWCC closed</span><span><i class="dopt-dot dopt-dot-restricted"></i> Bengaluru CGEWCC RH</span><span><i class="dopt-dot dopt-dot-state"></i> Karnataka State RH reference</span><span><i class="dopt-dot dopt-dot-weekend"></i> Weekend</span><a href="https://nivedi.res.in/holidays.php" target="_blank" rel="noopener noreferrer">Bengaluru CGEWCC 2026 order ↗</a><a href="https://www.nftets.org/adminupload/1779358020Holiday%20Circular.pdf" target="_blank" rel="noopener noreferrer">Bakrid date revision ↗</a><a href="https://m.daijiworld.com/news/newsDisplay?newsID=1335984" target="_blank" rel="noopener noreferrer">Karnataka 2027 RH reference ↗</a><a href="https://dtf.in/wp-content/files/DoPT_O.M._dated_16.07.2026__Holidays_to_be_observed_in_Central_Government_Offices_during_the_year_2027_-_reg...PDF" target="_blank" rel="noopener noreferrer">2027 DoPT OM ↗</a><a href="https://d1jmc0u14z2tmp.cloudfront.net/uploads/media/List-of-Holiday-2026-DoPT-0693911b85f7cc3-00668785.pdf" target="_blank" rel="noopener noreferrer">2026 DoPT OM ↗</a></div>
-      <p class="dopt-calendar-note"><strong>Source and applicability:</strong> Bengaluru 2026 closed and restricted holidays are based on the ICAR-NIVEDI Bengaluru office order issued in pursuance of the Karnataka CGEWCC letter; its Bakrid date was subsequently changed to 28 May 2026 by a CGEWCC Karnataka circular. This is a Bengaluru Central Government office reference; confirm your own department's adopted list and amendments. Karnataka State 2027 RH is a separate state-government list and is not automatically applicable to Central Government offices. Delhi DoPT Annexure-II RH is shown only as a reference when selected. Moon-dependent dates may change.</p>
+      <details class="dopt-extra">
+        <summary>Sources and restricted-holiday shortlist</summary>
+        <div class="dopt-calendar-foot"><span><i class="dopt-dot dopt-dot-holiday"></i> Closed holiday</span><span><i class="dopt-dot dopt-dot-restricted"></i> Restricted holiday</span><span><i class="dopt-dot dopt-dot-weekend"></i> Weekend</span></div>
+        <p class="dopt-shortlist-count" id="doptShortlistCount"></p>
+        <div id="doptSources" class="edition-sources"></div>
       </details>
     </section>
     <details class="leave-planner-card" id="leavePlanner">
@@ -103,7 +104,7 @@
       <form id="leaveForm" class="leave-form"><label for="leaveStart">First day<input id="leaveStart" type="date" min="2026-01-01" max="2027-12-31" required></label><label for="leaveEnd">Last day<input id="leaveEnd" type="date" min="2026-01-01" max="2027-12-31" required></label><label class="leave-saturday"><input id="leaveSaturdayWorking" type="checkbox"> Saturdays are working days in my office</label><button class="primary" type="submit">Preview my days</button></form>
       <p id="leaveError" class="leave-error" role="alert"></p>
       <div id="leaveResult" class="leave-result" hidden><div class="leave-metrics"><div><strong id="leaveTotal">—</strong><span>Calendar days</span></div><div><strong id="leaveWeekend">—</strong><span>Weekend days</span></div><div><strong id="leaveClosed">—</strong><span>Listed closed weekdays</span></div><div class="leave-highlight"><strong id="leaveNeeded">—</strong><span>Possible leave days</span></div></div><p id="leaveSummary" class="leave-summary" role="status"></p><div id="leaveEvents" class="leave-events"></div></div>
-      <p class="leave-caveat">Estimate based on listed DoPT holidays, weekends, and Bengaluru closed dates for 2026. Check your office order for local holidays and duty rosters.</p>
+      <p class="leave-caveat">Estimate based on weekends and listed closed holidays for the selected office. Check your office order for local holidays and duty rosters.</p>
     </details>
   </div>
 </main>

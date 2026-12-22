@@ -3,7 +3,7 @@
  'use strict';
  const DAY=86400000;
  function day(value){
-  if(!/^202[67]-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$/.test(value||''))throw Error('Choose a date in 2026 or 2027.');
+  if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$/.test(value||''))throw Error('Choose a valid calendar date.');
   const [y,m,d]=value.split('-').map(Number),date=new Date(Date.UTC(y,m-1,d));
   if(date.getUTCFullYear()!==y||date.getUTCMonth()!==m-1||date.getUTCDate()!==d)throw Error('Choose a valid date.');
   return date;

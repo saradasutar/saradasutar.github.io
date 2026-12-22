@@ -18,12 +18,6 @@
     }
   }
 
-  const editionFolder = './in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/';
-  const editions = [
-    {id: 'edition:karnataka-2027', name: 'Karnataka', year: 2027, file: 'karnataka-2027'},
-    {id: 'edition:delhi-2027', name: 'Delhi / New Delhi', year: 2027, file: 'delhi-2027'}
-  ];
-
   function safeHttps(raw) {
     try {
       const url = new URL(raw);
@@ -72,20 +66,24 @@
     dialog.showModal();
   }
 
-  function renderCalendarCards(layout, calendars, pdfSettings) {
+  function renderCalendarCards(layout, calendars, pdfSettings, editions = [], office = '') {
     const section = $('dashboardCalendarPdfs');
     if (!section) return;
     const list = $('dashboardCalendarCards');
     list.replaceChildren();
     const preview = $('calendarPreview');
     const choices = new Map((pdfSettings?.items || []).map(({id, mode}) => [id, mode]));
-    const files = editions.map(({id, name, year, file}) => ({
-      id, name, year, pdf: editionFolder + file + '.pdf', image: editionFolder + file + '.webp', featured: true
-    }));
+    const featured = editions.filter(item => item.pdf && item.previewImage);
+    const files = featured.filter(item => !office || item.office === office)
+      .sort((a, b) => b.year - a.year)
+      .map(item => ({
+        id: 'edition:' + item.office + '-' + item.year, name: item.shortName,
+        year: item.year, pdf: item.pdf, image: item.previewImage, featured: true
+      }));
     for (const calendar of calendars) {
       const pdf = safeHttps(calendar.pdf);
       const image = safeHttps(layout?.thumbnails?.[calendar.id]);
-      if (pdf && image && !files.some(file => new URL(file.pdf, location.href).href === pdf)) files.push({
+      if (pdf && image && !featured.some(file => new URL(file.pdf, location.href).href === pdf)) files.push({
         id: 'saved:' + calendar.id, name: calendar.title, year: calendar.year,
         pdf, image
       });

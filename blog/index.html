@@ -7,28 +7,40 @@
   <meta name="description" content="Read articles, browse photos and follow website updates from Sarada Sutar.">
   <link rel="canonical" href="https://saradasutar.github.io/blog/">
   <link rel="icon" href="../favicon.svg?v=2.3" type="image/svg+xml">
-  <link rel="stylesheet" href="../govt-calendar.css?v=2.3">
+  <link rel="stylesheet" href="../govt-calendar.css?v=3">
   <link rel="stylesheet" href="./blog.css?v=2">
   <script src="./blog-ui.js?v=2" defer></script>
-  <script src="./blog.js?v=2" defer></script>
+  <script src="../dashboard-layout.js?v=6" defer></script>
+  <script src="./blog.js?v=3" defer></script>
   <title>Blog &amp; Photos · Sarada Sutar</title>
+  <link rel="stylesheet" href="../site-sidebar.css?v=1">
+  <script src="../site-sidebar.js?v=1" defer></script>
 </head>
-<body class="blog-page">
+<body class="blog-page with-site-sidebar">
   <a class="skip-link" href="#blogMain">Skip to blog</a>
-  <aside class="side-nav" aria-label="Site navigation">
-    <a class="site-brand" href="../"><span aria-hidden="true">SS</span>Sarada Sutar</a>
-    <nav>
-      <a href="../">Overview</a>
-      <a href="../#tools">All tools</a>
-      <a href="../govt-calendar.html">Govt Calendar</a>
-      <a href="./" class="active" aria-current="page">Blog &amp; Photos</a>
-    </nav>
-  </aside>
+  <div class="dashboard-chrome">
+<aside class="premium-sidebar" id="siteSidebar" aria-label="Site navigation">
+  <div class="sidebar-brand-row">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">SS</span><span>Sarada Sutar</span></a>
+    <button class="mobile-rail-close" id="sidebarClose" type="button" aria-label="Close navigation">×</button>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="../"><i data-icon="home"></i><span data-tab-label="overview">Home</span></a>
+    <a href="../#calendar"><i data-icon="calendar"></i><span data-tab-label="calendar">Holidays</span></a>
+    <a href="../govt-calendar.html"><i data-icon="download"></i><span data-tab-label="government">Downloads</span></a>
+    <a href="../blog/" aria-current="page"><i data-icon="book"></i><span data-tab-label="blog">Blog</span></a>
+  </nav>
+  <div class="sidebar-actions">
+    <a class="rail-action" href="../admin.html"><i data-icon="lock"></i><span>Admin login</span></a>
+  </div>
+</aside>
+<header class="sidebar-mobile-bar">
+  <button id="sidebarToggle" type="button" aria-controls="siteSidebar" aria-expanded="false"><i data-icon="menu"></i> <span>Menu</span></button>
+  <a href="../">Sarada Sutar</a>
+</header>
+</div>
   <div class="page-shell">
-    <header class="topbar">
-      <a class="blog-home" href="../">← Dashboard</a>
-      <div class="toplinks"><a href="../admin.html#blogPanel">Admin</a></div>
-    </header>
+    
     <main id="blogMain" class="blog-main" tabindex="-1">
       <div id="blogArchive">
         <section class="blog-hero" aria-labelledby="blogTitle">
@@ -74,9 +86,7 @@
     </main>
     <footer class="blog-footer"><span>Sarada Sutar</span><a href="../admin.html#blogPanel">Admin login</a></footer>
   </div>
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="../">Overview</a><a href="../#tools">Tools</a><a href="../govt-calendar.html">Govt Calendar</a><a href="./" class="active" aria-current="page">Blog &amp; Photos</a>
-  </nav>
+  
   <dialog id="blogPhotoViewer" class="blog-photo-viewer" aria-label="Photo viewer">
     <form method="dialog"><button type="submit" class="blog-button">Close photo</button></form>
     <figure id="blogPhotoFull"></figure>

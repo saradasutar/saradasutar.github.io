@@ -4,3 +4,28 @@
 @media(max-width:480px){.month-cards{grid-template-columns:1fr}.month-card{min-height:0}.filter-row .search-label{flex-basis:100%}.filter-row button{flex:1}.topbar small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{.side-nav,.topbar,.hero,.quick-guide,.filter-row,.documents-panel,.subscription-help,.scope-note,footer,.mobile-nav,.admin-link{display:none!important}.page-shell{margin:0}main{padding:0;max-width:none}.annual-panel{border:0;box-shadow:none;padding:0;margin:0}.month-cards{grid-template-columns:repeat(3,1fr);gap:8px}.month-card{break-inside:avoid;min-height:0;padding:10px}.section-head p{font-size:11px}body{background:#fff}}
+
+/* Calendar library */
+.calendar-library main { padding-bottom:40px; }
+.calendar-library-hero { min-height:0; background:linear-gradient(130deg,#123044,#205967); margin-bottom:20px; }
+.calendar-library-hero h1 { font-family:Georgia,'Times New Roman',serif; font-weight:500; letter-spacing:-.025em; }
+.library-select, .edition-actions { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:end; }
+.library-select label { display:grid; gap:5px; font-size:.88rem; font-weight:700; }
+.library-select select { min-height:40px; background:#fff; color:#173748; border:1px solid #b5ccd5; border-radius:7px; padding:6px 10px; }
+.edition-downloads { display:flex; flex-wrap:wrap; align-items:center; gap:20px; border-radius:19px; }
+#editionCover { width: min(100%, 230px); overflow:hidden; border:1px solid #ccdbe1; border-radius:8px; background:#f5f8fa; }
+#editionImage { width:100%; display:block; }
+.edition-downloads h2 { margin:0 0 12px; }
+.edition-actions { align-items:center; }
+.edition-actions a { color:#185a68; font-size:.91rem; font-weight:700; }
+.edition-sources { font-size:.9rem; overflow-wrap:anywhere; }
+.edition-sources a + a { margin-inline-start:12px; }
+.edition-sources p, #feedStatus { margin-block:9px 0; color:#4b6576; font-size:.9rem; }
+#feedStatus:empty { display:none; }
+.holiday-tag { display:inline-block; margin-top:4px; padding:2px 6px; border-radius:4px; font-weight:700; }
+.holiday-tag.closed { background:#e7f2ee; color:#285648; }
+.holiday-tag.restricted { background:#fff3d7; color:#774d00; }
+@media (max-width:760px) {
+  .calendar-library .hero { padding:22px 17px; }
+}
+@media print { .edition-downloads { display:none!important; } }

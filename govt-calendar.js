@@ -1,21 +1,98 @@
 /* Public government calendar library. No private admin data or credentials. */
 'use strict';
 const $=id=>document.getElementById(id);
-const feedUrl=new URL('./central-government-holidays.ics',location.href).href;
-async function copyUrl(url,status){try{await navigator.clipboard.writeText(url);status.textContent='Subscription URL copied. Paste it in Google Calendar → Other calendars → From URL on a computer.';}catch{status.textContent='Copy this subscription URL: '+url;}}
-$('copyFeed').onclick=()=>copyUrl(feedUrl,$('feedStatus'));
-let holidays=[];
-const monthFormat=new Intl.DateTimeFormat('en-IN',{month:'long',timeZone:'UTC'});
-function renderAnnual(){const year=$('yearSelect').value,query=$('holidaySearch').value.trim().toLowerCase(),container=$('monthCards');container.replaceChildren();let count=0;for(let month=0;month<12;month++){
- const title=monthFormat.format(new Date(Date.UTC(Number(year),month,1)));
- const entries=holidays.filter(h=>h.date.startsWith(year+'-'+String(month+1).padStart(2,'0'))&&(h.name.toLowerCase().includes(query)||title.toLowerCase().includes(query)));
- if(query&&!entries.length)continue;count+=entries.length;
- const card=document.createElement('article');card.className='month-card';const h=document.createElement('h3');h.textContent=title;card.append(h);
- if(!entries.length){const none=document.createElement('p');none.className='no-holiday';none.textContent='No compulsory holiday listed.';card.append(none);}else for(const entry of entries){const row=document.createElement('div');row.className='holiday-row';const date=document.createElement('strong');date.textContent=String(Number(entry.date.slice(8)))+' '+title.slice(0,3);const name=document.createElement('span');name.textContent=entry.name+(entry.moon?' *':'');row.append(date,name);card.append(row);}
- container.append(card);
- }$('annualCount').textContent=count+' listed';if(!container.childElementCount){const p=document.createElement('p');p.className='empty-doc';p.textContent='No listed holidays match this search.';container.append(p);}}
-$('yearSelect').value=new Date().getFullYear()===2026?'2026':'2027';$('yearSelect').onchange=renderAnnual;$('holidaySearch').oninput=renderAnnual;
-fetch('./holiday-reference.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(!Array.isArray(data.holidays)||data.holidays.length!==28)throw Error();holidays=data.holidays;renderAnnual();}).catch(()=>{$('monthCards').textContent='The annual list could not be loaded. Please try again online.';});
+const Editions = window.SaradaEditions;
+async function copyUrl(url, status) {
+  try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Link copied. In Google Calendar, choose Other calendars → From URL on a computer.';
+  } catch {
+    status.textContent = 'Copy this subscription URL: ' + url;
+  }
+}
+
+let edition;
+const monthFormat = new Intl.DateTimeFormat('en-IN', {month: 'long', timeZone: 'UTC'});
+
+function renderAnnual() {
+  if (!edition) return;
+  const query = $('holidaySearch').value.trim().toLowerCase();
+  const container = $('monthCards');
+  const events = Editions.events(edition, $('holidayKind').value);
+  container.replaceChildren();
+  let count = 0;
+  for (let month = 0; month < 12; month++) {
+    const title = monthFormat.format(new Date(Date.UTC(edition.year, month, 1)));
+    const key = edition.year + '-' + String(month + 1).padStart(2, '0');
+    const entries = events.filter(event => event.date.startsWith(key) &&
+      (event.name.toLowerCase().includes(query) || title.toLowerCase().includes(query)));
+    if (!entries.length) continue;
+    count += entries.length;
+    const card = document.createElement('article');
+    card.className = 'month-card';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    card.append(heading);
+    for (const event of entries) {
+      const row = document.createElement('div');
+      row.className = 'holiday-row';
+      const date = document.createElement('strong');
+      date.textContent = Number(event.date.slice(8)) + ' ' + title.slice(0, 3);
+      const detail = document.createElement('span');
+      detail.textContent = event.name + (event.moon ? ' *' : '');
+      const tag = document.createElement('small');
+      tag.className = 'holiday-tag ' + event.kind;
+      tag.textContent = event.kind === 'closed' ? 'Closed' : 'Restricted';
+      detail.append(document.createElement('br'), tag);
+      row.append(date, detail);
+      card.append(row);
+    }
+    container.append(card);
+  }
+  $('annualCount').textContent = count + ' listed';
+  if (!count) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-doc';
+    empty.textContent = 'No holidays match your filters.';
+    container.append(empty);
+  }
+}
+
+function updateEdition(selected) {
+  edition = selected;
+  $('editionTitle').textContent = edition.shortName + ' · ' + edition.year;
+  $('annualEdition').textContent = edition.name + ' · ' + edition.year;
+  const image = $('editionImage');
+  $('editionCover').hidden = !edition.previewImage;
+  if (edition.previewImage) {
+    image.src = edition.previewImage;
+    image.alt = edition.shortName + ' ' + edition.year + ' calendar preview';
+  } else {
+    image.removeAttribute('src');
+  }
+  $('editionPdf').hidden = !edition.pdf;
+  $('editionPdfDownload').hidden = !edition.pdf;
+  if (edition.pdf) $('editionPdf').href = $('editionPdfDownload').href = edition.pdf;
+  $('editionIcal').hidden = false;
+  $('editionIcal').href = Editions.feedLink(edition, true);
+  $('copyFeed').disabled = false;
+  $('feedStatus').textContent = '';
+  Editions.renderSources($('editionSources'), edition);
+  const url = new URL(location.href);
+  url.searchParams.set('office', edition.office);
+  url.searchParams.set('year', edition.year);
+  history.replaceState(null, '', url);
+  renderAnnual();
+}
+
+$('copyFeed').onclick = () => copyUrl(Editions.feedLink(edition), $('feedStatus'));
+$('holidayKind').onchange = renderAnnual;
+$('holidaySearch').oninput = renderAnnual;
+Editions.load().then(editions => {
+  Editions.bindSelection($('officeSelect'), $('yearSelect'), editions, updateEdition);
+}).catch(() => {
+  $('monthCards').textContent = 'Calendar editions could not load. Please refresh to try again.';
+});
 $('printAnnual').onclick=()=>{document.body.classList.add('print-year');window.print();};window.addEventListener('afterprint',()=>document.body.classList.remove('print-year'));
 function safeUrl(raw,calendar=false){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&(!calendar||u.hostname==='calendar.google.com')?u.href:null;}catch{return null;}}
 let documents=[];
@@ -26,4 +103,4 @@ function renderDocuments(){const year=$('documentYear').value,region=$('document
  for(const c of shown){const pdf=safeUrl(c.pdf),google=safeUrl(c.google,true),card=document.createElement('article');card.className='document-card';const meta=document.createElement('span');meta.className='doc-year';meta.textContent=c.year;const title=document.createElement('h3');title.textContent=c.title;const region=document.createElement('p');region.textContent=c.jurisdiction||'Jurisdiction not specified';const actions=document.createElement('div');actions.className='doc-actions';if(pdf){const a=document.createElement('a');a.href=pdf;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open PDF';actions.append(a);if(previewUrl(pdf)){const b=document.createElement('button');b.type='button';b.textContent='Preview here';b.onclick=()=>openViewer(c,pdf);actions.append(b);}}if(google){if(new URL(google).pathname.toLowerCase().endsWith('.ics')){const b=document.createElement('button');b.type='button';b.textContent='Copy Google subscription URL';b.onclick=()=>copyUrl(google,$('documentActionStatus'));actions.append(b);}else{const a=document.createElement('a');a.href=google;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open Google Calendar';actions.append(a);}}card.append(meta,title,region,actions);$('documentList').append(card);}}
 function setFilters(){for(const [id,values,label] of [['documentYear',[...new Set(documents.map(c=>c.year))].sort((a,b)=>b-a),'All years'],['documentRegion',[...new Set(documents.map(c=>c.jurisdiction).filter(Boolean))].sort(),'All jurisdictions']]){const el=$(id);el.replaceChildren(new Option(label,''));for(const value of values)el.append(new Option(value,value));} $('documentFilters').hidden=!documents.length;renderDocuments();}
 $('documentYear').onchange=renderDocuments;$('documentRegion').onchange=renderDocuments;
-(async()=>{try{const config=await fetch('./india-config.json',{cache:'no-store'}).then(r=>r.json()),endpoint=config.backendUrl;if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint||'')){setFilters();return;}async function request(action,data={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),credentials:'omit',signal:controller.signal});const v=await r.json();if(!v.ok)throw Error();return v.data;}finally{clearTimeout(timer);}}if(crypto.randomUUID)request('visit',{id:crypto.randomUUID()}).catch(()=>{});const data=await request('public');documents=(Array.isArray(data.calendars)?data.calendars:[]).filter(c=>c&&Number.isInteger(c.year)&&(safeUrl(c.pdf)||safeUrl(c.google,true))).sort((a,b)=>b.year-a.year);setFilters();}catch{$('documentStatus').hidden=false;$('documentStatus').textContent='Published PDFs are temporarily unavailable. The annual reference and subscription feed above still work.';}})();
+(async()=>{try{const config=await fetch('./india-config.json',{cache:'no-store'}).then(r=>r.json()),endpoint=config.backendUrl;if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint||'')){setFilters();return;}async function request(action,data={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),credentials:'omit',signal:controller.signal});const v=await r.json();if(!v.ok)throw Error();return v.data;}finally{clearTimeout(timer);}}if(crypto.randomUUID)request('visit',{id:crypto.randomUUID()}).catch(()=>{});const data=await request('public');window.SaradaDashboardLayout?.applyLabels(data.dashboardLayout?.labels);documents=(Array.isArray(data.calendars)?data.calendars:[]).filter(c=>c&&Number.isInteger(c.year)&&(safeUrl(c.pdf)||safeUrl(c.google,true))).sort((a,b)=>b.year-a.year);setFilters();}catch{$('documentStatus').hidden=false;$('documentStatus').textContent='Additional calendars are temporarily unavailable.';}})();

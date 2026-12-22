@@ -1,0 +1,957 @@
+[
+  {
+    "office": "karnataka",
+    "year": 2027,
+    "name": "Karnataka · Central Government offices",
+    "sourceUrl": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/karnataka-2027.pdf#page=2",
+    "sourceLabel": "CGEWCC Karnataka annexures",
+    "holidays": [
+      {
+        "date": "2027-01-14",
+        "name": "Makar Sankaranti",
+        "id": "makar-sankaranti"
+      },
+      {
+        "date": "2027-01-26",
+        "name": "Republic Day",
+        "id": "republic-day"
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Id-ul-Fitr",
+        "moon": true,
+        "id": "id-ul-fitr"
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday",
+        "id": "good-friday"
+      },
+      {
+        "date": "2027-04-07",
+        "name": "Ugadi",
+        "id": "ugadi"
+      },
+      {
+        "date": "2027-04-19",
+        "name": "Mahavir Jayanti",
+        "id": "mahavir-jayanti"
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true,
+        "id": "id-ul-zuha-bakrid"
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Buddha Purnima",
+        "id": "buddha-purnima"
+      },
+      {
+        "date": "2027-06-16",
+        "name": "Muharram",
+        "moon": true,
+        "id": "muharram"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Independence Day",
+        "id": "independence-day"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true,
+        "id": "milad-un-nabi-id-e-milad"
+      },
+      {
+        "date": "2027-10-02",
+        "name": "Mahatma Gandhi's Birthday",
+        "id": "mahatma-gandhi-s-birthday"
+      },
+      {
+        "date": "2027-10-08",
+        "name": "Dussehra (Mahanavmi)",
+        "id": "dussehra-mahanavmi"
+      },
+      {
+        "date": "2027-10-09",
+        "name": "Dussehra (Vijayadashami)",
+        "id": "dussehra-vijayadashami"
+      },
+      {
+        "date": "2027-10-29",
+        "name": "Diwali (Deepavali)",
+        "id": "diwali-deepavali"
+      },
+      {
+        "date": "2027-11-14",
+        "name": "Guru Nanak's Birthday",
+        "id": "guru-nanak-s-birthday"
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "id": "christmas-day"
+      }
+    ],
+    "pdf": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/karnataka-2027.pdf",
+    "updated": "2026-12-20",
+    "previewImage": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/karnataka-2027.webp",
+    "restricted": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year’s Day"
+      },
+      {
+        "date": "2027-01-15",
+        "name": "Pongal"
+      },
+      {
+        "date": "2027-02-11",
+        "name": "Basant Panchami / Sri Panchami"
+      },
+      {
+        "date": "2027-02-19",
+        "name": "Shivaji Jayanti"
+      },
+      {
+        "date": "2027-02-20",
+        "name": "Guru Ravidas’s Birthday"
+      },
+      {
+        "date": "2027-03-02",
+        "name": "Swami Dayananda Saraswati’s Birthday"
+      },
+      {
+        "date": "2027-03-05",
+        "name": "Jamat-ul-Vida"
+      },
+      {
+        "date": "2027-03-06",
+        "name": "Maha Shivratri"
+      },
+      {
+        "date": "2027-03-22",
+        "name": "Holika Dahan / Dolyatra"
+      },
+      {
+        "date": "2027-03-23",
+        "name": "Holi"
+      },
+      {
+        "date": "2027-03-28",
+        "name": "Easter Sunday"
+      },
+      {
+        "date": "2027-04-07",
+        "name": "Chaitra Sukladi / Gudi Padava / Cheti Chand / 1st Navratra"
+      },
+      {
+        "date": "2027-04-14",
+        "name": "Vaisakhi / Vishu / Mashadi (Tamil New Year’s Day)"
+      },
+      {
+        "date": "2027-04-15",
+        "name": "Ram Navami / Vaisakhadi (Bengal) / Bahag Bihu (Assam)"
+      },
+      {
+        "date": "2027-05-09",
+        "name": "Tagore’s Birthday / Basava Jayanthi"
+      },
+      {
+        "date": "2027-07-05",
+        "name": "Rath Yatra"
+      },
+      {
+        "date": "2027-08-13",
+        "name": "Varamahalakshmi Vrata"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Parsi New Year’s Day / Navroz"
+      },
+      {
+        "date": "2027-08-17",
+        "name": "Raksha Bandhan"
+      },
+      {
+        "date": "2027-08-25",
+        "name": "Janmashtami (Vaishnav)"
+      },
+      {
+        "date": "2027-09-03",
+        "name": "Gauri Puja"
+      },
+      {
+        "date": "2027-09-04",
+        "name": "Ganesh Chaturthi / Vinayak Chaturthi"
+      },
+      {
+        "date": "2027-09-12",
+        "name": "Onam / Thiru Onam Day"
+      },
+      {
+        "date": "2027-09-29",
+        "name": "Mahalaya Amavasya"
+      },
+      {
+        "date": "2027-10-06",
+        "name": "Dussehra (Saptami)"
+      },
+      {
+        "date": "2027-10-07",
+        "name": "Dussehra (Mahashtami)"
+      },
+      {
+        "date": "2027-10-15",
+        "name": "Maharishi Valmiki’s Birthday"
+      },
+      {
+        "date": "2027-10-18",
+        "name": "Karaka Chaturthi (Karwa Chouth)"
+      },
+      {
+        "date": "2027-10-28",
+        "name": "Naraka Chaturdashi"
+      },
+      {
+        "date": "2027-10-30",
+        "name": "Govardhan Puja"
+      },
+      {
+        "date": "2027-10-31",
+        "name": "Bhai Duj"
+      },
+      {
+        "date": "2027-11-01",
+        "name": "Kannada Rajyotsava"
+      },
+      {
+        "date": "2027-11-04",
+        "name": "Pratihar / Surya Shashthi (Chhath Puja)"
+      },
+      {
+        "date": "2027-11-24",
+        "name": "Guru Teg Bahadur’s Martyrdom Day"
+      },
+      {
+        "date": "2027-12-12",
+        "name": "Hazarat Ali’s Birthday"
+      },
+      {
+        "date": "2027-12-24",
+        "name": "Christmas Eve"
+      }
+    ],
+    "shortName": "Karnataka"
+  },
+  {
+    "office": "delhi",
+    "year": 2027,
+    "name": "Delhi / New Delhi · DoPT",
+    "sourceUrl": "https://www.csir.res.in/sites/default/files/2026-07/holiday-list-eng.pdf#page=4",
+    "sourceLabel": "DoPT O.M. dated 16 July 2026, Annexures I & II",
+    "holidays": [
+      {
+        "date": "2027-01-26",
+        "name": "Republic Day",
+        "id": "republic-day"
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Id-ul-Fitr",
+        "moon": true,
+        "id": "id-ul-fitr"
+      },
+      {
+        "date": "2027-03-23",
+        "name": "Holi",
+        "id": "holi"
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday",
+        "id": "good-friday"
+      },
+      {
+        "date": "2027-04-15",
+        "name": "Ram Navami",
+        "id": "ram-navami"
+      },
+      {
+        "date": "2027-04-19",
+        "name": "Mahavir Jayanti",
+        "id": "mahavir-jayanti"
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true,
+        "id": "id-ul-zuha-bakrid"
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Buddha Purnima",
+        "id": "buddha-purnima"
+      },
+      {
+        "date": "2027-06-16",
+        "name": "Muharram",
+        "moon": true,
+        "id": "muharram"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Independence Day",
+        "id": "independence-day"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true,
+        "id": "milad-un-nabi-id-e-milad"
+      },
+      {
+        "date": "2027-08-25",
+        "name": "Janmashtami (Vaishnav)",
+        "id": "janmashtami-vaishnav"
+      },
+      {
+        "date": "2027-10-02",
+        "name": "Mahatma Gandhi's Birthday",
+        "id": "mahatma-gandhi-s-birthday"
+      },
+      {
+        "date": "2027-10-09",
+        "name": "Dussehra (Vijaya Dashmi)",
+        "id": "dussehra-vijaya-dashmi"
+      },
+      {
+        "date": "2027-10-29",
+        "name": "Diwali (Deepavali)",
+        "id": "diwali-deepavali"
+      },
+      {
+        "date": "2027-11-14",
+        "name": "Guru Nanak's Birthday",
+        "id": "guru-nanak-s-birthday"
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "id": "christmas-day"
+      }
+    ],
+    "pdf": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/delhi-2027.pdf",
+    "updated": "2026-12-20",
+    "previewImage": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/delhi-2027.webp",
+    "restricted": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year’s Day"
+      },
+      {
+        "date": "2027-01-14",
+        "name": "Makar Sankranti / Magha Bihu"
+      },
+      {
+        "date": "2027-01-15",
+        "name": "Pongal / Guru Gobind Singh’s Birthday"
+      },
+      {
+        "date": "2027-02-11",
+        "name": "Sri Panchami / Basant Panchami"
+      },
+      {
+        "date": "2027-02-19",
+        "name": "Shiva Ji Jayanti"
+      },
+      {
+        "date": "2027-02-20",
+        "name": "Guru Ravi Das’s Birthday"
+      },
+      {
+        "date": "2027-03-02",
+        "name": "Swami Dayananda Saraswati’s Birthday"
+      },
+      {
+        "date": "2027-03-05",
+        "name": "Jamat-Ul-Vida"
+      },
+      {
+        "date": "2027-03-06",
+        "name": "Maha Shivratri"
+      },
+      {
+        "date": "2027-03-22",
+        "name": "Holika Dahan / Dolyatra"
+      },
+      {
+        "date": "2027-03-28",
+        "name": "Easter Sunday"
+      },
+      {
+        "date": "2027-04-07",
+        "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand / Navratra"
+      },
+      {
+        "date": "2027-04-14",
+        "name": "Vaisakhi / Vishu / Meshadi"
+      },
+      {
+        "date": "2027-04-15",
+        "name": "Vaisakhadi / Bahag Bihu"
+      },
+      {
+        "date": "2027-05-09",
+        "name": "Guru Rabindranath Tagore’s Birthday"
+      },
+      {
+        "date": "2027-07-05",
+        "name": "Rath Yatra"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Parsi New Year / Navroz"
+      },
+      {
+        "date": "2027-08-17",
+        "name": "Raksha Bandhan"
+      },
+      {
+        "date": "2027-09-04",
+        "name": "Ganesh Chaturthi / Vinayak Chaturthi"
+      },
+      {
+        "date": "2027-09-12",
+        "name": "Onam / Thiru Onam"
+      },
+      {
+        "date": "2027-10-06",
+        "name": "Dussehra (Saptami)"
+      },
+      {
+        "date": "2027-10-07",
+        "name": "Dussehra (Mahashtami)"
+      },
+      {
+        "date": "2027-10-08",
+        "name": "Dussehra (Mahanavami)"
+      },
+      {
+        "date": "2027-10-15",
+        "name": "Maharishi Valmiki’s Birthday"
+      },
+      {
+        "date": "2027-10-18",
+        "name": "Karaka Chaturthi / Karwa Chauth"
+      },
+      {
+        "date": "2027-10-28",
+        "name": "Naraka Chaturdasi"
+      },
+      {
+        "date": "2027-10-30",
+        "name": "Govardhan Puja"
+      },
+      {
+        "date": "2027-10-31",
+        "name": "Bhai Duj"
+      },
+      {
+        "date": "2027-11-04",
+        "name": "Chhath Puja"
+      },
+      {
+        "date": "2027-11-24",
+        "name": "Guru Teg Bahadur’s Martyrdom Day"
+      },
+      {
+        "date": "2027-12-12",
+        "name": "Hazarat Ali’s Birthday"
+      },
+      {
+        "date": "2027-12-24",
+        "name": "Christmas Eve"
+      }
+    ],
+    "shortName": "Delhi / New Delhi"
+  },
+  {
+    "office": "karnataka",
+    "year": 2026,
+    "name": "Karnataka · Central Government offices",
+    "sourceUrl": "https://nivedi.res.in/holidays.php",
+    "sourceLabel": "ICAR–NIVEDI Bengaluru holiday order",
+    "holidays": [
+      {
+        "date": "2026-01-14",
+        "name": "Makara Sankranti",
+        "id": "makara-sankranti"
+      },
+      {
+        "date": "2026-01-26",
+        "name": "Republic Day",
+        "id": "republic-day"
+      },
+      {
+        "date": "2026-03-19",
+        "name": "Ugadi",
+        "id": "ugadi"
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Id-ul-Fitr",
+        "moon": true,
+        "id": "id-ul-fitr"
+      },
+      {
+        "date": "2026-03-31",
+        "name": "Mahavir Jayanti",
+        "id": "mahavir-jayanti"
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday",
+        "id": "good-friday"
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Buddha Purnima",
+        "id": "buddha-purnima"
+      },
+      {
+        "date": "2026-05-28",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true,
+        "id": "id-ul-zuha-bakrid",
+        "amended": true
+      },
+      {
+        "date": "2026-06-26",
+        "name": "Muharram",
+        "moon": true,
+        "id": "muharram"
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Independence Day",
+        "id": "independence-day"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true,
+        "id": "milad-un-nabi-id-e-milad"
+      },
+      {
+        "date": "2026-09-14",
+        "name": "Ganesh Chaturthi",
+        "id": "ganesh-chaturthi"
+      },
+      {
+        "date": "2026-10-02",
+        "name": "Mahatma Gandhi’s Birthday",
+        "id": "mahatma-gandhi-s-birthday"
+      },
+      {
+        "date": "2026-10-20",
+        "name": "Dussehra (Vijaya Dashami)",
+        "id": "dussehra-vijaya-dashami"
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Diwali (Deepavali)",
+        "id": "diwali-deepavali"
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Guru Nanak’s Birthday",
+        "id": "guru-nanak-s-birthday"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "id": "christmas-day"
+      }
+    ],
+    "revisionUrl": "https://www.nftets.org/adminupload/1779358020Holiday%20Circular.pdf",
+    "restricted": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year’s Day"
+      },
+      {
+        "date": "2026-01-03",
+        "name": "Hazrat Ali’s Birthday"
+      },
+      {
+        "date": "2026-01-23",
+        "name": "Basant Panchami / Sri Panchami"
+      },
+      {
+        "date": "2026-02-01",
+        "name": "Guru Ravidas’s Birthday"
+      },
+      {
+        "date": "2026-02-12",
+        "name": "Swami Dayananda Saraswati’s Birthday"
+      },
+      {
+        "date": "2026-02-15",
+        "name": "Maha Shivaratri"
+      },
+      {
+        "date": "2026-02-19",
+        "name": "Shivaji Jayanti"
+      },
+      {
+        "date": "2026-03-03",
+        "name": "Holika Dahan"
+      },
+      {
+        "date": "2026-03-04",
+        "name": "Holi"
+      },
+      {
+        "date": "2026-03-19",
+        "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand"
+      },
+      {
+        "date": "2026-03-20",
+        "name": "Jamat-Ul-Vida"
+      },
+      {
+        "date": "2026-03-26",
+        "name": "Ram Navami"
+      },
+      {
+        "date": "2026-04-05",
+        "name": "Easter Sunday"
+      },
+      {
+        "date": "2026-04-14",
+        "name": "Vaisakhi / Meshadi (Tamil New Year)"
+      },
+      {
+        "date": "2026-04-15",
+        "name": "Vaisakhadi / Bahag Bihu / Vishu"
+      },
+      {
+        "date": "2026-05-09",
+        "name": "Guru Rabindranath Tagore’s Birthday"
+      },
+      {
+        "date": "2026-07-16",
+        "name": "Rath Yatra"
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Parsi New Year / Nauraj"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Onam / Thiru Onam"
+      },
+      {
+        "date": "2026-08-28",
+        "name": "Varamahalakshmi Vrata"
+      },
+      {
+        "date": "2026-08-28",
+        "name": "Raksha Bandhan"
+      },
+      {
+        "date": "2026-09-04",
+        "name": "Janmashtami"
+      },
+      {
+        "date": "2026-10-18",
+        "name": "Dussehra (Saptami)"
+      },
+      {
+        "date": "2026-10-19",
+        "name": "Dussehra (Mahashtami)"
+      },
+      {
+        "date": "2026-10-20",
+        "name": "Dussehra (Mahanavami)"
+      },
+      {
+        "date": "2026-10-26",
+        "name": "Maharishi Valmiki’s Birthday"
+      },
+      {
+        "date": "2026-10-29",
+        "name": "Karaka Chaturthi / Karwa Chauth"
+      },
+      {
+        "date": "2026-11-01",
+        "name": "Kannada Rajyotsava"
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Naraka Chaturdashi"
+      },
+      {
+        "date": "2026-11-09",
+        "name": "Govardhan Puja"
+      },
+      {
+        "date": "2026-11-11",
+        "name": "Bhai Duj"
+      },
+      {
+        "date": "2026-11-15",
+        "name": "Pratihar Shashthi / Chhath Puja"
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Guru Teg Bahadur’s Martyrdom Day"
+      },
+      {
+        "date": "2026-12-23",
+        "name": "Hazrat Ali’s Birthday"
+      },
+      {
+        "date": "2026-12-24",
+        "name": "Christmas Eve"
+      }
+    ],
+    "shortName": "Karnataka"
+  },
+  {
+    "office": "delhi",
+    "year": 2026,
+    "name": "Delhi / New Delhi · DoPT",
+    "sourceUrl": "https://rb.indianrailways.gov.in/uploads/directorate/establishment/2025/Letter_20250805_HolidaysList2026.pdf#page=5",
+    "sourceLabel": "DoPT O.M. dated 3 July 2025, Annexures I & II",
+    "holidays": [
+      {
+        "date": "2026-01-26",
+        "name": "Republic Day",
+        "id": "republic-day"
+      },
+      {
+        "date": "2026-03-04",
+        "name": "Holi",
+        "id": "holi"
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Id-ul-Fitr",
+        "moon": true,
+        "id": "id-ul-fitr"
+      },
+      {
+        "date": "2026-03-26",
+        "name": "Ram Navami",
+        "id": "ram-navami"
+      },
+      {
+        "date": "2026-03-31",
+        "name": "Mahavir Jayanti",
+        "id": "mahavir-jayanti"
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday",
+        "id": "good-friday"
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Buddha Purnima",
+        "id": "buddha-purnima"
+      },
+      {
+        "date": "2026-05-28",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true,
+        "id": "id-ul-zuha-bakrid",
+        "amended": true
+      },
+      {
+        "date": "2026-06-26",
+        "name": "Muharram",
+        "moon": true,
+        "id": "muharram"
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Independence Day",
+        "id": "independence-day"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true,
+        "id": "milad-un-nabi-id-e-milad"
+      },
+      {
+        "date": "2026-09-04",
+        "name": "Janmashtami (Vaishnav)",
+        "id": "janmashtami-vaishnav"
+      },
+      {
+        "date": "2026-10-02",
+        "name": "Mahatma Gandhi's Birthday",
+        "id": "mahatma-gandhi-s-birthday"
+      },
+      {
+        "date": "2026-10-20",
+        "name": "Dussehra",
+        "id": "dussehra"
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Diwali (Deepavali)",
+        "id": "diwali-deepavali"
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Guru Nanak's Birthday",
+        "id": "guru-nanak-s-birthday"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "id": "christmas-day"
+      }
+    ],
+    "pdf": "https://rb.indianrailways.gov.in/uploads/directorate/establishment/2025/Letter_20250805_HolidaysList2026.pdf",
+    "revisionUrl": "https://www.icmr.gov.in/icmrobject/uploads/Circular/1779704410_changeofdateofholidayonaccountofid-u-zuha.pdf#page=2",
+    "restricted": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year’s Day"
+      },
+      {
+        "date": "2026-01-03",
+        "name": "Hazarat Ali’s Birthday"
+      },
+      {
+        "date": "2026-01-14",
+        "name": "Makar Sankranti / Magha Bihu / Pongal"
+      },
+      {
+        "date": "2026-01-23",
+        "name": "Sri Panchami / Basant Panchami"
+      },
+      {
+        "date": "2026-02-01",
+        "name": "Guru Ravi Das’s Birthday"
+      },
+      {
+        "date": "2026-02-12",
+        "name": "Swami Dayananda Saraswati’s Birthday"
+      },
+      {
+        "date": "2026-02-15",
+        "name": "Maha Shivratri"
+      },
+      {
+        "date": "2026-02-19",
+        "name": "Shiva Ji Jayanti"
+      },
+      {
+        "date": "2026-03-03",
+        "name": "Holika Dahan / Dolyatra"
+      },
+      {
+        "date": "2026-03-19",
+        "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand"
+      },
+      {
+        "date": "2026-03-20",
+        "name": "Jamat-Ul-Vida"
+      },
+      {
+        "date": "2026-04-05",
+        "name": "Easter Sunday"
+      },
+      {
+        "date": "2026-04-14",
+        "name": "Vaisakhi / Vishu / Meshadi"
+      },
+      {
+        "date": "2026-04-15",
+        "name": "Vaisakhadi / Bahag Bihu"
+      },
+      {
+        "date": "2026-05-09",
+        "name": "Guru Rabindranath Tagore’s Birthday"
+      },
+      {
+        "date": "2026-07-16",
+        "name": "Rath Yatra"
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Parsi New Year / Nauraj"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Onam / Thiru Onam"
+      },
+      {
+        "date": "2026-08-28",
+        "name": "Raksha Bandhan"
+      },
+      {
+        "date": "2026-09-14",
+        "name": "Ganesh Chaturthi / Vinayak Chaturthi"
+      },
+      {
+        "date": "2026-10-18",
+        "name": "Dussehra (Saptami)"
+      },
+      {
+        "date": "2026-10-19",
+        "name": "Dussehra (Mahashtami)"
+      },
+      {
+        "date": "2026-10-20",
+        "name": "Dussehra (Mahanavami)"
+      },
+      {
+        "date": "2026-10-26",
+        "name": "Maharishi Valmiki’s Birthday"
+      },
+      {
+        "date": "2026-10-29",
+        "name": "Karaka Chaturthi / Karwa Chauth"
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Naraka Chaturdasi"
+      },
+      {
+        "date": "2026-11-09",
+        "name": "Govardhan Puja"
+      },
+      {
+        "date": "2026-11-11",
+        "name": "Bhai Duj"
+      },
+      {
+        "date": "2026-11-15",
+        "name": "Chhath Puja"
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Guru Teg Bahadur’s Martyrdom Day"
+      },
+      {
+        "date": "2026-12-23",
+        "name": "Hazarat Ali’s Birthday"
+      },
+      {
+        "date": "2026-12-24",
+        "name": "Christmas Eve"
+      }
+    ],
+    "shortName": "Delhi / New Delhi"
+  }
+]
