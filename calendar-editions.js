@@ -106,8 +106,8 @@
     }
 
     const notes = document.createElement('p');
-    notes.textContent = 'Edition updated ' + formatDate(edition.updated) +
-      '. Confirm your office order. * Dates may change with moon sighting.';
+    notes.textContent = (edition.updated ? 'Edition updated ' + formatDate(edition.updated) + '. ' : '') +
+      'Confirm your office order. * Dates may change with moon sighting.';
     element.replaceChildren(link(edition.sourceUrl, edition.sourceLabel));
     if (edition.revisionUrl) element.append(link(edition.revisionUrl, 'Bakrid amendment'));
     element.append(notes);

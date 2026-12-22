@@ -97,7 +97,7 @@
       }
     ],
     "pdf": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/karnataka-2027.pdf",
-    "updated": "2026-12-20",
+    "updated": "2026-12-22",
     "previewImage": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/karnataka-2027.webp",
     "restricted": [
       {
@@ -345,7 +345,7 @@
       }
     ],
     "pdf": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/delhi-2027.pdf",
-    "updated": "2026-12-20",
+    "updated": "2026-12-22",
     "previewImage": "./in/Sarada_Sutar_Admin_and_Calendar_Update/calendar-docs/delhi-2027.webp",
     "restricted": [
       {
@@ -720,7 +720,8 @@
         "name": "Christmas Eve"
       }
     ],
-    "shortName": "Karnataka"
+    "shortName": "Karnataka",
+    "updated": "2026-12-22"
   },
   {
     "office": "delhi",
@@ -952,6 +953,7 @@
         "name": "Christmas Eve"
       }
     ],
-    "shortName": "Delhi / New Delhi"
+    "shortName": "Delhi / New Delhi",
+    "updated": "2026-12-22"
   }
 ]

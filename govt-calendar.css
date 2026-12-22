@@ -29,3 +29,5 @@
   .calendar-library .hero { padding:22px 17px; }
 }
 @media print { .edition-downloads { display:none!important; } }
+
+[hidden] { display:none!important; }
