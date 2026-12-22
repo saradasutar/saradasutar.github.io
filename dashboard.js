@@ -60,7 +60,11 @@ function initHolidayCalendar(editions) {
   let doptSelected = '';
   let doptRange = null;
   let doptSavedRH = [];
-  const sharedMonth = params.get('month');
+  const sharedDate = params.get('date');
+  if (Editions.validDate(sharedDate) && editions.some(item => item.office === holidayOffice.value && item.year === Number(sharedDate.slice(0, 4)))) {
+    doptSelected = sharedDate;
+  }
+  const sharedMonth = doptSelected ? doptSelected.slice(0, 7) : params.get('month');
   const matches = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(sharedMonth || '');
   if (matches) {
     doptYear = Number(matches[1]);
@@ -88,9 +92,7 @@ function setHolidayListView(useList) {
   listViewToggle.setAttribute('aria-pressed', String(useList));
   $('doptMonthGrid').hidden = useList;
   $('doptCalendarCard').classList.toggle('is-list-view', useList);
-  if (!doptSelected) {
-    $('doptSelectedDate').textContent = useList ? 'Select a holiday to see its details.' : 'Select a date to see its details.';
-  }
+  if (!doptSelected) renderDateDetails();
 }
 setHolidayListView(readStore('sarada-holiday-list-view', false) === true);
 listViewToggle.onclick = () => {
@@ -128,14 +130,14 @@ function renderDoptCalendar(){
   if(doptRange&&key>=doptRange.start&&key<=doptRange.end)b.classList.add('is-leave-range');
   b.setAttribute('aria-label',date.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(events.length?': '+events.map(e=>e.name).join(', '):''));
   if(events.length)b.title=events.map(e=>e.name).join(' · ');
-  b.onclick=()=>{doptSelected=key;renderDoptCalendar();showDoptDate(key);};
+  b.onclick = () => selectDate(key);
   grid.append(b);
  }
  const list=$('doptHolidayList');list.replaceChildren();
  if(!monthEvents.length){const p=document.createElement('p');p.className='dopt-no-holidays';p.textContent='No holidays match this filter for the month.';list.append(p);}
  const addAgenda=(h)=>{
   const isRH=h.kind==='restricted',row=document.createElement('div');row.className='dopt-agenda-row '+(isRH?'restricted-rh':'compulsory');
-  const pick=document.createElement('button');pick.type='button';pick.className='dopt-holiday-item';pick.onclick=()=>{doptSelected=h.date;renderDoptCalendar();showDoptDate(h.date);};
+  const pick=document.createElement('button');pick.type='button';pick.className='dopt-holiday-item';pick.onclick = () => selectDate(h.date);
   const date=new Date(h.date+'T00:00:00'),day=document.createElement('span');day.className='dopt-holiday-date';day.textContent=date.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
   const name=document.createElement('span');name.className='dopt-holiday-name';name.textContent=h.name+(h.moon?' *':'')+' · '+kindName(h);
   pick.append(day,name);row.append(pick);
@@ -147,12 +149,73 @@ function renderDoptCalendar(){
  $('doptPrev').disabled = yearIndex === 0 && doptMonth === 0;
  $('doptNext').disabled = yearIndex === years.length - 1 && doptMonth === 11;
  $('doptShortlistCount').textContent = doptSavedRH.length + ' saved dates for ' + edition.shortName;
- if(doptSelected&&doptSelected.startsWith(monthKey))showDoptDate(doptSelected);else $('doptSelectedDate').textContent = $('doptMonthGrid').hidden
-  ? 'Select a holiday to see its details.' : 'Select a date to see its details.';
+ renderDateDetails();
 }
-function showDoptDate(key){
- const events=eventsOnDate(key),d=new Date(key+'T00:00:00');
- $('doptSelectedDate').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — '+(events.length?events.map(e=>e.name+' ('+kindName(e)+')').join(' · '):'No holiday matches this filter.');
+function selectDate(date) {
+  doptYear = Number(date.slice(0, 4));
+  doptMonth = Number(date.slice(5, 7)) - 1;
+  doptSelected = date;
+  renderDoptCalendar();
+  $('doptSelectedDate').focus();
+}
+
+function renderDateDetails() {
+  const heading = $('doptSelectedDate');
+  const list = $('doptDateEvents');
+  const note = $('doptDateNote');
+  const share = $('doptShareDate');
+  const status = $('doptDateStatus');
+  const inMonth = doptSelected.startsWith(doptYear + '-' + String(doptMonth + 1).padStart(2, '0'));
+  const date = inMonth ? doptSelected : '';
+  list.replaceChildren();
+  list.hidden = note.hidden = share.hidden = true;
+  status.textContent = '';
+  if (!date) {
+    heading.textContent = $('doptMonthGrid').hidden ? 'Select a holiday to see its details' : 'Select a date to see its details';
+    return;
+  }
+
+  const entries = eventsOnDate(date);
+  heading.textContent = new Date(date + 'T00:00:00Z').toLocaleDateString('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+  list.hidden = !entries.length;
+  note.hidden = entries.length > 0 && !entries.some(event => event.moon);
+  note.textContent = entries.length ? '* Dates may change with moon sighting.' : 'No holidays match the current filter.';
+  for (const event of entries) {
+    const item = document.createElement('li');
+    const name = document.createElement('span');
+    name.textContent = event.name + (event.moon ? ' *' : '') + ' · ' + kindName(event);
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'quiet-button';
+    save.textContent = 'Download event (.ics)';
+    save.setAttribute('aria-label', 'Download ' + event.name + ' calendar event');
+    save.onclick = () => {
+      const blob = new Blob([Editions.eventFile(event, edition)], {type: 'text/calendar;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = edition.office + '-' + event.date + '.ics';
+      heading.after(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    };
+    item.append(name, save);
+    list.append(item);
+  }
+  share.hidden = false;
+  share.onclick = () => {
+    const url = Editions.dateLink('./', holidayOffice.value, date, kindSelect.value);
+    const title = heading.textContent + ' · ' + edition.shortName;
+    return shareCalendarLink(title, url, status, 'Date link copied.');
+  };
+}
+
+function shareCalendarLink(title, url, status, message) {
+  const share = window.SaradaDashboardLayout?.shareLink;
+  return share ? share(title, url, status, message) : copyText(url, status, message);
 }
  kindSelect.onchange = renderDoptCalendar;
  function moveMonth(step) {
@@ -188,10 +251,7 @@ $('doptShare').onclick = () => {
   url.hash = 'calendar';
   const title = $('doptMonthLabel').textContent + ' · ' + edition.shortName + ' holidays';
   const status = $('doptShareStatus');
-  if (window.SaradaDashboardLayout?.shareLink) {
-    return window.SaradaDashboardLayout.shareLink(title, url.href, status, 'Month link copied.');
-  }
-  return copyText(url.href, status, 'Month link copied.');
+  return shareCalendarLink(title, url.href, status, 'Month link copied.');
 };
 $('doptPrint').onclick=()=>{document.body.classList.add('print-dopt');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-dopt'));
@@ -223,18 +283,41 @@ function selectOffice() {
   }
   const saved = readStore(savedKey(), []);
   doptSavedRH = Array.isArray(saved) ? saved : [];
-  const next = Editions.nextHoliday(editions, holidayOffice.value, today);
-  $('nextHoliday').textContent = next ?
-    'Next listed closed holiday · ' + next.name + ' · ' + Editions.formatDate(next.date) + ' · ' +
-    (next.daysAway === 0 ? 'Today' : next.daysAway === 1 ? 'Tomorrow' : next.daysAway + ' days away') :
-    'No upcoming closed holidays in the published editions.';
-  doptSelected = '';
+  renderUpcoming();
   clearLeaveResult();
   refreshCalendarCards();
 }
+function renderUpcoming() {
+  const upcoming = Editions.upcomingHolidays(editions, holidayOffice.value, today).slice(0, 3);
+  const list = $('upcomingDates');
+  $('upcomingHolidays').hidden = !upcoming.length;
+  list.replaceChildren();
+  for (const entry of upcoming) {
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    const date = document.createElement('time');
+    date.dateTime = entry.date;
+    date.textContent = Editions.formatDate(entry.date);
+    const name = document.createElement('strong');
+    name.textContent = entry.names.join(' · ') + (entry.provisional ? ' *' : '');
+    const distance = document.createElement('span');
+    distance.textContent = entry.daysAway === 0 ? 'Today' : entry.daysAway === 1 ? 'Tomorrow' : 'In ' + entry.daysAway + ' days';
+    button.append(date, name, distance);
+    button.onclick = () => {
+      if (kindSelect.value === 'restricted') kindSelect.value = 'closed';
+      selectDate(entry.date);
+    };
+    row.append(button);
+    list.append(row);
+  }
+}
+
 holidayOffice.onchange = () => {
+  doptSelected = '';
   writeStore('sarada-calendar-office', holidayOffice.value);
   const url = new URL(location.href);
+  url.searchParams.delete('date');
   url.searchParams.set('office', holidayOffice.value);
   url.searchParams.set('month', doptYear + '-' + String(doptMonth + 1).padStart(2, '0'));
   history.replaceState(null, '', url);
@@ -261,6 +344,9 @@ $('leaveForm').onsubmit=e=>{
 };
 
   selectOffice();
+  if (doptSelected && location.hash === '#calendar') {
+    requestAnimationFrame(() => $('doptSelectedDate').focus());
+  }
 }
 
 // Public notice. Edit the announcement in the admin dashboard.

@@ -5,12 +5,12 @@
   <meta name="description" content="Browse Central Government holidays, download Karnataka and Delhi calendar PDFs, and read Sarada Sutar’s blog.">
   <meta property="og:title" content="Sarada Sutar · Holiday calendars and blog"><meta property="og:description" content="Central Government holiday calendars, downloadable PDFs, and the Sarada Sutar blog."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Holiday calendars and blog</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4">
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4.1">
   <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.1" defer></script><script src="./dashboard-layout.js?v=6" defer></script>
   <link rel="stylesheet" href="./site-sidebar.css?v=1">
   <script src="./site-sidebar.js?v=1" defer></script>
-  <script src="./calendar-editions.js?v=2" defer></script>
-  <script src="./dashboard.js?v=4" defer></script>
+  <script src="./calendar-editions.js?v=3" defer></script>
+  <script src="./dashboard.js?v=4.1" defer></script>
 </head>
 <body class="calendar-home with-site-sidebar">
 <a class="skip" href="#main">Skip to content</a>
@@ -55,25 +55,16 @@
     <h1 id="pageTitle">Government holiday calendars</h1>
     <p>Check holidays by month or download annual calendars for Karnataka and Delhi.</p>
     <div class="calendar-home-actions">
-      <a href="#publicCalendars" class="calendar-home-primary">Calendar downloads</a>
+      <a href="#calendar" class="calendar-home-primary">Browse holidays</a>
+      <a href="#publicCalendars">Calendar downloads</a>
       <a href="./blog/">Read the blog →</a>
     </div>
   </section>
-  <aside class="right-rail" id="publicCalendars" aria-label="Calendar downloads">
-    <section class="rail-card calendar-cover-panel" id="dashboardCalendarPdfs" aria-labelledby="dashboardCalendarPdfsTitle" hidden>
-      <h2 id="dashboardCalendarPdfsTitle">Calendar PDFs</h2>
-      <div id="dashboardCalendarCards" class="calendar-cover-grid"></div>
-    </section>
-    <section class="rail-card calendar-digital" aria-labelledby="calendarDigitalTitle">
-      <h2 id="calendarDigitalTitle">Digital calendar</h2>
-      <p id="feedOffice">Closed holidays</p>
-      <a id="editionFeedDownload" href="./central-government-holidays.ics" download>Download iCal file</a>
-      <button id="copyHolidayFeed" class="quiet-button" type="button">Copy subscription link</button>
-      <p class="small" id="feedStatus" role="status"></p>
-      <a id="editionCatalogue" class="calendar-catalogue-link" href="./govt-calendar.html">All published calendars and yearly lists →</a>
-    </section>
-  </aside>
   <div class="main-column" id="calendar">
+    <section id="upcomingHolidays" class="upcoming-holidays" aria-labelledby="upcomingTitle" hidden>
+      <h2 id="upcomingTitle">Upcoming closed holidays</h2>
+      <ul id="upcomingDates"></ul>
+    </section>
     <section class="dopt-calendar-card" id="doptCalendarCard" aria-labelledby="doptCalendarTitle">
       <div class="dopt-calendar-head">
         <div><h2 id="doptCalendarTitle">Holidays by month</h2><p id="doptOfficeScope">Central Government offices</p></div>
@@ -84,9 +75,15 @@
       <button id="doptListView" class="quiet-button" type="button" aria-pressed="false" aria-controls="doptMonthGrid">List view</button></div>
       <div class="dopt-calendar-layout">
         <div class="dopt-month-grid" id="doptMonthGrid" role="group" aria-label="Monthly government holidays"></div>
-        <aside class="dopt-month-agenda" aria-label="Holidays this month"><div class="dopt-agenda-title">Holidays this month</div><div id="doptHolidayList"></div><p id="doptSelectedDate" class="dopt-selected-date" aria-live="polite">Select a date to see its details.</p></aside>
+        <aside class="dopt-month-agenda" aria-label="Holidays this month"><div class="dopt-agenda-title">Holidays this month</div><div id="doptHolidayList"></div></aside>
       </div>
-      <p id="nextHoliday" class="next-holiday" role="status"></p>
+      <section class="holiday-date-details" aria-labelledby="doptSelectedDate">
+        <h3 id="doptSelectedDate" tabindex="-1">Select a date to see its details</h3>
+        <ul id="doptDateEvents" hidden></ul>
+        <p id="doptDateNote" hidden></p>
+        <button id="doptShareDate" class="quiet-button" type="button" hidden>Share date</button>
+        <p id="doptDateStatus" role="status"></p>
+      </section>
       <div class="month-actions">
         <button id="doptPrint" type="button" class="quiet-button">Print month</button>
         <button id="doptShare" type="button" class="quiet-button">Share month</button>
@@ -107,6 +104,20 @@
       <p class="leave-caveat">Estimate based on weekends and listed closed holidays for the selected office. Check your office order for local holidays and duty rosters.</p>
     </details>
   </div>
+  <aside class="right-rail" id="publicCalendars" aria-label="Calendar downloads">
+    <section class="rail-card calendar-cover-panel" id="dashboardCalendarPdfs" aria-labelledby="dashboardCalendarPdfsTitle" hidden>
+      <h2 id="dashboardCalendarPdfsTitle">Calendar PDFs</h2>
+      <div id="dashboardCalendarCards" class="calendar-cover-grid"></div>
+    </section>
+    <section class="rail-card calendar-digital" aria-labelledby="calendarDigitalTitle">
+      <h2 id="calendarDigitalTitle">Digital calendar</h2>
+      <p id="feedOffice">Closed holidays</p>
+      <a id="editionFeedDownload" href="./central-government-holidays.ics" download>Download iCal file</a>
+      <button id="copyHolidayFeed" class="quiet-button" type="button">Copy subscription link</button>
+      <p class="small" id="feedStatus" role="status"></p>
+      <a id="editionCatalogue" class="calendar-catalogue-link" href="./govt-calendar.html">All published calendars and yearly lists →</a>
+    </section>
+  </aside>
 </main>
 <footer>
   <span>Sarada Sutar</span>

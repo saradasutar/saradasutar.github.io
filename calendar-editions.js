@@ -70,18 +70,74 @@
     return url.href;
   }
 
-  function nextHoliday(editions, office, asOf = today()) {
-    const days = editions.filter(item => item.office === office)
-      .flatMap(item => item.holidays.map(holiday => ({...holiday, edition: item})))
-      .filter(item => item.date >= asOf)
-      .sort((a, b) => a.date.localeCompare(b.date));
-    const first = days[0];
-    if (!first) return null;
-    return {
-      ...first,
-      name: days.filter(item => item.date === first.date).map(item => item.name).join(' · '),
-      daysAway: Math.round((Date.parse(first.date) - Date.parse(asOf)) / day)
-    };
+  function upcomingHolidays(editions, office, asOf = today()) {
+    const holidays = editions.filter(item => item.office === office).flatMap(item => item.holidays)
+      .filter(holiday => holiday.date >= asOf).sort((a, b) => a.date.localeCompare(b.date));
+    const dates = new Map();
+    for (const holiday of holidays) {
+      if (!dates.has(holiday.date)) dates.set(holiday.date, {date: holiday.date, names: [], provisional: false});
+      const entry = dates.get(holiday.date);
+      entry.names.push(holiday.name);
+      entry.provisional ||= Boolean(holiday.moon);
+    }
+    return [...dates.values()].map(entry => ({
+      ...entry,
+      daysAway: Math.round((Date.parse(entry.date) - Date.parse(asOf)) / day)
+    }));
+  }
+
+  function dateLink(path, office, date, kind = 'all') {
+    const url = new URL(path, location.href);
+    url.searchParams.set('office', office);
+    url.searchParams.set('date', date);
+    if (kind !== 'all') url.searchParams.set('show', kind);
+    url.hash = 'calendar';
+    return url.href;
+  }
+
+  function validDate(key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key || '')) return false;
+    const date = new Date(key + 'T00:00:00Z');
+    return Number.isFinite(+date) && date.toISOString().slice(0, 10) === key;
+  }
+
+  function eventFile(holiday, edition) {
+    function escape(value) {
+      return value.replaceAll('\\', '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&');
+    }
+
+    function fold(line) {
+      const encoder = new TextEncoder();
+      const segments = [''];
+      let bytes = 0;
+      for (const character of line) {
+        const size = encoder.encode(character).length;
+        if (bytes + size > 75) {
+          segments.push(' ');
+          bytes = 1;
+        }
+        segments[segments.length - 1] += character;
+        bytes += size;
+      }
+      return segments.join('\r\n');
+    }
+
+    const compact = date => date.replaceAll('-', '');
+    const nextDate = new Date(Date.parse(holiday.date) + day).toISOString().slice(0, 10);
+    const eventId = holiday.id || 'restricted-' + holiday.date + '-' +
+      holiday.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const description = edition.shortName + ' · ' + (holiday.kind === 'closed' ? 'Closed holiday.' : 'Restricted holiday. Confirm approval with your office.') +
+      (holiday.moon ? ' The date may change with moon sighting.' : '');
+    return [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sarada Sutar//Government calendar editions//EN',
+      'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:' + edition.office + '-' + edition.year + '-' + eventId + '@saradasutar.github.io',
+      'DTSTAMP:' + compact(edition.updated || edition.year + '-01-01') + 'T000000Z',
+      'DTSTART;VALUE=DATE:' + compact(holiday.date), 'DTEND;VALUE=DATE:' + compact(nextDate),
+      'SUMMARY:' + escape(holiday.name), 'DESCRIPTION:' + escape(description),
+      'URL:' + new URL((holiday.amended && edition.revisionUrl) || edition.sourceUrl, location.href).href,
+      'END:VEVENT', 'END:VCALENDAR'
+    ].map(fold).join('\r\n') + '\r\n';
   }
 
   function events(edition, kind) {
@@ -114,5 +170,5 @@
   }
 
   window.SaradaEditions = {today, formatDate, monthName, load, bindSelection, editionLink,
-    nextHoliday, events, feedLink, renderSources};
+    upcomingHolidays, dateLink, validDate, eventFile, events, feedLink, renderSources};
 })();

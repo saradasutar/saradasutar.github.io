@@ -39,7 +39,10 @@ function renderAnnual() {
       const date = document.createElement('strong');
       date.textContent = Number(event.date.slice(8)) + ' ' + title.slice(0, 3);
       const detail = document.createElement('span');
-      detail.textContent = event.name + (event.moon ? ' *' : '');
+      const link = document.createElement('a');
+      link.href = Editions.dateLink('./', edition.office, event.date);
+      link.textContent = event.name + (event.moon ? ' *' : '');
+      detail.append(link);
       const tag = document.createElement('small');
       tag.className = 'holiday-tag ' + event.kind;
       tag.textContent = event.kind === 'closed' ? 'Closed' : 'Restricted';

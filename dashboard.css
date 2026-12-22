@@ -621,3 +621,44 @@ body.calendar-home.high-contrast { --line: var(--muted); }
 .edition-sources a + a { margin-inline-start:10px; }
 .dopt-agenda-row.restricted-rh { border-inline-start:3px solid #d49a22; padding-inline-start:7px; }
 @media print { .edition-controls { display:none; } }
+
+.upcoming-holidays {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 13px clamp(12px, 2vw, 22px);
+}
+.upcoming-holidays h2 { font-size: .99rem; margin: 0 0 4px; }
+.upcoming-holidays ul, .holiday-date-details ul { list-style: none; padding: 0; margin: 0; }
+.upcoming-holidays li + li { border-top: 1px solid var(--line); }
+.upcoming-holidays button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 100px minmax(0, 1fr) max-content;
+  gap: 8px;
+  align-items: center;
+  text-align: start;
+  min-height: 44px;
+  padding: 6px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font-size: .84rem;
+}
+.upcoming-holidays button:hover { background: var(--soft); }
+.upcoming-holidays time { color: var(--primary); font-weight: 700; }
+.upcoming-holidays button span { color: var(--muted); font-size: .77rem; }
+.holiday-date-details { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.holiday-date-details h3 { margin: 0; font-size: .91rem; }
+.holiday-date-details h3:focus { outline-offset: 3px; scroll-margin-block-start: 12px; }
+.holiday-date-details li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 9px; font-size: .85rem; }
+.holiday-date-details li + li { border-top: 1px solid var(--line); }
+.holiday-date-details .quiet-button { min-height: 40px; padding-inline: 4px; font-size: .8rem; }
+.holiday-date-details p { font-size: .82rem; color: var(--muted); margin: 6px 0 0; overflow-wrap: anywhere; }
+.holiday-date-details p:empty { display: none; }
+@media (max-width: 470px) {
+  .upcoming-holidays button { grid-template-columns: minmax(0, 1fr) max-content; gap: 1px 8px; }
+  .upcoming-holidays strong { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print { .upcoming-holidays, .holiday-date-details { display: none !important; } }
