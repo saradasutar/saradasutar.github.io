@@ -662,3 +662,19 @@ body.calendar-home.high-contrast { --line: var(--muted); }
   .upcoming-holidays strong { grid-column: 1 / -1; grid-row: 2; }
 }
 @media print { .upcoming-holidays, .holiday-date-details { display: none !important; } }
+
+.weekend-options { padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.weekend-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:8px 16px; }
+.weekend-heading h2, .leave-custom-title { margin:0; font-size:1rem; }
+.weekend-heading p, #weekendStatus { color:var(--muted); font-size:.83rem; margin:3px 0 0; }
+.weekend-heading label { display:grid; gap:3px; font-size:.8rem; font-weight:700; }
+.weekend-heading select { min-height:40px; }
+.weekend-options .leave-saturday { margin-block:10px 4px; display:flex; align-items:center; gap:8px; }
+#weekendStatus:empty { display:none; }
+#weekendDates { margin:4px 0 0; padding:0; list-style:none; }
+#weekendDates li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-top:1px solid var(--line); }
+#weekendDates li strong, #weekendDates li small { display:block; }
+#weekendDates li strong { font-size:.88rem; }
+#weekendDates li small { color:var(--muted); font-size:.8rem; }
+#weekendDates button { min-height:40px; }
+.leave-custom-title { margin-block:15px 8px; }

@@ -5,12 +5,12 @@
   <meta name="description" content="Browse Central Government holidays, download Karnataka and Delhi calendar PDFs, and read Sarada Sutar’s blog.">
   <meta property="og:title" content="Sarada Sutar · Holiday calendars and blog"><meta property="og:description" content="Central Government holiday calendars, downloadable PDFs, and the Sarada Sutar blog."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Holiday calendars and blog</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4.1">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.1" defer></script><script src="./dashboard-layout.js?v=6" defer></script>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4.2">
+  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.2" defer></script><script src="./dashboard-layout.js?v=6" defer></script>
   <link rel="stylesheet" href="./site-sidebar.css?v=1">
   <script src="./site-sidebar.js?v=1" defer></script>
   <script src="./calendar-editions.js?v=3" defer></script>
-  <script src="./dashboard.js?v=4.1" defer></script>
+  <script src="./dashboard.js?v=4.2" defer></script>
 </head>
 <body class="calendar-home with-site-sidebar">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +57,7 @@
     <div class="calendar-home-actions">
       <a href="#calendar" class="calendar-home-primary">Browse holidays</a>
       <a href="#publicCalendars">Calendar downloads</a>
+      <a href="#leavePlanner" id="openLeavePlanner">Plan a long weekend</a>
       <a href="./blog/">Read the blog →</a>
     </div>
   </section>
@@ -98,9 +99,19 @@
     </section>
     <details class="leave-planner-card" id="leavePlanner">
       <summary>Leave planner</summary>
-      <form id="leaveForm" class="leave-form"><label for="leaveStart">First day<input id="leaveStart" type="date" min="2026-01-01" max="2027-12-31" required></label><label for="leaveEnd">Last day<input id="leaveEnd" type="date" min="2026-01-01" max="2027-12-31" required></label><label class="leave-saturday"><input id="leaveSaturdayWorking" type="checkbox"> Saturdays are working days in my office</label><button class="primary" type="submit">Preview my days</button></form>
+      <section class="weekend-options" aria-labelledby="weekendTitle">
+        <div class="weekend-heading">
+          <div><h2 id="weekendTitle">Upcoming long weekends</h2><p id="weekendScope"></p></div>
+          <label>Leave required<select id="weekendMode"><option value="none">No leave</option><option value="one">1 day of leave</option></select></label>
+        </div>
+        <label class="leave-saturday"><input id="leaveSaturdayWorking" type="checkbox"> Saturdays are working days in my office</label>
+        <p id="weekendStatus" role="status"></p>
+        <ul id="weekendDates"></ul>
+      </section>
+      <h2 class="leave-custom-title">Calculate a date range</h2>
+      <form id="leaveForm" class="leave-form"><label for="leaveStart">First day<input id="leaveStart" type="date" min="2026-01-01" max="2027-12-31" required></label><label for="leaveEnd">Last day<input id="leaveEnd" type="date" min="2026-01-01" max="2027-12-31" required></label><button class="primary" type="submit">Preview my days</button></form>
       <p id="leaveError" class="leave-error" role="alert"></p>
-      <div id="leaveResult" class="leave-result" hidden><div class="leave-metrics"><div><strong id="leaveTotal">—</strong><span>Calendar days</span></div><div><strong id="leaveWeekend">—</strong><span>Weekend days</span></div><div><strong id="leaveClosed">—</strong><span>Listed closed weekdays</span></div><div class="leave-highlight"><strong id="leaveNeeded">—</strong><span>Possible leave days</span></div></div><p id="leaveSummary" class="leave-summary" role="status"></p><div id="leaveEvents" class="leave-events"></div></div>
+      <div id="leaveResult" class="leave-result" hidden><div class="leave-metrics"><div><strong id="leaveTotal">—</strong><span>Calendar days</span></div><div><strong id="leaveWeekend">—</strong><span>Weekend days</span></div><div><strong id="leaveClosed">—</strong><span>Listed closed weekdays</span></div><div class="leave-highlight"><strong id="leaveNeeded">—</strong><span>Possible leave days</span></div></div><p id="leaveSummary" class="leave-summary" role="status" tabindex="-1"></p><div id="leaveEvents" class="leave-events"></div></div>
       <p class="leave-caveat">Estimate based on weekends and listed closed holidays for the selected office. Check your office order for local holidays and duty rosters.</p>
     </details>
   </div>

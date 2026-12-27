@@ -260,8 +260,59 @@ $('copyHolidayFeed').onclick = () => copyText(Editions.feedLink(edition), $('fee
   'Link copied. In Google Calendar, choose Other calendars → From URL.');
 
 const leaveStart = $('leaveStart'), leaveEnd = $('leaveEnd');
+const saturdayWorking = $('leaveSaturdayWorking');
+const weekendMode = $('weekendMode');
+const leaveForm = $('leaveForm');
+const leavePlanner = $('leavePlanner');
+let officeClosedDates = [];
+
+function renderLongWeekends() {
+  const list = $('weekendDates');
+  list.replaceChildren();
+  const officeName = holidayOffice.selectedOptions[0].textContent;
+  $('weekendScope').textContent = officeName + ' · ' +
+    (saturdayWorking.checked ? 'Sunday weekend' : 'Saturday and Sunday weekends');
+  const options = window.IndiaLeaveWindow.breaks(years, officeClosedDates, today, saturdayWorking.checked, weekendMode.value === 'one');
+  $('weekendStatus').textContent = options.length ? '' : 'No matching breaks in the published calendar years.';
+  const dateFormat = new Intl.DateTimeFormat('en-IN', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+  for (const option of options.slice(0, 4)) {
+    const row = document.createElement('li');
+    const details = document.createElement('div');
+    const dates = document.createElement('strong');
+    dates.textContent = dateFormat.formatRange(new Date(option.start + 'T00:00:00Z'), new Date(option.end + 'T00:00:00Z'));
+    const note = document.createElement('small');
+    note.textContent = option.days + ' days off · ' +
+      (option.leaveDate ? 'Use leave on ' + Editions.formatDate(option.leaveDate) : 'No leave needed');
+    if (officeClosedDates.some(holiday => holiday.moon && holiday.date >= option.start && holiday.date <= option.end)) {
+      note.textContent += ' · Holiday date may change';
+    }
+    details.append(dates, note);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiet-button';
+    button.textContent = 'Preview';
+    button.setAttribute('aria-label', 'Preview break from ' + dates.textContent);
+    button.onclick = () => {
+      leaveStart.value = option.start;
+      leaveEnd.value = option.end;
+      leaveForm.requestSubmit();
+      $('leaveSummary').focus();
+    };
+    row.append(details, button);
+    list.append(row);
+  }
+}
+
+$('openLeavePlanner').onclick = () => { leavePlanner.open = true; };
+if (location.hash === '#leavePlanner') leavePlanner.open = true;
+weekendMode.onchange = renderLongWeekends;
+saturdayWorking.onchange = () => {
+  clearLeaveResult();
+  renderLongWeekends();
+};
 function selectOffice() {
   const officeEditions = editions.filter(item => item.office === holidayOffice.value);
+  officeClosedDates = officeEditions.flatMap(item => item.holidays);
   years = officeEditions.map(item => item.year).sort((a, b) => a - b);
   $('doptJumpYear').replaceChildren(...years.map(year => new Option(year, year)));
   if (!years.includes(doptYear)) {
@@ -284,6 +335,7 @@ function selectOffice() {
   const saved = readStore(savedKey(), []);
   doptSavedRH = Array.isArray(saved) ? saved : [];
   renderUpcoming();
+  renderLongWeekends();
   clearLeaveResult();
   refreshCalendarCards();
 }
@@ -324,8 +376,8 @@ holidayOffice.onchange = () => {
   selectOffice();
 };
 function clearLeaveResult(){doptRange=null;$('leaveResult').hidden=true;$('leaveError').textContent='';renderDoptCalendar();}
-[leaveStart,leaveEnd,$('leaveSaturdayWorking')].forEach(el=>el.addEventListener('change',clearLeaveResult));
-$('leaveForm').onsubmit=e=>{
+[leaveStart,leaveEnd].forEach(el=>el.addEventListener('change',clearLeaveResult));
+leaveForm.onsubmit=e=>{
  e.preventDefault();$('leaveError').textContent='';$('leaveResult').hidden=true;
  try{
   const startYear = Number(leaveStart.value.slice(0, 4));
@@ -333,8 +385,7 @@ $('leaveForm').onsubmit=e=>{
   for (let year = startYear; year <= endYear; year++) {
     if (!years.includes(year)) throw Error('Choose dates covered by published calendar editions.');
   }
-  const closed = editions.filter(item => item.office === holidayOffice.value).flatMap(item => item.holidays);
-  const p = window.IndiaLeaveWindow.plan(leaveStart.value, leaveEnd.value, closed, [], $('leaveSaturdayWorking').checked);
+  const p = window.IndiaLeaveWindow.plan(leaveStart.value, leaveEnd.value, officeClosedDates, [], saturdayWorking.checked);
   for(const [id,value] of [['leaveTotal',p.span],['leaveWeekend',p.weekends],['leaveClosed',p.closed],['leaveNeeded',p.leaveDays]])$(id).textContent=String(value);
   $('leaveSummary').textContent=p.leaveDays+' possible working '+(p.leaveDays===1?'day':'days')+' in this '+p.span+'-day period. Restricted holidays are not subtracted.';
   const list=$('leaveEvents');list.replaceChildren();
