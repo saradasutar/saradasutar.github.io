@@ -79,14 +79,83 @@ function initHolidayCalendar(editions) {
   const eventsOnDate = date => monthEvents.filter(event => event.date === date);
   const kindName = event => event.kind === 'closed' ? 'Closed' : 'Restricted';
   const savedKey = () => holidayOffice.value === 'karnataka' ? 'india-dopt-rh-shortlist' : 'sarada-rh-' + holidayOffice.value;
-  function toggleDoptRH(date) {
-    const index = doptSavedRH.indexOf(date);
-    if (index >= 0) doptSavedRH.splice(index, 1);
-    else doptSavedRH.push(date);
-    writeStore(savedKey(), doptSavedRH);
+  const shortlist = $('rhShortlist');
+  const shortlistSummary = $('doptShortlistCount');
+  const shortlistList = $('rhSavedDates');
+  $('openShortlist').onclick = () => {
+    shortlist.open = true;
+    shortlistSummary.focus();
+    shortlist.scrollIntoView({block: 'nearest'});
+  };
+
+  function changeSavedDate(date, save) {
+    const previous = doptSavedRH;
+    doptSavedRH = save ? [...previous, date].sort() : previous.filter(value => value !== date);
+    if (!writeStore(savedKey(), doptSavedRH)) {
+      doptSavedRH = previous;
+      $('rhStatus').textContent = 'This browser could not save the change.';
+      return false;
+    }
     renderDoptCalendar();
-    [...$('doptHolidayList').querySelectorAll('[data-save-date]')].find(button => button.dataset.saveDate === date)?.focus();
+    renderShortlist();
+    $('rhStatus').textContent = Editions.formatDate(date) + (save ? ' saved.' : ' removed from saved holidays.');
+    return true;
   }
+
+  function renderShortlist() {
+    const office = holidayOffice.value;
+    const editionDates = editions.filter(item => item.office === office).flatMap(item => item.restricted);
+    const names = new Map();
+    for (const holiday of editionDates) {
+      if (!names.has(holiday.date)) names.set(holiday.date, []);
+      names.get(holiday.date).push(holiday.name);
+    }
+    shortlistSummary.textContent = 'Saved restricted holidays (' + doptSavedRH.length + ')';
+    $('openShortlist').textContent = 'Saved holidays (' + doptSavedRH.length + ')';
+    $('rhEmpty').hidden = doptSavedRH.length > 0;
+    shortlistList.replaceChildren();
+    for (const [index, date] of doptSavedRH.entries()) {
+      const row = document.createElement('li');
+      const details = document.createElement('div');
+      const dateLabel = Editions.formatDate(date);
+      const title = document.createElement('strong');
+      title.textContent = dateLabel;
+      const description = document.createElement('p');
+      description.textContent = names.get(date)?.join(' · ') || 'This date is no longer listed as restricted for this office.';
+      details.append(title, description);
+
+      const actions = document.createElement('div');
+      actions.className = 'rh-shortlist-actions';
+      if (names.has(date)) {
+        const view = document.createElement('a');
+        view.href = Editions.dateLink('./', office, date, 'restricted');
+        view.textContent = 'View date';
+        view.setAttribute('aria-label', 'View ' + dateLabel);
+        view.onclick = event => {
+          if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (kindSelect.value === 'closed') kindSelect.value = 'all';
+          selectDate(date);
+        };
+        actions.append(view);
+      }
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'quiet-button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove saved date ' + dateLabel);
+      remove.onclick = () => {
+        if (changeSavedDate(date, false)) {
+          const buttons = shortlistList.querySelectorAll('button');
+          (buttons[index] || buttons[index - 1] || shortlistSummary).focus();
+        }
+      };
+      actions.append(remove);
+      row.append(details, actions);
+      shortlistList.append(row);
+    }
+  }
+
 const listViewToggle = $('doptListView');
 function setHolidayListView(useList) {
   listViewToggle.setAttribute('aria-pressed', String(useList));
@@ -141,14 +210,18 @@ function renderDoptCalendar(){
   const date=new Date(h.date+'T00:00:00'),day=document.createElement('span');day.className='dopt-holiday-date';day.textContent=date.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
   const name=document.createElement('span');name.className='dopt-holiday-name';name.textContent=h.name+(h.moon?' *':'')+' · '+kindName(h);
   pick.append(day,name);row.append(pick);
-  if(isRH){const saved=doptSavedRH.includes(h.date),save=document.createElement('button');save.type='button';save.dataset.saveDate=h.date;save.className='dopt-rh-save';save.textContent=saved?'★ Saved':'☆ Save';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',(saved?'Remove ':'Add ')+h.name+' from personal RH shortlist');save.onclick=()=>toggleDoptRH(h.date);row.append(save);}
+  if(isRH){const saved=doptSavedRH.includes(h.date),save=document.createElement('button');save.type='button';save.dataset.saveDate=h.date;save.className='dopt-rh-save';save.textContent=saved?'★ Saved':'☆ Save';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',(saved?'Remove ':'Add ')+h.name+' from personal RH shortlist');save.onclick=()=>{
+    if (changeSavedDate(h.date, !saved)) {
+      const matching = Array.from(list.querySelectorAll('[data-save-date]')).filter(button => button.dataset.saveDate === h.date);
+      (matching.find(button => button.getAttribute('aria-label').endsWith(h.name+' from personal RH shortlist')) || matching[0])?.focus();
+    }
+  };row.append(save);}
   list.append(row);
  };
  monthEvents.forEach(addAgenda);
  const yearIndex = years.indexOf(doptYear);
  $('doptPrev').disabled = yearIndex === 0 && doptMonth === 0;
  $('doptNext').disabled = yearIndex === years.length - 1 && doptMonth === 11;
- $('doptShortlistCount').textContent = doptSavedRH.length + ' saved dates for ' + edition.shortName;
  renderDateDetails();
 }
 function selectDate(date) {
@@ -333,7 +406,9 @@ function selectOffice() {
     leaveEnd.value = proposed > max ? max : proposed;
   }
   const saved = readStore(savedKey(), []);
-  doptSavedRH = Array.isArray(saved) ? saved : [];
+  doptSavedRH = Array.isArray(saved) ? [...new Set(saved.filter(Editions.validDate))].sort() : [];
+  $('rhStatus').textContent = '';
+  renderShortlist();
   renderUpcoming();
   renderLongWeekends();
   clearLeaveResult();

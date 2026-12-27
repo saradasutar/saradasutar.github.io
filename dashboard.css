@@ -678,3 +678,14 @@ body.calendar-home.high-contrast { --line: var(--muted); }
 #weekendDates li small { color:var(--muted); font-size:.8rem; }
 #weekendDates button { min-height:40px; }
 .leave-custom-title { margin-block:15px 8px; }
+
+.edition-controls #openShortlist { min-height:40px; margin:0; }
+.rh-shortlist-note { color:var(--muted); font-size:.83rem; margin:5px 4px; }
+#rhStatus:empty { display:none; }
+.rh-shortlist-list { list-style:none; padding:0; margin:0; }
+.rh-shortlist-list li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; padding:8px 4px; border-top:1px solid var(--line); font-size:.88rem; }
+.rh-shortlist-list li p { margin:2px 0 0; }
+.rh-shortlist-actions { display:flex; gap:12px; align-items:center; }
+.rh-shortlist-actions a { color:var(--primary); font-weight:700; }
+.rh-shortlist-actions a, .rh-shortlist-actions button { display:inline-flex; align-items:center; min-height:40px; }
+@media print { #rhShortlist, #rhStatus { display:none!important; } }
