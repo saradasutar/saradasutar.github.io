@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#164a5c"><meta name="color-scheme" content="light dark"><link rel="manifest" href="./manifest.webmanifest?v=3"><link rel="canonical" href="https://saradasutar.github.io/">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19352f"><meta name="color-scheme" content="light dark"><link rel="manifest" href="./manifest.webmanifest?v=3"><link rel="canonical" href="https://saradasutar.github.io/">
   <meta name="description" content="Browse Central Government holidays, download Karnataka and Delhi calendar PDFs, and read Sarada Sutar’s blog.">
   <meta property="og:title" content="Sarada Sutar · Holiday calendars and blog"><meta property="og:description" content="Central Government holiday calendars, downloadable PDFs, and the Sarada Sutar blog."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Holiday calendars and blog</title>
   <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4.3">
   <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.2" defer></script><script src="./dashboard-layout.js?v=6" defer></script>
   <link rel="stylesheet" href="./site-sidebar.css?v=1">
+  <link rel="stylesheet" href="./public-design.css?v=1">
   <script src="./site-sidebar.js?v=1" defer></script>
   <script src="./calendar-editions.js?v=3" defer></script>
-  <script src="./dashboard.js?v=4.3" defer></script>
+  <script src="./dashboard.js?v=4.4" defer></script>
 </head>
 <body class="calendar-home with-site-sidebar">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,21 +52,26 @@
 </section>
 <div id="noticeHome" hidden></div>
 <main id="main" tabindex="-1">
-  <section class="calendar-intro" aria-labelledby="pageTitle">
-    <h1 id="pageTitle">Government holiday calendars</h1>
-    <p>Check holidays by month or download annual calendars for Karnataka and Delhi.</p>
-    <div class="calendar-home-actions">
-      <a href="#calendar" class="calendar-home-primary">Browse holidays</a>
-      <a href="#publicCalendars">Calendar downloads</a>
-      <a href="#leavePlanner" id="openLeavePlanner">Plan a long weekend</a>
-      <a href="./blog/">Read the blog →</a>
+  <section class="calendar-intro public-hero" aria-labelledby="pageTitle">
+    <div class="hero-story">
+      <p class="hero-category"><i data-icon="calendar"></i> Central Government calendars</p>
+      <h1 id="pageTitle">Holidays, <em>at a glance.</em></h1>
+      <p class="hero-description">Find closed and restricted holidays for Karnataka and Delhi. Check dates, plan a break, or download your annual calendar.</p>
+      <div class="calendar-home-actions">
+        <a href="#calendar" class="calendar-home-primary">Browse holidays <span aria-hidden="true">↓</span></a>
+        <a href="#publicCalendars" class="hero-download"><i data-icon="download"></i> Downloads</a>
+        <a href="#leavePlanner" id="openLeavePlanner">Plan a long weekend</a>
+      </div>
     </div>
-  </section>
-  <div class="main-column" id="calendar">
     <section id="upcomingHolidays" class="upcoming-holidays" aria-labelledby="upcomingTitle" hidden>
-      <h2 id="upcomingTitle">Upcoming closed holidays</h2>
+      <div class="upcoming-header">
+        <h2 id="upcomingTitle">Upcoming closed holidays</h2>
+        <span id="upcomingOffice"></span>
+      </div>
       <ul id="upcomingDates"></ul>
     </section>
+  </section>
+  <div class="main-column" id="calendar">
     <section class="dopt-calendar-card" id="doptCalendarCard" aria-labelledby="doptCalendarTitle">
       <div class="dopt-calendar-head">
         <div><h2 id="doptCalendarTitle">Holidays by month</h2><p id="doptOfficeScope">Central Government offices</p></div>
@@ -124,22 +130,22 @@
   </div>
   <aside class="right-rail" id="publicCalendars" aria-label="Calendar downloads">
     <section class="rail-card calendar-cover-panel" id="dashboardCalendarPdfs" aria-labelledby="dashboardCalendarPdfsTitle" hidden>
-      <h2 id="dashboardCalendarPdfsTitle">Calendar PDFs</h2>
+      <h2 id="dashboardCalendarPdfsTitle"><i data-icon="download"></i> Calendar PDFs</h2>
       <div id="dashboardCalendarCards" class="calendar-cover-grid"></div>
     </section>
     <section class="rail-card calendar-digital" aria-labelledby="calendarDigitalTitle">
-      <h2 id="calendarDigitalTitle">Digital calendar</h2>
+      <h2 id="calendarDigitalTitle"><i data-icon="calendar"></i> Digital calendar</h2>
       <p id="feedOffice">Closed holidays</p>
       <a id="editionFeedDownload" href="./central-government-holidays.ics" download>Download iCal file</a>
       <button id="copyHolidayFeed" class="quiet-button" type="button">Copy subscription link</button>
       <p class="small" id="feedStatus" role="status"></p>
-      <a id="editionCatalogue" class="calendar-catalogue-link" href="./govt-calendar.html">All published calendars and yearly lists →</a>
+      <a id="editionCatalogue" class="calendar-catalogue-link" href="./govt-calendar.html">Browse the annual calendar library →</a>
     </section>
   </aside>
 </main>
 <footer>
   <span>Sarada Sutar</span>
-  <div class="footer-links"><a href="#main">Back to top ↑</a></div>
+  <div class="footer-links"><a href="./blog/">Blog</a><a href="#main">Back to top ↑</a></div>
 </footer>
 <dialog class="calendar-preview" id="calendarPreview" aria-labelledby="calendarPreviewTitle">
   <header class="calendar-preview-header">

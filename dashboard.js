@@ -418,19 +418,36 @@ function renderUpcoming() {
   const upcoming = Editions.upcomingHolidays(editions, holidayOffice.value, today).slice(0, 3);
   const list = $('upcomingDates');
   $('upcomingHolidays').hidden = !upcoming.length;
+  $('upcomingOffice').textContent = holidayOffice.selectedOptions[0].textContent;
   list.replaceChildren();
+  const monthYear = new Intl.DateTimeFormat('en-IN', {month:'short', year:'numeric', timeZone:'UTC'});
   for (const entry of upcoming) {
     const row = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
     const date = document.createElement('time');
     date.dateTime = entry.date;
-    date.textContent = Editions.formatDate(entry.date);
+    const day = document.createElement('span');
+    day.className = 'upcoming-day';
+    day.textContent = Number(entry.date.slice(-2));
+    const month = document.createElement('span');
+    month.className = 'upcoming-month';
+    month.textContent = monthYear.format(new Date(entry.date + 'T00:00:00Z'));
+    date.append(day, month);
+
+    const details = document.createElement('span');
+    details.className = 'upcoming-detail';
     const name = document.createElement('strong');
-    name.textContent = entry.names.join(' · ') + (entry.provisional ? ' *' : '');
-    const distance = document.createElement('span');
-    distance.textContent = entry.daysAway === 0 ? 'Today' : entry.daysAway === 1 ? 'Tomorrow' : 'In ' + entry.daysAway + ' days';
-    button.append(date, name, distance);
+    name.textContent = entry.names.join(' · ');
+    const distance = document.createElement('small');
+    distance.textContent = (entry.daysAway === 0 ? 'Today' : entry.daysAway === 1 ? 'Tomorrow' : 'In ' + entry.daysAway + ' days') +
+      (entry.provisional ? ' · Date may change' : '');
+    details.append(name, distance);
+    const arrow = document.createElement('span');
+    arrow.className = 'upcoming-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    button.append(date, details, arrow);
     button.onclick = () => {
       if (kindSelect.value === 'restricted') kindSelect.value = 'closed';
       selectDate(entry.date);
