@@ -73,6 +73,10 @@ function updateEdition(selected) {
   } else {
     image.removeAttribute('src');
   }
+  const availability = $('editionAvailability');
+  availability.hidden = Boolean(edition.pdf);
+  availability.textContent = edition.pdf ? '' : 'The annual holiday list and digital calendar are available for this edition.';
+  $('editionFileActions').hidden = !edition.pdf;
   $('editionPdf').hidden = !edition.pdf;
   $('editionPdfDownload').hidden = !edition.pdf;
   if (edition.pdf) $('editionPdf').href = $('editionPdfDownload').href = edition.pdf;
@@ -88,6 +92,7 @@ function updateEdition(selected) {
   renderAnnual();
 }
 
+$('editionImage').addEventListener('error', () => { $('editionCover').hidden = true; });
 $('copyFeed').onclick = () => copyUrl(Editions.feedLink(edition), $('feedStatus'));
 $('holidayKind').onchange = renderAnnual;
 $('holidaySearch').oninput = renderAnnual;

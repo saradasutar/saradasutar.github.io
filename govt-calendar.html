@@ -2,7 +2,7 @@
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#174c88"><meta name="description" content="Browse Sarada Sutar’s independent Central Government holiday reference, yearly calendar PDFs and a public iCalendar subscription.">
-  <title>Government Calendar · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./govt-calendar.css?v=3.1">
+  <title>Government Calendar · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./govt-calendar.css?v=3.2">
   <link rel="stylesheet" href="./site-sidebar.css?v=1">
   <link rel="stylesheet" href="./public-design.css?v=1">
   <script src="./site-sidebar.js?v=1" defer></script>
@@ -32,31 +32,41 @@
   <div class="page-shell">
   <main id="calendarMain">
     <section class="hero calendar-library-hero" aria-labelledby="libraryTitle">
-      <div class="hero-copy">
-        <h1 id="libraryTitle">Government calendar downloads</h1>
-        <p>Browse Central Government holidays and calendar PDFs by office and year.</p>
-        <div class="library-select">
-          <label>Office<select id="officeSelect" disabled></select></label>
-          <label>Year<select id="yearSelect" disabled></select></label>
-        </div>
+      <div class="library-intro">
+        <h1 id="libraryTitle">Calendar downloads</h1>
+        <p>Central Government holidays for Karnataka and Delhi / New Delhi.</p>
+      </div>
+      <div class="library-select" aria-label="Choose a calendar edition">
+        <label>Office<select id="officeSelect" disabled></select></label>
+        <label>Year<select id="yearSelect" disabled></select></label>
       </div>
     </section>
     <section class="annual-panel edition-downloads" aria-labelledby="editionTitle">
-      <div id="editionCover" hidden><img id="editionImage" alt="" decoding="async"></div>
-      <div>
-        <h2 id="editionTitle">Calendar edition</h2>
-        <div class="edition-actions">
-          <a id="editionPdf" target="_blank" rel="noopener noreferrer" hidden>Open PDF ↗</a>
-          <a id="editionPdfDownload" download hidden>Download PDF</a>
-          <a id="editionIcal" download hidden>Download iCal</a>
-          <button id="copyFeed" type="button" class="secondary" disabled>Copy subscription link</button>
+      <div class="edition-info">
+        <h2 id="editionTitle" aria-live="polite">Calendar edition</h2>
+        <p id="editionAvailability" hidden></p>
+        <div class="edition-actions edition-file-actions" id="editionFileActions" hidden>
+          <a id="editionPdfDownload" download hidden>Download PDF <span aria-hidden="true">↓</span></a>
+          <a id="editionPdf" target="_blank" rel="noopener noreferrer" hidden>Open PDF <span aria-hidden="true">↗</span></a>
         </div>
-        <p id="feedStatus" role="status"></p>
+        <div class="edition-digital">
+          <h3>Digital calendar</h3>
+          <p id="editionDigitalHelp">Add closed holidays to your calendar.</p>
+          <div class="edition-actions">
+            <button id="copyFeed" type="button" class="secondary" disabled aria-describedby="editionDigitalHelp">Copy subscription link</button>
+            <a id="editionIcal" download hidden>Download iCal</a>
+          </div>
+          <p id="feedStatus" role="status"></p>
+        </div>
         <div id="editionSources" class="edition-sources"></div>
+        <a class="edition-list-link" href="#annualTitle">Browse the yearly holiday list <span aria-hidden="true">↓</span></a>
       </div>
+      <figure id="editionCover" hidden>
+        <img id="editionImage" alt="" decoding="async">
+      </figure>
     </section>
     <section class="annual-panel" aria-labelledby="annualTitle">
-      <div class="section-head"><div><h2 id="annualTitle">Annual holiday list</h2><p id="annualEdition"></p></div><span id="annualCount" class="count-pill" aria-live="polite"></span></div>
+      <div class="section-head"><div><h2 id="annualTitle" tabindex="-1">Annual holiday list</h2><p id="annualEdition"></p></div><span id="annualCount" class="count-pill" aria-live="polite"></span></div>
       <div class="filter-row">
         <label>Show<select id="holidayKind"><option value="all">All holidays</option><option value="closed">Closed holidays</option><option value="restricted">Restricted holidays</option></select></label>
         <label class="search-label" for="holidaySearch">Find a holiday<input id="holidaySearch" type="search" placeholder="Search name or month"></label>
@@ -65,11 +75,11 @@
       <div id="monthCards" class="month-cards">Loading calendar editions…</div>
     </section>
     <section class="documents-panel" aria-labelledby="documentsTitle"><div class="section-head"><div><h2 id="documentsTitle">Additional published calendars</h2><p>Browse calendars shared by the site owner.</p></div><a class="admin-link" href="./admin.html#calendarPanel">Manage calendars</a></div><div class="filter-row" id="documentFilters" hidden><label for="documentYear">Year<select id="documentYear"><option value="">All years</option></select></label><label for="documentRegion">Jurisdiction<select id="documentRegion"><option value="">All jurisdictions</option></select></label></div><div id="documentList" class="document-list"></div><p id="documentStatus" role="status" class="empty-doc">Loading published calendars…</p><p id="documentActionStatus" role="status" class="action-status"></p></section>
-    <section class="subscription-help"><div><span class="eyebrow">KEEP IT ON YOUR CALENDAR</span><h2>How to subscribe</h2><p>On a computer, open Google Calendar and choose <strong>Other calendars → Add → From URL</strong>. Paste the subscription URL copied above, then choose Add calendar. Google controls how often it refreshes subscribed feeds. The subscription follows the selected office’s closed holidays as new editions are published. A downloaded iCal file imports the closed holidays for one year.</p><a href="https://support.google.com/calendar/answer/37100" target="_blank" rel="noopener noreferrer">Google Calendar instructions</a></div><div class="help-icon" aria-hidden="true">+</div></section>
-  </main><footer><span>Sarada Sutar · v2.3</span><span>Independent project · Confirm the issuing authority</span><a href="./">Back to dashboard</a></footer></div>
+    <section class="subscription-help"><div><h2>How to subscribe</h2><p>On a computer, open Google Calendar and choose <strong>Other calendars → Add → From URL</strong>. Paste the subscription URL copied above, then choose Add calendar. Google controls how often it refreshes subscribed feeds. The subscription follows the selected office’s closed holidays as new editions are published. A downloaded iCal file imports the closed holidays for one year.</p><a href="https://support.google.com/calendar/answer/37100" target="_blank" rel="noopener noreferrer">Google Calendar instructions</a></div><div class="help-icon" aria-hidden="true">+</div></section>
+  </main><footer><span>Sarada Sutar</span><span>Independent project · Confirm the issuing authority</span><a href="./">Back to dashboard</a></footer></div>
   
   <dialog id="pdfViewer" aria-labelledby="viewerTitle"><div class="viewer-head"><h2 id="viewerTitle">Calendar PDF</h2><button id="closeViewer" type="button">Close</button></div><p>Preview may be blocked by the document host. Use Open PDF if needed.</p><iframe id="pdfFrame" title="Published calendar PDF preview" loading="lazy" referrerpolicy="no-referrer"></iframe><a id="viewerLink" href="#" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></dialog>
   <script src="./calendar-editions.js?v=3" defer></script>
   <script src="./dashboard-layout.js?v=6" defer></script>
-  <script src="./govt-calendar.js?v=3.1" defer></script>
+  <script src="./govt-calendar.js?v=3.2" defer></script>
 </body></html>

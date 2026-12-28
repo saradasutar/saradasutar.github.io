@@ -31,3 +31,79 @@
 @media print { .edition-downloads { display:none!important; } }
 
 [hidden] { display:none!important; }
+
+/* Selected edition and its download options. */
+.calendar-library .calendar-library-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 18px 28px;
+  padding: clamp(20px,4vw,43px);
+}
+.library-intro h1 { margin:0; font-size:clamp(2.35rem,5vw,4.6rem); line-height:1.02; }
+.library-intro p { margin:10px 0 0; max-width:45ch; }
+.calendar-library .library-select {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(70px,auto);
+  gap:8px;
+  padding:10px;
+  border:1px solid #83a1948c;
+  border-radius:11px;
+  background:#142d277a;
+  color:#fff9ed;
+}
+.calendar-library .library-select select { width:100%; }
+.calendar-library .edition-downloads {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,45%);
+  align-items:center;
+  gap:16px clamp(16px,4vw,44px);
+  background:#fffefa;
+}
+.calendar-library .edition-downloads:has(#editionCover[hidden]) { grid-template-columns:minmax(0,1fr); }
+.calendar-library #editionCover {
+  width:100%;
+  margin:0;
+  padding:10px;
+  border:1px solid #dedfd4;
+  border-radius:13px;
+  background:#f5f1e7;
+}
+.calendar-library #editionImage { border-radius:6px; }
+.edition-info { min-width:0; }
+.calendar-library #editionTitle {
+  font:500 clamp(1.7rem,3vw,2.75rem)/1.1 Georgia,'Times New Roman',serif;
+  letter-spacing:-.03em;
+  margin:0 0 12px;
+  color:#19352f;
+}
+.calendar-library .edition-actions { gap:8px 12px; }
+.calendar-library .edition-actions a, .calendar-library .edition-actions button, .edition-list-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+}
+.calendar-library #editionPdfDownload {
+  padding:8px 13px;
+  border-radius:8px;
+  background:#225546;
+  color:#fff9ed;
+  text-decoration:none;
+}
+.calendar-library #editionPdfDownload:hover { background:#193e33; }
+.edition-digital { margin-top:15px; padding-block:12px; border-block:1px solid #e3e1d8; }
+.edition-digital h3 { margin:0 0 4px; font-size:1rem; color:#19352f; }
+#editionDigitalHelp { margin:0 0 6px; font-size:.88rem; }
+.calendar-library #copyFeed { background:#e8eee7; color:#234b3e; border:1px solid #d2dfd3; }
+.calendar-library .edition-sources { margin-top:12px; }
+.edition-list-link { color:#225546; font-weight:700; font-size:.9rem; }
+.calendar-library #annualTitle { scroll-margin-top:16px; }
+@media (max-width:1060px) {
+  .calendar-library .calendar-library-hero { grid-template-columns:minmax(0,1fr); }
+  .calendar-library .library-select { justify-self:start; }
+}
+@media (max-width:670px) {
+  .calendar-library .edition-downloads { grid-template-columns:minmax(0,1fr); }
+  .calendar-library .library-select { justify-self:stretch; }
+}
