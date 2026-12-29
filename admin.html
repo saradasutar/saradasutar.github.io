@@ -45,7 +45,7 @@
       <button id="useEmailCode" type="button" class="secondary">Use an email code</button>
     </div>
     <p id="loginStatus" class="message" role="status">Checking backend connection…</p>
-    <p class="muted">Your session ends when you reload, close the page, or sign out.</p>
+    <p class="muted" id="sessionPolicy">Sign out when using a shared device.</p>
   </div>
 </section>
 <section id="admin" class="workspace" hidden>
@@ -247,7 +247,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let endpoint = '', token = '', challenge = '', settings = null, calendars = [];
-let editId = null, expiryTimer, noticeDirty = false, calendarDirty = false, editorDirty = false;
+let editId = null, noticeDirty = false, calendarDirty = false, editorDirty = false;
 let pendingBackup = null, publishing = false;
 
 const sectionLinks = [...document.querySelectorAll('.admin-nav a')];
@@ -303,9 +303,102 @@ window.addEventListener('beforeunload', event => {
   event.returnValue = '';
 });
 function status(text,login=false){$(login?'loginStatus':'status').textContent=text;}
-async function api(action,data={}){if(!endpoint)throw Error('Backend setup is pending.');const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data,token}),signal:controller.signal,credentials:'omit',redirect:'follow'});const json=await res.json();if(!json.ok){if(json.error==='AUTH_REQUIRED'){if(action==='loginPassword')throw Error('Use an email code to sign in. Password sign-in needs Apps Script v1.3.');localLogout();throw Error('Your session ended. Sign in again.');}throw Error(json.error||'Request failed.');}return json.data;}catch(e){if(e.name==='AbortError')throw Error('Request timed out. Reload saved data before retrying.');if(e instanceof SyntaxError)throw Error('Backend returned an unexpected response. Check the Web app deployment.');throw e;}finally{clearTimeout(timer);}}
+async function api(action,data={}){const requestToken=token;if(!endpoint)throw Error('Backend setup is pending.');const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data,token}),signal:controller.signal,keepalive:action==='sessionActivity'||action==='logout',credentials:'omit',redirect:'follow'});const json=await res.json();if(requestToken&&requestToken!==token)throw Error('Your session changed.');if(!json.ok){if(json.error==='AUTH_REQUIRED'){if(action==='loginPassword')throw Error('Use an email code to sign in. Password sign-in needs Apps Script v1.3.');localLogout();throw Error('Your session ended. Sign in again.');}throw Error(json.error||'Request failed.');}return json.data;}catch(e){if(e.name==='AbortError')throw Error('Request timed out. Reload saved data before retrying.');if(e instanceof SyntaxError)throw Error('Backend returned an unexpected response. Check the Web app deployment.');throw e;}finally{clearTimeout(timer);}}
 async function busy(button,fn){button.disabled=true;try{await fn();}catch(e){status(e.message,!token);}finally{button.disabled=false;}}
+const sessionKey = 'sarada-admin-session';
+const idleWindow = 24 * 60 * 60 * 1000;
+const activityInterval = 15000;
+let sessionExpiry = 0, idleEnabled = false, expiryTimer, activityTimer, pendingActivity = false;
+let activityFlight = false, lastActivityRequest = 0;
+
+function storedSession() {
+  try {
+    const item = JSON.parse(localStorage.getItem(sessionKey));
+    return item && /^[a-f0-9]{64}$/.test(item.token) && Number.isFinite(item.expires) ? item : null;
+  } catch {
+    return null;
+  }
+}
+
+function setSessionExpiry(expires) {
+  if (!Number.isFinite(expires) || expires <= sessionExpiry) return;
+  sessionExpiry = expires;
+  clearTimeout(expiryTimer);
+  expiryTimer = setTimeout(checkSessionExpiry, Math.max(0, expires - Date.now()));
+}
+
+function persistSession(expires) {
+  setSessionExpiry(expires);
+  if (!idleEnabled) return;
+  try {
+    localStorage.setItem(sessionKey, JSON.stringify({token, expires:sessionExpiry}));
+  } catch {
+    status('This browser cannot remember this sign-in after closing.');
+  }
+}
+
+function checkSessionExpiry() {
+  if (token && Date.now() >= sessionExpiry) {
+    localLogout();
+    status('Your session expired. Sign in again.', true);
+  }
+}
+
+function scheduleActivity() {
+  if (!pendingActivity || activityFlight || !idleEnabled || !token) return;
+  clearTimeout(activityTimer);
+  activityTimer = setTimeout(sendActivity, Math.max(0, activityInterval - (Date.now() - lastActivityRequest)));
+}
+
+async function sendActivity() {
+  if (!pendingActivity || activityFlight || !idleEnabled || !token) return;
+  checkSessionExpiry();
+  if (!token) return;
+  const current = token;
+  pendingActivity = false;
+  activityFlight = true;
+  lastActivityRequest = Date.now();
+  try {
+    const reply = await api('sessionActivity');
+    if (current === token && storedSession()?.token === current) persistSession(reply.expires);
+    else if (current === token) setSessionExpiry(reply.expires);
+  } catch {
+    // A later user interaction can retry. The previous server deadline still applies.
+  } finally {
+    if (current === token) {
+      activityFlight = false;
+      scheduleActivity();
+    }
+  }
+}
+
+for (const type of ['pointerdown', 'keydown', 'input', 'wheel', 'touchmove']) {
+  document.addEventListener(type, event => {
+    if (!event.isTrusted || !token || !idleEnabled || $('admin').hidden) return;
+    pendingActivity = true;
+    scheduleActivity();
+  }, {passive:true});
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) sendActivity();
+  else checkSessionExpiry();
+});
+window.addEventListener('pagehide', sendActivity);
+window.addEventListener('pageshow', checkSessionExpiry);
+window.addEventListener('storage', event => {
+  if (event.key !== sessionKey || !token || !idleEnabled) return;
+  const saved = storedSession();
+  if (saved?.token === token) setSessionExpiry(saved.expires);
+  else localLogout();
+});
+
 function localLogout() {
+  if (token && storedSession()?.token === token) {
+    try { localStorage.removeItem(sessionKey); } catch {}
+  }
+  sessionExpiry = lastActivityRequest = 0;
+  idleEnabled = pendingActivity = activityFlight = false;
+  clearTimeout(activityTimer);
   adminAccess?.reset();
   layoutAdmin?.reset();
   blogAdmin?.reset();
@@ -332,12 +425,24 @@ function localLogout() {
 }
 $('emailForm').onsubmit=e=>{e.preventDefault();busy($('send'),async()=>{const d=await api('requestOtp',{email:$('email').value.trim()});challenge=d.challenge;$('emailForm').hidden=true;$('codeForm').hidden=false;status(d.message,true);$('code').focus();});};
 $('changeEmail').onclick=()=>{$('codeForm').hidden=true;$('emailForm').hidden=false;$('code').value='';challenge='';status('Enter your email. Wait 90 seconds between code requests.',true);};
-async function completeSignIn(session){
-  token=session.token;
-  $('code').value='';
-  try{await loadAdmin();}catch(error){localLogout();throw error;}
-  clearTimeout(expiryTimer);
-  expiryTimer=setTimeout(localLogout,Math.max(0,session.expires-Date.now()));
+async function completeSignIn(session, restoring = false) {
+  token = session.token;
+  sessionExpiry = 0;
+  idleEnabled = false;
+  $('code').value = '';
+  try {
+    const verified = await loadAdmin();
+    if (!verified) return;
+    idleEnabled = verified.idleTimeoutMs === idleWindow;
+    persistSession(verified.expires || session.expires);
+    if (idleEnabled) $('sessionPolicy').textContent = 'You stay signed in on this browser or installed app until you sign out or go 24 hours without activity.';
+  } catch (error) {
+    if (restoring && token) {
+      token = '';
+      status('Could not restore your session. Reload to retry or sign in again.', true);
+    } else if (token) localLogout();
+    throw error;
+  }
 }
 $('codeForm').onsubmit=e=>{e.preventDefault();busy(e.submitter,async()=>{const d=await api('verifyOtp',{challenge,code:$('code').value.trim()});await completeSignIn(d);});};
 $('logout').onclick=()=>{if(hasUnsavedChanges()&&!confirm('Sign out and discard your unpublished changes?'))return;busy($('logout'),async()=>{try{await api('logout');}finally{localLogout();}});};
@@ -398,6 +503,7 @@ async function loadAdmin() {
   showAdminSection(Boolean(location.hash));
   adminAccess?.load(data.access);
   layoutAdmin?.load(data.dashboardLayout, calendars);
+  return data;
 }
 $('refresh').onclick=()=>{if(!publishing&&confirm('Reload saved data? Unsaved edits will be discarded.'))busy($('refresh'),loadAdmin);};
 function renderCalendars(){const query=$('calendarSearch').value.trim().toLowerCase(),visible=calendars.filter(c=>(c.year+' '+c.title+' '+c.jurisdiction).toLowerCase().includes(query));$('calendars').replaceChildren();$('calendarCount').textContent=visible.length+' of '+calendars.length+' calendars';$('calendarStat').textContent=settings.calendars.length.toLocaleString('en-IN');if(!visible.length){const empty=document.createElement('p');empty.className='calendar-empty';empty.textContent=calendars.length?'No calendar matches this search.':'No calendars published yet. Add the first yearly calendar below.';$('calendars').append(empty);}for(const c of visible){const box=document.createElement('div');box.className='calendar-entry';const h=document.createElement('h3');h.textContent=c.year+' · '+c.title;const p=document.createElement('p');p.textContent=c.jurisdiction;const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>openEditor(c);const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove from draft';remove.onclick=()=>{calendars=calendars.filter(x=>x.id!==c.id);renderCalendars();calendarDirty=true;updateDraftStatus();$('calendarPublishStatus').textContent='Removed from the draft. Select Publish calendars to update the public website.';};const actions=document.createElement('div');actions.className='actions';actions.append(edit,remove);box.append(h,p,actions);$('calendars').append(box);}}
@@ -497,6 +603,12 @@ const adminAccess=window.SaradaAdminAccess?.init({
   request:api, signIn:completeSignIn, notifyLogin:(text)=>status(text,true),
   reauthenticate: () => $('logout').click()
 });
-(async()=>{try{const config=await fetch('./india-config.json',{cache:'no-store'}).then(r=>r.json());if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(config.backendUrl||''))throw Error('Setup pending: deploy the Apps Script backend and connect its Web app URL.');endpoint=config.backendUrl;$('send').disabled=false;status('',true);adminAccess?.check(endpoint);}catch(e){status(e.message,true);}})();
+(async()=>{try{const config=await fetch('./india-config.json',{cache:'no-store'}).then(r=>r.json());if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(config.backendUrl||''))throw Error('Setup pending: deploy the Apps Script backend and connect its Web app URL.');endpoint=config.backendUrl;$('send').disabled=false;status('',true);adminAccess?.check(endpoint);
+ const saved = storedSession();
+ if (saved?.expires > Date.now()) await completeSignIn(saved, true);
+ else if (saved) {
+   try { localStorage.removeItem(sessionKey); } catch {}
+   status('Your session expired. Sign in again.', true);
+ }}catch(e){status(e.message,true);}})();
 </script></body></html>
 
