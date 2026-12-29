@@ -73,3 +73,26 @@
 
 /* v2.2 settings backup */
 .backup-panel .actions{margin:14px 0}.backup-panel input[type=file]{background:#fff}.backup-review{margin:16px 0;padding:16px 18px;background:#eff7ff;border:1px solid #b9d5f1;border-radius:12px}.backup-review strong{display:block;font-size:1rem}.backup-review p{margin:7px 0 13px;color:var(--admin-muted);overflow-wrap:anywhere}.backup-review button{width:auto}
+
+/* Match the public site's palette while keeping the admin layout and controls. */
+.admin-site {
+  --admin-ink: #19352f;
+  --admin-muted: #51665b;
+  --admin-blue: #225546;
+  --admin-line: #dce1d6;
+  --admin-bg: #f8f5ee;
+  background: radial-gradient(ellipse at top right, #e4eee3, transparent 56%), var(--admin-bg);
+}
+.admin-site > header { background: #fffef9f5; }
+.admin-site > header :is(.brand, a:last-child) { color: var(--admin-ink); }
+.admin-site > header .brand span { background: #f3d5a6; color: var(--admin-ink); }
+.admin-site :is(.admin-heading h1, .admin-login h1) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+.admin-site #login .admin-login-intro { background: radial-gradient(ellipse at top right, #40614d, transparent 67%), #15372f; }
+.admin-site #login .login-mark { background: #f3d5a6; color: var(--admin-ink); box-shadow: none; }
+.admin-site .panel { border-color: var(--admin-line); }
+.admin-site .admin-heading .secondary { color: #245746; background: #e6efe6; }
+.admin-site #logout { color: #7e322c; background: #f8e9e5; }
+@media print { .admin-site { background: white; } }

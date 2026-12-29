@@ -8,10 +8,10 @@
   <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=4.3">
   <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.2" defer></script><script src="./dashboard-layout.js?v=6" defer></script>
   <link rel="stylesheet" href="./site-sidebar.css?v=1">
-  <link rel="stylesheet" href="./public-design.css?v=1">
-  <script src="./site-sidebar.js?v=1" defer></script>
+  <link rel="stylesheet" href="./public-design.css?v=2">
+  <script src="./site-sidebar.js?v=2" defer></script>
   <script src="./calendar-editions.js?v=3" defer></script>
-  <script src="./dashboard.js?v=4.4" defer></script>
+  <script src="./dashboard.js?v=4.5" defer></script>
 </head>
 <body class="calendar-home with-site-sidebar">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,8 @@
   <nav class="site-nav" aria-label="Main navigation">
     <a href="#main" aria-current="location"><i data-icon="home"></i><span data-tab-label="overview">Home</span></a>
     <a href="#calendar"><i data-icon="calendar"></i><span data-tab-label="calendar">Holidays</span></a>
-    <a href="#publicCalendars"><i data-icon="download"></i><span data-tab-label="government">Downloads</span></a>
+    <a href="./govt-calendar.html"><i data-icon="download"></i><span data-tab-label="government">Downloads</span></a>
+    <a href="#leavePlanner"><i data-icon="clock"></i><span>Leave planner</span></a>
     <a href="./blog/"><i data-icon="book"></i><span data-tab-label="blog">Blog</span></a>
   </nav>
   <div class="sidebar-actions">
@@ -54,13 +55,11 @@
 <main id="main" tabindex="-1">
   <section class="calendar-intro public-hero" aria-labelledby="pageTitle">
     <div class="hero-story">
-      <p class="hero-category"><i data-icon="calendar"></i> Central Government calendars</p>
-      <h1 id="pageTitle">Holidays, <em>at a glance.</em></h1>
-      <p class="hero-description">Find closed and restricted holidays for Karnataka and Delhi. Check dates, plan a break, or download your annual calendar.</p>
+      <h1 id="pageTitle">Government <em>holiday calendars</em></h1>
+      <p class="hero-description">Check Central Government office holidays in Karnataka and Delhi. Download a printable calendar, subscribe to updates, or plan your leave.</p>
       <div class="calendar-home-actions">
         <a href="#calendar" class="calendar-home-primary">Browse holidays <span aria-hidden="true">↓</span></a>
-        <a href="#publicCalendars" class="hero-download"><i data-icon="download"></i> Downloads</a>
-        <a href="#leavePlanner" id="openLeavePlanner">Plan a long weekend</a>
+        <a href="./govt-calendar.html" class="hero-download" id="heroDownloads">Get a calendar PDF <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <section id="upcomingHolidays" class="upcoming-holidays" aria-labelledby="upcomingTitle" hidden>
@@ -71,6 +70,28 @@
       <ul id="upcomingDates"></ul>
     </section>
   </section>
+  <nav class="public-shortcuts" aria-label="Popular tasks">
+    <a href="./govt-calendar.html#compareHolidays" id="homeCompare">
+      <span class="shortcut-label"><i data-icon="compare"></i> Compare offices</span>
+      <span class="shortcut-detail">See where Karnataka and Delhi have different holidays.</span>
+      <span class="shortcut-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="#leavePlanner" id="openLeavePlanner">
+      <span class="shortcut-label"><i data-icon="clock"></i> Plan leave</span>
+      <span class="shortcut-detail">Find long weekends and estimate leave days.</span>
+      <span class="shortcut-arrow" aria-hidden="true">↓</span>
+    </a>
+    <a href="./govt-calendar.html#subscribe" id="homeSubscribe">
+      <span class="shortcut-label"><i data-icon="calendar"></i> Add to Google Calendar</span>
+      <span class="shortcut-detail">Subscribe to your office’s closed holidays.</span>
+      <span class="shortcut-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="./blog/">
+      <span class="shortcut-label"><i data-icon="book"></i> Blog &amp; Photos</span>
+      <span class="shortcut-detail">Read posts and browse photographs.</span>
+      <span class="shortcut-arrow" aria-hidden="true">↗</span>
+    </a>
+  </nav>
   <div class="main-column" id="calendar">
     <section class="dopt-calendar-card" id="doptCalendarCard" aria-labelledby="doptCalendarTitle">
       <div class="dopt-calendar-head">
@@ -144,8 +165,8 @@
   </aside>
 </main>
 <footer>
-  <span>Sarada Sutar</span>
-  <div class="footer-links"><a href="./blog/">Blog</a><a href="#main">Back to top ↑</a></div>
+  <span>Sarada Sutar · Independent calendar reference</span>
+  <div class="footer-links"><a href="./govt-calendar.html#calendarGuide">Calendar guide</a><a href="./blog/">Blog</a><a href="#main">Back to top ↑</a></div>
 </footer>
 <dialog class="calendar-preview" id="calendarPreview" aria-labelledby="calendarPreviewTitle">
   <header class="calendar-preview-header">

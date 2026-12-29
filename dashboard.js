@@ -181,7 +181,13 @@ function renderDoptCalendar(){
  $('doptOfficeScope').textContent = edition.name;
  $('editionFeedDownload').href = Editions.feedLink(edition, true);
  $('editionFeedDownload').textContent = 'Download ' + edition.year + ' iCal';
- $('editionCatalogue').href = Editions.editionLink('./govt-calendar.html', edition, '');
+ const libraryLink = hash => Editions.editionLink('./govt-calendar.html', edition, hash);
+ $('editionCatalogue').href = libraryLink('');
+ const pdfEdition = editions.filter(item => item.office === edition.office && item.pdf)
+   .reduce((latest, item) => !latest || item.year > latest.year ? item : latest, null);
+ $('heroDownloads').href = Editions.editionLink('./govt-calendar.html', pdfEdition || edition, '');
+ $('homeCompare').href = libraryLink('compareHolidays');
+ $('homeSubscribe').href = libraryLink('subscribe');
  Editions.renderSources($('doptSources'), edition);
  $('doptMonthLabel').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
  $('doptJumpMonth').value=String(doptMonth);$('doptJumpYear').value=String(doptYear);
@@ -377,7 +383,11 @@ function renderLongWeekends() {
 }
 
 $('openLeavePlanner').onclick = () => { leavePlanner.open = true; };
-if (location.hash === '#leavePlanner') leavePlanner.open = true;
+function openPlannerFromHash() {
+  if (location.hash === '#leavePlanner') leavePlanner.open = true;
+}
+openPlannerFromHash();
+window.addEventListener('hashchange', openPlannerFromHash);
 weekendMode.onchange = renderLongWeekends;
 saturdayWorking.onchange = () => {
   clearLeaveResult();

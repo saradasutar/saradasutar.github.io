@@ -140,6 +140,10 @@
       return;
     }
     category = value;
+    const url = new URL(location.href);
+    if (value) url.searchParams.set('category', value);
+    else url.searchParams.delete('category');
+    history.replaceState(history.state, '', url);
     $('blogBrowse').textContent = value === 'Site Updates' ? 'Site updates' : value || 'Latest posts';
     for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.category === value));
     loadPosts();
@@ -148,7 +152,6 @@
   for (const button of filters) {
     button.addEventListener('click', () => chooseCategory(button.dataset.category));
   }
-  $('blogPhotosJump').addEventListener('click', () => chooseCategory('Photos'));
   $('blogPhotoViewer').addEventListener('close', () => $('blogPhotoFull').replaceChildren());
   $('blogMore').onclick = () => { if (nextOffset !== null) loadPosts(nextOffset); };
   $('blogCopy').onclick = async () => {
@@ -163,5 +166,8 @@
   };
   if (sample) loadSample();
   else if (slug !== null) loadPost();
-  else loadPosts();
+  else {
+    const initialCategory = filters.find(button => button.dataset.category === parameters.get('category'));
+    chooseCategory(initialCategory?.dataset.category || '');
+  }
 })();
