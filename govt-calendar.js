@@ -12,6 +12,7 @@ async function copyUrl(url, status) {
 }
 
 let edition;
+let publishedEditions = [];
 const monthFormat = new Intl.DateTimeFormat('en-IN', {month: 'long', timeZone: 'UTC'});
 
 function renderAnnual() {
@@ -61,6 +62,70 @@ function renderAnnual() {
   }
 }
 
+function compareClosedDates(editions, year) {
+  const offices = ['karnataka', 'delhi'];
+  const pair = offices.map(office => editions.find(item => item.office === office && item.year === year));
+  if (pair.some(item => !item)) return null;
+  const dates = new Map();
+  for (const [index, item] of pair.entries()) {
+    for (const holiday of item.holidays) {
+      if (!dates.has(holiday.date)) dates.set(holiday.date, [[], []]);
+      dates.get(holiday.date)[index].push(holiday);
+    }
+  }
+  return [...dates].sort(([a], [b]) => a.localeCompare(b));
+}
+
+function renderComparison() {
+  if (!edition) return;
+  const dates = compareClosedDates(publishedEditions, edition.year);
+  const table = $('comparisonTable');
+  const body = $('comparisonRows');
+  body.replaceChildren();
+  table.hidden = true;
+  $('comparisonYear').textContent = edition.year + ' · Closed holidays by date';
+  if (!dates) {
+    $('comparisonStatus').textContent = 'Choose a year with published calendars for both offices.';
+    return;
+  }
+  const different = dates.filter(([, offices]) => offices.some(events => !events.length));
+  const visible = $('comparisonFilter').value === 'all' ? dates : different;
+  $('comparisonStatus').textContent = (dates.length - different.length) + ' dates closed in both offices · ' +
+    different.length + ' closed in one office' +
+    (visible.some(([, offices]) => offices.flat().some(event => event.moon)) ? ' · * Date may change with moon sighting.' : '');
+  table.hidden = !visible.length;
+
+  for (const [date, offices] of visible) {
+    const row = document.createElement('tr');
+    const day = document.createElement('th');
+    day.scope = 'row';
+    day.textContent = Editions.formatDate(date).replace(/ \d{4}$/, '');
+    row.append(day);
+    for (const [index, events] of offices.entries()) {
+      const cell = document.createElement('td');
+      if (events.length) {
+        const link = document.createElement('a');
+        link.href = Editions.dateLink('./', index === 0 ? 'karnataka' : 'delhi', date, 'closed');
+        link.textContent = events.map(event => event.name + (event.moon ? ' *' : '')).join(' · ');
+        cell.append(link);
+      } else {
+        cell.className = 'comparison-empty';
+        cell.textContent = '—';
+        cell.setAttribute('aria-label', 'No listed closure');
+      }
+      row.append(cell);
+    }
+    body.append(row);
+  }
+}
+
+function openComparisonFromLink() {
+  if (location.hash === '#compareHolidays') $('compareHolidays').open = true;
+}
+window.addEventListener('hashchange', openComparisonFromLink);
+openComparisonFromLink();
+$('comparisonFilter').onchange = renderComparison;
+
 function updateEdition(selected) {
   edition = selected;
   $('editionTitle').textContent = edition.shortName + ' · ' + edition.year;
@@ -90,6 +155,7 @@ function updateEdition(selected) {
   url.searchParams.set('year', edition.year);
   history.replaceState(null, '', url);
   renderAnnual();
+  renderComparison();
 }
 
 $('editionImage').addEventListener('error', () => { $('editionCover').hidden = true; });
@@ -97,9 +163,10 @@ $('copyFeed').onclick = () => copyUrl(Editions.feedLink(edition), $('feedStatus'
 $('holidayKind').onchange = renderAnnual;
 $('holidaySearch').oninput = renderAnnual;
 Editions.load().then(editions => {
+  publishedEditions = editions;
   Editions.bindSelection($('officeSelect'), $('yearSelect'), editions, updateEdition);
 }).catch(() => {
-  $('monthCards').textContent = 'Calendar editions could not load. Please refresh to try again.';
+  $('monthCards').textContent = $('comparisonStatus').textContent = 'Calendar editions could not load. Please refresh to try again.';
 });
 $('printAnnual').onclick=()=>{document.body.classList.add('print-year');window.print();};window.addEventListener('afterprint',()=>document.body.classList.remove('print-year'));
 function safeUrl(raw,calendar=false){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&(!calendar||u.hostname==='calendar.google.com')?u.href:null;}catch{return null;}}

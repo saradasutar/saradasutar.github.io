@@ -107,3 +107,25 @@
   .calendar-library .edition-downloads { grid-template-columns:minmax(0,1fr); }
   .calendar-library .library-select { justify-self:stretch; }
 }
+
+/* Compare the two regional holiday editions. */
+.edition-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:0 15px; }
+.holiday-comparison summary { cursor:pointer; color:#19352f; font:500 clamp(1.4rem,2.4vw,2rem)/1.25 Georgia,'Times New Roman',serif; }
+.comparison-toolbar { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:8px 20px; margin-top:12px; }
+.comparison-toolbar label { display:grid; gap:4px; font-size:.85rem; font-weight:700; }
+.comparison-toolbar select { min-height:40px; max-width:100%; padding:6px 9px; border:1px solid #d7ded7; border-radius:7px; background:#fffefa; color:#19352f; }
+.comparison-toolbar p, #comparisonStatus { margin:0; color:#516459; font-size:.88rem; }
+#comparisonStatus { margin-block:10px; }
+.comparison-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.87rem; }
+.comparison-table th, .comparison-table td { text-align:start; vertical-align:top; padding:8px; border-bottom:1px solid #e2e6df; overflow-wrap:anywhere; }
+.comparison-table thead th { background:#e8eee7; color:#19352f; }
+.comparison-table thead th:first-child { width:16%; min-width:4rem; }
+.comparison-table tbody th { color:#19352f; font-variant-numeric:tabular-nums; }
+.comparison-table tbody a { color:#225546; }
+.comparison-empty { color:#62736a; }
+@media(max-width:520px) {
+  .comparison-table { font-size:.79rem; }
+  .comparison-table th, .comparison-table td { padding:6px 3px; }
+  .comparison-table thead th:first-child { width:20%; }
+}
+@media print { .holiday-comparison { display:none!important; } }

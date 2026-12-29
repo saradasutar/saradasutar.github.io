@@ -2,7 +2,7 @@
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#174c88"><meta name="description" content="Browse Sarada Sutar’s independent Central Government holiday reference, yearly calendar PDFs and a public iCalendar subscription.">
-  <title>Government Calendar · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./govt-calendar.css?v=3.2">
+  <title>Government Calendar · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./govt-calendar.css?v=3.3">
   <link rel="stylesheet" href="./site-sidebar.css?v=1">
   <link rel="stylesheet" href="./public-design.css?v=1">
   <script src="./site-sidebar.js?v=1" defer></script>
@@ -59,12 +59,30 @@
           <p id="feedStatus" role="status"></p>
         </div>
         <div id="editionSources" class="edition-sources"></div>
-        <a class="edition-list-link" href="#annualTitle">Browse the yearly holiday list <span aria-hidden="true">↓</span></a>
+        <div class="edition-jumps">
+          <a class="edition-list-link" href="#annualTitle">Yearly holiday list <span aria-hidden="true">↓</span></a>
+          <a class="edition-list-link" href="#compareHolidays">Compare Karnataka and Delhi <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <figure id="editionCover" hidden>
         <img id="editionImage" alt="" decoding="async">
       </figure>
     </section>
+    <details class="annual-panel holiday-comparison" id="compareHolidays">
+      <summary>Compare Karnataka and Delhi</summary>
+      <div class="comparison-toolbar">
+        <p id="comparisonYear">Closed holidays by date</p>
+        <label>Show<select id="comparisonFilter">
+          <option value="different">Dates closed in one office</option>
+          <option value="all">All closed dates</option>
+        </select></label>
+      </div>
+      <p id="comparisonStatus" role="status">Loading calendar editions…</p>
+      <table class="comparison-table" id="comparisonTable" hidden>
+        <thead><tr><th scope="col">Date</th><th scope="col">Karnataka</th><th scope="col">Delhi / New Delhi</th></tr></thead>
+        <tbody id="comparisonRows"></tbody>
+      </table>
+    </details>
     <section class="annual-panel" aria-labelledby="annualTitle">
       <div class="section-head"><div><h2 id="annualTitle" tabindex="-1">Annual holiday list</h2><p id="annualEdition"></p></div><span id="annualCount" class="count-pill" aria-live="polite"></span></div>
       <div class="filter-row">
@@ -81,5 +99,5 @@
   <dialog id="pdfViewer" aria-labelledby="viewerTitle"><div class="viewer-head"><h2 id="viewerTitle">Calendar PDF</h2><button id="closeViewer" type="button">Close</button></div><p>Preview may be blocked by the document host. Use Open PDF if needed.</p><iframe id="pdfFrame" title="Published calendar PDF preview" loading="lazy" referrerpolicy="no-referrer"></iframe><a id="viewerLink" href="#" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></dialog>
   <script src="./calendar-editions.js?v=3" defer></script>
   <script src="./dashboard-layout.js?v=6" defer></script>
-  <script src="./govt-calendar.js?v=3.2" defer></script>
+  <script src="./govt-calendar.js?v=3.3" defer></script>
 </body></html>
