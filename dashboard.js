@@ -265,10 +265,18 @@ function renderDateDetails() {
     const item = document.createElement('li');
     const name = document.createElement('span');
     name.textContent = event.name + (event.moon ? ' *' : '') + ' · ' + kindName(event);
+    const actions = document.createElement('div');
+    actions.className = 'holiday-event-actions';
+    const google = document.createElement('a');
+    google.href = Editions.googleEventLink(event, edition);
+    google.target = '_blank';
+    google.rel = 'noopener noreferrer';
+    google.textContent = 'Add to Google Calendar ↗';
+    google.setAttribute('aria-label', 'Add ' + event.name + ' to Google Calendar (opens in a new tab)');
     const save = document.createElement('button');
     save.type = 'button';
     save.className = 'quiet-button';
-    save.textContent = 'Download event (.ics)';
+    save.textContent = 'Download .ics';
     save.setAttribute('aria-label', 'Download ' + event.name + ' calendar event');
     save.onclick = () => {
       const blob = new Blob([Editions.eventFile(event, edition)], {type: 'text/calendar;charset=utf-8'});
@@ -281,7 +289,8 @@ function renderDateDetails() {
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     };
-    item.append(name, save);
+    actions.append(google, save);
+    item.append(name, actions);
     list.append(item);
   }
   share.hidden = false;

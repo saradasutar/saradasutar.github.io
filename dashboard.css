@@ -652,8 +652,23 @@ body.calendar-home.high-contrast { --line: var(--muted); }
 .holiday-date-details { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
 .holiday-date-details h3 { margin: 0; font-size: .91rem; }
 .holiday-date-details h3:focus { outline-offset: 3px; scroll-margin-block-start: 12px; }
-.holiday-date-details li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 9px; font-size: .85rem; }
+.holiday-date-details li {
+  display: grid;
+  gap: 3px;
+  padding-block: 8px;
+  font-size: .85rem;
+}
 .holiday-date-details li + li { border-top: 1px solid var(--line); }
+.holiday-event-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.holiday-event-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--primary);
+  font-size: .8rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
 .holiday-date-details .quiet-button { min-height: 40px; padding-inline: 4px; font-size: .8rem; }
 .holiday-date-details p { font-size: .82rem; color: var(--muted); margin: 6px 0 0; overflow-wrap: anywhere; }
 .holiday-date-details p:empty { display: none; }

@@ -101,6 +101,27 @@
     return Number.isFinite(+date) && date.toISOString().slice(0, 10) === key;
   }
 
+  function allDayDates(date) {
+    const nextDate = new Date(Date.parse(date) + day).toISOString().slice(0, 10);
+    return [date.replaceAll('-', ''), nextDate.replaceAll('-', '')];
+  }
+
+  function eventDescription(holiday, edition) {
+    const kind = holiday.kind === 'closed' ? 'Closed holiday.' : 'Restricted holiday. Confirm approval with your office.';
+    return edition.shortName + ' · ' + kind + (holiday.moon ? ' The date may change with moon sighting.' : '');
+  }
+
+  function googleEventLink(holiday, edition) {
+    const url = new URL('https://calendar.google.com/calendar/render');
+    url.search = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: holiday.name,
+      dates: allDayDates(holiday.date).join('/'),
+      details: eventDescription(holiday, edition) + '\n' + dateLink('./', edition.office, holiday.date, holiday.kind)
+    });
+    return url.href;
+  }
+
   function eventFile(holiday, edition) {
     function escape(value) {
       return value.replaceAll('\\', '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&');
@@ -123,17 +144,16 @@
     }
 
     const compact = date => date.replaceAll('-', '');
-    const nextDate = new Date(Date.parse(holiday.date) + day).toISOString().slice(0, 10);
+    const [start, end] = allDayDates(holiday.date);
     const eventId = holiday.id || 'restricted-' + holiday.date + '-' +
       holiday.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const description = edition.shortName + ' · ' + (holiday.kind === 'closed' ? 'Closed holiday.' : 'Restricted holiday. Confirm approval with your office.') +
-      (holiday.moon ? ' The date may change with moon sighting.' : '');
+    const description = eventDescription(holiday, edition);
     return [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sarada Sutar//Government calendar editions//EN',
       'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
       'UID:' + edition.office + '-' + edition.year + '-' + eventId + '@saradasutar.github.io',
       'DTSTAMP:' + compact(edition.updated || edition.year + '-01-01') + 'T000000Z',
-      'DTSTART;VALUE=DATE:' + compact(holiday.date), 'DTEND;VALUE=DATE:' + compact(nextDate),
+      'DTSTART;VALUE=DATE:' + start, 'DTEND;VALUE=DATE:' + end,
       'SUMMARY:' + escape(holiday.name), 'DESCRIPTION:' + escape(description),
       'URL:' + new URL((holiday.amended && edition.revisionUrl) || edition.sourceUrl, location.href).href,
       'END:VEVENT', 'END:VCALENDAR'
@@ -170,5 +190,5 @@
   }
 
   window.SaradaEditions = {today, formatDate, monthName, load, bindSelection, editionLink,
-    upcomingHolidays, dateLink, validDate, eventFile, events, feedLink, renderSources};
+    upcomingHolidays, dateLink, validDate, eventFile, googleEventLink, events, feedLink, renderSources};
 })();
