@@ -373,3 +373,64 @@ body.personal-page { --bg:#f7f5ef; --surface:#fffefa; --ink:#20392f; --muted:#5b
  .home-journal-heading-side { justify-content:flex-start; }
 }
 @media(prefers-reduced-motion:reduce) { .home-journal-card { transition:none; } }
+
+
+/* Public achievements and milestones timeline. */
+.milestone-section {
+  padding: clamp(18px, 2.8vw, 31px);
+  border: 1px solid #e0e4d9;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #fbfcf7 0%, #f2f5ed 100%);
+}
+.milestone-section[hidden] { display:none!important; }
+.milestone-section .personal-section-heading { margin-bottom:20px; }
+.milestone-timeline {
+  position:relative; display:grid; gap:13px; margin:0; padding:0; list-style:none;
+}
+.milestone-timeline::before {
+  content:''; position:absolute; top:11px; bottom:16px; left:88px; width:1px; background:#d6dfd2;
+}
+.milestone-entry {
+  position:relative; display:grid; grid-template-columns:72px minmax(0,1fr); gap:34px; align-items:start;
+}
+.milestone-date {
+  position:relative; z-index:1; padding-top:17px; color:#8b7048; font-size:.78rem;
+  font-weight:800; line-height:1.35; text-align:right; font-variant-numeric:tabular-nums;
+}
+.milestone-date::after {
+  content:''; position:absolute; top:21px; right:-21px; width:9px; height:9px;
+  border:2px solid #f7f8f2; border-radius:50%; background:#547b62; box-shadow:0 0 0 1px #b5c7b6;
+}
+.milestone-card {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(150px,220px); gap:18px;
+  align-items:center; min-width:0; padding:17px 19px; border:1px solid #e1e6dc;
+  border-radius:13px; background:#fffefa; box-shadow:0 4px 14px rgba(32,53,40,.035);
+}
+.milestone-copy { min-width:0; }
+.milestone-meta { display:flex; align-items:center; gap:9px; margin-bottom:7px; }
+.milestone-category {
+  display:inline-flex; padding:4px 8px; border-radius:99px; color:#315c48;
+  background:#eaf1e8; font-size:.65rem; font-weight:800;
+}
+.milestone-sequence { color:#a1aa9e; font-size:.66rem; font-weight:750; font-variant-numeric:tabular-nums; }
+.milestone-title,.milestone-title-link {
+  display:block; margin:0 0 7px; color:#203b30; font:500 1.24rem/1.25 Georgia,'Times New Roman',serif;
+  letter-spacing:-.025em; overflow-wrap:anywhere;
+}
+.milestone-title-link { text-decoration:none; }
+.milestone-title-link:hover { text-decoration:underline; text-underline-offset:3px; }
+.milestone-description { margin:0; color:#5d6b61; font-size:.85rem; line-height:1.65; overflow-wrap:anywhere; }
+.milestone-more { display:inline-flex; margin-top:10px; color:#315c48; font-size:.76rem; font-weight:800; text-decoration:none; }
+.milestone-more:hover { text-decoration:underline; text-underline-offset:3px; }
+.milestone-photo { width:100%; margin:0; overflow:hidden; border-radius:9px; background:#e9eee6; }
+.milestone-photo img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; }
+@media(max-width:760px) {
+  .milestone-section { padding:17px 13px; border-radius:14px; }
+  .milestone-timeline { gap:9px; }
+  .milestone-timeline::before { left:59px; }
+  .milestone-entry { grid-template-columns:45px minmax(0,1fr); gap:20px; }
+  .milestone-date { padding-top:15px; font-size:.69rem; }
+  .milestone-date::after { top:19px; right:-13px; width:7px; height:7px; }
+  .milestone-card { grid-template-columns:minmax(0,1fr); gap:11px; padding:14px; }
+  .milestone-title,.milestone-title-link { font-size:1.13rem; }
+}
