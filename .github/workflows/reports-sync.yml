@@ -81,6 +81,8 @@ jobs:
           test -s _site/reports/cpwd/adgb/8cpc.html
           test -s _site/reports/cpwd/adgb/8cpc-shared.js
           test -s _site/reports/cpwd/adgb/source-revision.txt
+      - name: Run public page accessibility smoke checks
+        run: node scripts/public-page-check.cjs _site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
   deploy:
