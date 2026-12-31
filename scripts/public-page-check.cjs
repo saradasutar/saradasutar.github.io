@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const siteRoot = path.resolve(process.argv[2] || '_site');
-const pages = ['index.html', 'about.html', 'projects.html', 'blog/index.html', 'govt-calendar.html'];
+const pages = ['index.html', 'about.html', 'projects.html', 'blog/index.html', 'blog/archive.html', 'govt-calendar.html'];
 const failures = [];
 
 function fail(page, message) {
