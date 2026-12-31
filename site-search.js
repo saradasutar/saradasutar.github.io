@@ -12,7 +12,7 @@
     {title:'Interests & Learning', category:'Page', summary:'Technology, data, writing, travel, photography and community ideas.', href:'interests.html', keywords:'interests learning technology data writing travel photography'},
     {title:'Journal & Photos', category:'Journal', summary:'Articles, photographs, reflections and notes.', href:'blog/', keywords:'writing articles blog stories'},
     {title:'Full Journal archive', category:'Journal', summary:'Search the published Journal archive by title, topic or category.', href:'blog/archive.html', keywords:'all articles archive full index older posts'},
-    {title:'Travel & Photos', category:'Journal', summary:'Browse travel photographs and visual stories.', href:'blog/?category=Photos#blogBrowse', keywords:'travel photography pictures albums'},
+    {title:'Travel & Photos', category:'Journal', summary:'Browse travel photographs and visual stories.', href:'travel.html', keywords:'travel photography pictures albums'},
     {title:'Government Calendar', category:'Resource', summary:'Annual holiday calendars, downloads and digital calendar links.', href:'govt-calendar.html', keywords:'government holidays calendar central government dopt pdf'},
     {title:'Yearly holiday list', category:'Resource', summary:'Browse holidays by year and office.', href:'govt-calendar.html#annualTitle', keywords:'annual list holidays office'},
     {title:'Compare holiday schedules', category:'Resource', summary:'Compare Karnataka and Delhi closed-holiday dates.', href:'govt-calendar.html#compareHolidays', keywords:'Karnataka Delhi comparison dates closed'},
