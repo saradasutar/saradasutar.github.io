@@ -134,6 +134,15 @@
         <div><label for="blogTitleInput">Post title</label><input id="blogTitleInput" maxlength="120" required></div>
         <div><label for="blogCategory">Category</label><select id="blogCategory"><option>Articles</option><option>Photos</option><option>Site Updates</option></select></div>
       </div>
+      <details class="blog-destination-details">
+        <summary>Destination details <span class="muted">(optional)</span></summary>
+        <p class="muted">Add the actual destination shown in your photographs. These fields power the country, state and city filters on Travel &amp; Photos.</p>
+        <div class="row blog-destination-fields">
+          <div><label for="blogCountry">Country</label><input id="blogCountry" maxlength="80" autocomplete="country-name" placeholder="e.g. India"></div>
+          <div><label for="blogRegion">State / region</label><input id="blogRegion" maxlength="80" placeholder="e.g. Karnataka"></div>
+          <div><label for="blogCity">City / place</label><input id="blogCity" maxlength="80" placeholder="e.g. Bengaluru"></div>
+        </div>
+      </details>
       <label for="blogBody">Write your post</label>
       <textarea id="blogBody" maxlength="12000" rows="8" placeholder="Write a few lines or a full article."></textarea>
       <div class="blog-upload-zone" id="blogDropZone">
