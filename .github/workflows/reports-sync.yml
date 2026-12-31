@@ -62,6 +62,8 @@ jobs:
       - name: Verify published paths
         run: |
           test -s _site/index.html
+          test -s _site/about.html
+          test -s _site/projects.html
           test -s _site/reports/index.html
           test -s _site/reports/cpwd/index.html
           test -s _site/reports/cpwd/adgb/index.html
