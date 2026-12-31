@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#193c32">
+  <meta name="description" content="Travel photographs and visual stories from places explored by Sarada Sutar. Browse published photo stories and moments along the way.">
+  <link rel="canonical" href="https://saradasutar.github.io/travel.html">
+  <meta property="og:title" content="Travel &amp; Photos · Sarada Sutar">
+  <meta property="og:description" content="Places, photographs and visual stories from the journey.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saradasutar.github.io/travel.html">
+  <meta property="og:image" content="https://saradasutar.github.io/blog/cubbon-park.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saradasutar.github.io/blog/cubbon-park.webp">
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml">
+  <link rel="stylesheet" href="./site-sidebar.css?v=2">
+  <link rel="stylesheet" href="./public-design.css?v=2">
+  <link rel="stylesheet" href="./personal-brand.css?v=6">
+  <link rel="stylesheet" href="./travel.css?v=1">
+  <script src="./site-sidebar.js?v=3" defer></script>
+  <script src="./site-search.js?v=6" defer></script>
+  <script src="./travel.js?v=1" defer></script>
+  <title>Travel &amp; Photos · Sarada Sutar</title>
+</head>
+<body class="with-site-sidebar travel-page">
+  <a class="skip" href="#main">Skip to travel stories</a>
+  <div class="dashboard-chrome">
+    <header class="premium-sidebar site-header" id="siteSidebar" aria-label="Site navigation">
+      <div class="sidebar-brand-row"><a class="brand" href="./#home" aria-label="Sarada Sutar home"><span class="brand-mark" aria-hidden="true">SS</span><span class="brand-name">Sarada Sutar</span></a></div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./#home">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./interests.html">Interests</a>
+        <a href="./blog/">Journal</a>
+        <a href="./travel.html" aria-current="page">Travel &amp; Photos</a>
+        <a href="./govt-calendar.html">Resources</a>
+      </nav>
+      <div class="sidebar-actions"></div>
+    </header>
+  </div>
+
+  <main id="main" class="travel-main" tabindex="-1">
+    <section class="travel-hero" aria-labelledby="travelTitle">
+      <div class="travel-hero-copy">
+        <p class="personal-eyebrow">PLACES · PEOPLE · MOMENTS</p>
+        <h1 id="travelTitle">A journey in <em>pictures.</em></h1>
+        <p class="travel-lead">Places explored, details noticed and moments worth remembering.</p>
+        <p class="travel-intro">A visual journal that grows with each published photo story. Browse the collection or search for a place, title or caption.</p>
+        <a class="travel-hero-link" href="#photoStories">Explore photo stories <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="travel-hero-image">
+        <img src="./blog/cubbon-park.webp" width="1024" height="683" alt="A tree-lined path in Cubbon Park, Bengaluru" fetchpriority="high">
+        <figcaption>Cubbon Park, Bengaluru · Photograph by <a href="https://commons.wikimedia.org/wiki/File:Cubbon_Park-Bangalore.jpg" target="_blank" rel="noopener noreferrer">Anshulmahoba</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="travel-collection" id="photoStories" aria-labelledby="photoStoriesTitle">
+      <div class="travel-section-heading">
+        <div>
+          <p class="section-kicker">THE PHOTO JOURNAL</p>
+          <h2 id="photoStoriesTitle">Places &amp; moments</h2>
+          <p class="travel-section-description">Published photo entries from the Journal, gathered in one visual collection.</p>
+        </div>
+        <a class="travel-back-link" href="./blog/">Visit the Journal ↗</a>
+      </div>
+      <div class="travel-tools">
+        <label class="travel-search" for="travelSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="travelSearch" type="search" placeholder="Search places, titles or captions…" autocomplete="off">
+        </label>
+        <span id="travelCount" class="travel-count" aria-live="polite">Loading photo stories…</span>
+      </div>
+      <p id="travelStatus" class="travel-status" role="status" aria-live="polite">Loading published photo stories…</p>
+      <div id="travelGrid" class="travel-grid"></div>
+      <button id="travelMore" class="travel-more" type="button" hidden>Load more photo stories</button>
+      <button id="travelRetry" class="travel-retry" type="button" hidden>Try again</button>
+    </section>
+
+    <section class="travel-note">
+      <span class="travel-note-mark" aria-hidden="true">✦</span>
+      <div><p class="section-kicker">MORE THAN A PHOTOGRAPH</p><h2>Every place has a story.</h2><p>Some stories are about a destination; others are about a small detail, a quiet moment or the feeling a place leaves behind. New photo stories will appear here as they are published.</p></div>
+      <a href="./blog/">Read the Journal <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="personal-footer">
+    <div><strong>Sarada Sutar</strong><span>Personal website · Ideas, experiences and useful work</span></div>
+    <div class="footer-links"><a href="./">Home</a><a href="./about.html">About</a><a href="./interests.html">Interests</a><a href="./blog/">Journal</a><a href="./govt-calendar.html">Resources</a><a href="#main">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
