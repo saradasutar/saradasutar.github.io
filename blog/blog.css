@@ -180,3 +180,12 @@
   .blog-photo-edit { grid-template-columns: 1fr; }
   .blog-photo-edit img { width: min(100%, 220px); }
 }
+
+
+.blog-location {
+  display:inline-flex;
+  align-items:center;
+  color:#58705f;
+  font-size:.75em;
+  font-weight:650;
+}
