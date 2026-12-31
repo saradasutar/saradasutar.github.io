@@ -18,7 +18,8 @@
     if(!post||typeof post!=='object')return null;
     const slug=clean(post.slug,180),title=clean(post.title,180);
     if(!slug||!title)return null;
-    return {slug,title,category:clean(post.category||'Journal',60),summary:clean(post.excerpt||post.summary||(post.cover&&post.cover.caption)||'Open this published Journal entry.',240),publishedAt:clean(post.publishedAt||'',80)};
+    const category=clean(post.archiveCategory||post.keywords||(post.category==='Journal'?'Journal':post.category)||'Journal',60);
+    return {slug,title,category,archiveCategory:category,href:clean(post.href||('./?post='+encodeURIComponent(slug)),260),summary:clean(post.excerpt||post.summary||(post.cover&&post.cover.caption)||'Open this published Journal entry.',240),publishedAt:clean(post.publishedAt||'',80)};
   }
   function readCache(){
     try{
