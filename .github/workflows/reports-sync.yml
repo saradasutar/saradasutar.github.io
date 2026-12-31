@@ -67,6 +67,9 @@ jobs:
           node --check _site/home-journal.js
           test -s _site/site-search.js
           node --check _site/site-search.js
+          test -s _site/blog/archive.html
+          test -s _site/blog/archive-search.js
+          node --check _site/blog/archive-search.js
           test -s _site/about-milestones.js
           node --check _site/about-milestones.js
           test -s _site/assets/data/milestones.json
