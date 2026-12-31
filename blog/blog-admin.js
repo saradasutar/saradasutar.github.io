@@ -139,7 +139,9 @@
         const row = node('li');
         const label = node('div');
         label.append(node('strong', '', post.title));
-        const status = node('small', '', post.category + ' · ' + post.state);
+        const location = post.location && typeof post.location === 'object' ? post.location : {};
+        const place = [location.city, location.region, location.country].filter(Boolean).join(', ');
+        const status = node('small', '', [post.category, post.state, place].filter(Boolean).join(' · '));
         const date = when(post.updatedAt);
         if (date) status.append(' · ', date);
         label.append(status);
@@ -230,6 +232,10 @@
       $('blogTitleInput').value = entry.title;
       $('blogCategory').value = entry.category;
       $('blogBody').value = entry.body;
+      const location = entry.location && typeof entry.location === 'object' ? entry.location : {};
+      $('blogCountry').value = location.country || '';
+      $('blogRegion').value = location.region || '';
+      $('blogCity').value = location.city || '';
       $('blogPublish').textContent = entry.publishedAt ? 'Publish changes' : 'Publish post';
       $('blogUnpublish').hidden = !entry.publishedAt;
       $('blogOpenPublic').hidden = !entry.publishedAt;
@@ -247,7 +253,12 @@
     function fields() {
       return {
         title: $('blogTitleInput').value.trim(), category: $('blogCategory').value,
-        body: $('blogBody').value.trim()
+        body: $('blogBody').value.trim(),
+        location: {
+          country: $('blogCountry').value.trim(),
+          region: $('blogRegion').value.trim(),
+          city: $('blogCity').value.trim()
+        }
       };
     }
 
