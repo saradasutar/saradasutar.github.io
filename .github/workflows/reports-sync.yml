@@ -64,6 +64,10 @@ jobs:
           test -s _site/index.html
           test -s _site/home-journal.js
           node --check _site/home-journal.js
+          test -s _site/about-milestones.js
+          node --check _site/about-milestones.js
+          test -s _site/assets/data/milestones.json
+          node -e "const d=JSON.parse(require('fs').readFileSync('_site/assets/data/milestones.json','utf8')); if(d.schemaVersion!==1 || !Array.isArray(d.milestones)) process.exit(1)"
           test -s _site/about.html
           test -s _site/projects.html
           test -s _site/assets/projects/sarni.svg
