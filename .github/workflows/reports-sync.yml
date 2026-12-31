@@ -64,6 +64,11 @@ jobs:
           test -s _site/index.html
           test -s _site/about.html
           test -s _site/projects.html
+          test -s _site/assets/projects/sarni.svg
+          test -s _site/assets/projects/mytrip.svg
+          test -s _site/assets/projects/analysis.svg
+          test -s _site/assets/projects/malipatana.svg
+          test -s _site/assets/projects/myfamily.svg
           test -s _site/reports/index.html
           test -s _site/reports/cpwd/index.html
           test -s _site/reports/cpwd/adgb/index.html
