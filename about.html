@@ -8,7 +8,7 @@
   <meta property="og:title" content="About Sarada Sutar"><meta property="og:description" content="A little about the person, interests and ideas behind this website."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/about.html">
   <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml">
   <link rel="stylesheet" href="./dashboard.css?v=4.4"><link rel="stylesheet" href="./site-sidebar.css?v=2"><link rel="stylesheet" href="./public-design.css?v=2"><link rel="stylesheet" href="./personal-brand.css?v=3">
-  <script src="./site-sidebar.js?v=3" defer></script><title>About Sarada Sutar · Personal website</title>
+  <script src="./site-sidebar.js?v=3" defer></script><script src="./about-milestones.js?v=1" defer></script><title>About Sarada Sutar · Personal website</title>
 </head>
 <body class="with-site-sidebar personal-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -72,11 +72,18 @@
         -->
       </div>
     </section>
-    <!-- FUTURE CONTENT: Remove hidden when there are milestones worth sharing. -->
-    <section id="milestones" class="future-content" hidden aria-labelledby="milestonesTitle">
-      <div class="section-kicker">MILESTONES</div><h2 id="milestonesTitle">Experiences and milestones</h2>
-      <div class="milestone-list">
-        <!-- Add entries as: <article><time datetime="YYYY">YEAR</time><div><h3>Milestone title</h3><p>Short factual description.</p></div></article> -->
+    <section id="milestones" class="milestone-section" hidden aria-labelledby="milestonesTitle">
+      <div class="personal-section-heading">
+        <div><div class="section-kicker">MILESTONES &amp; ACHIEVEMENTS</div><h2 id="milestonesTitle">Experiences along the way</h2></div>
+        <p>A selected timeline of work, learning and experiences.</p>
+      </div>
+      <ol class="milestone-timeline" id="milestoneTimeline"></ol>
+    </section>
+    <!-- Personal photographs remain optional. The section can be enabled when real photos are added. -->
+    <section id="photo-stories" class="future-content" hidden aria-labelledby="photoStoriesTitle">
+      <div class="personal-section-heading"><div><div class="section-kicker">PERSONAL MOMENTS</div><h2 id="photoStoriesTitle">A few moments along the way</h2></div><p>Personal photographs and memories.</p></div>
+      <div class="future-photo-grid">
+        <!-- Add figures with descriptive alt text and images stored under /assets/photos/. -->
       </div>
     </section>
     <section class="about-connect"><div><div class="section-kicker">KEEP EXPLORING</div><h2>There’s more to discover.</h2><p>Browse the projects, read the journal or explore the resources gathered on this website.</p></div><div class="about-connect-actions"><a class="personal-primary" href="./projects.html">View projects ↗</a><a class="personal-secondary" href="https://github.com/saradasutar" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></section>
