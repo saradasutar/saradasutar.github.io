@@ -109,7 +109,7 @@
         };
       }).filter(item => item.href);
     } catch (_) {
-      return [];
+      return null;
     }
   }
 
