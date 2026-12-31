@@ -552,3 +552,38 @@ body.personal-page { --bg:#f7f5ef; --surface:#fffefa; --ink:#20392f; --muted:#5b
 .site-search-archive-link { display:flex; align-items:center; justify-content:flex-end; gap:7px; margin-top:13px; color:#b9d9c1; font-size:.73rem; font-weight:800; text-decoration:none; }
 .site-search-archive-link:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
 .site-search-archive-link:focus-visible { outline:2px solid #9bc7a9; outline-offset:3px; border-radius:4px; }
+
+/* Personal-homepage editorial refinement: make the public identity the main focus. */
+.home-explore { margin:0; }
+.home-explore-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.home-explore-card {
+  display:flex; flex-direction:column; min-width:0; min-height:220px; padding:20px;
+  border:1px solid #e1e5da; border-radius:15px; color:#1d392f; background:#fffefa;
+  text-decoration:none; box-shadow:0 5px 18px rgba(34,54,41,.035);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.home-explore-card:hover { transform:translateY(-3px); border-color:#bdcdbd; box-shadow:0 12px 27px rgba(34,54,41,.075); }
+.home-explore-mark { display:grid; place-items:center; width:42px; height:42px; margin-bottom:18px; border:1px solid #dce7dc; border-radius:12px; color:#315b46; background:#eef3eb; font-size:1.3rem; }
+.home-explore-label { margin-bottom:7px; color:#8b795a; font-size:.64rem; font-weight:850; letter-spacing:.13em; }
+.home-explore-card h3 { margin:0 0 8px; color:#203b30; font:500 1.34rem/1.2 Georgia,'Times New Roman',serif; letter-spacing:-.025em; }
+.home-explore-card p { margin:0 0 17px; color:#617066; font-size:.82rem; line-height:1.6; }
+.home-explore-link { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; color:#315c48; font-size:.77rem; font-weight:800; }
+.home-calendar-details { margin-top:16px; border:1px solid #dfe5da; border-radius:13px; background:#fffefa; }
+.home-calendar-details>summary { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 17px; color:#315b46; font-size:.82rem; font-weight:800; cursor:pointer; list-style:none; }
+.home-calendar-details>summary::-webkit-details-marker { display:none; }
+.home-calendar-details>summary::after { content:'＋'; color:#8c7957; font-size:1.05rem; }
+.home-calendar-details[open]>summary::after { content:'−'; }
+.home-calendar-details>.resource-layout { padding:0 12px 13px; }
+.interests-hero { margin-bottom:28px; }
+.interests-collection { margin-bottom:30px; }
+.interests-next { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.interests-next h2,.interests-next p { max-width:68ch; }
+.interests-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:5px; }
+@media(max-width:900px) { .home-explore-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) {
+  .home-explore-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .home-explore-card { min-height:0; padding:16px; }
+  .home-explore-mark { margin-bottom:12px; }
+  .home-calendar-details>summary { min-height:48px; padding:13px; }
+}
+@media(prefers-reduced-motion:reduce) { .home-explore-card { transition:none; } .home-explore-card:hover { transform:none; } }
