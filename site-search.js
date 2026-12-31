@@ -7,22 +7,17 @@
   if (!nav || document.getElementById('siteSearchDialog')) return;
 
   const staticEntries = [
-    {title:'Home', category:'Page', summary:'The homepage and latest highlights.', href:'index.html#home', keywords:'welcome overview start'},
-    {title:'About Sarada Sutar', category:'Page', summary:'Profile, interests, approach and milestones.', href:'about.html', keywords:'about profile biography interests milestones'},
-    {title:'Projects', category:'Page', summary:'Explore digital tools, dashboards and community initiatives.', href:'projects.html', keywords:'portfolio applications work'},
+    {title:'Home', category:'Page', summary:'The personal homepage and latest highlights.', href:'index.html#home', keywords:'welcome overview start sarada'},
+    {title:'About Sarada Sutar', category:'Page', summary:'Personal background, interests, approach and milestones.', href:'about.html', keywords:'about profile interests biography'},
+    {title:'Interests & Learning', category:'Page', summary:'Technology, data, writing, travel, photography and community ideas.', href:'interests.html', keywords:'interests learning technology data writing travel photography'},
     {title:'Journal & Photos', category:'Journal', summary:'Articles, photographs, reflections and notes.', href:'blog/', keywords:'writing articles blog stories'},
-    {title:'Full Journal archive', category:'Journal', summary:'Search the complete published Journal archive by title, topic or category.', href:'blog/archive.html', keywords:'all articles archive full index older posts'},
+    {title:'Full Journal archive', category:'Journal', summary:'Search the published Journal archive by title, topic or category.', href:'blog/archive.html', keywords:'all articles archive full index older posts'},
     {title:'Travel & Photos', category:'Journal', summary:'Browse travel photographs and visual stories.', href:'blog/?category=Photos#blogBrowse', keywords:'travel photography pictures albums'},
     {title:'Government Calendar', category:'Resource', summary:'Annual holiday calendars, downloads and digital calendar links.', href:'govt-calendar.html', keywords:'government holidays calendar central government dopt pdf'},
     {title:'Yearly holiday list', category:'Resource', summary:'Browse holidays by year and office.', href:'govt-calendar.html#annualTitle', keywords:'annual list holidays office'},
     {title:'Compare holiday schedules', category:'Resource', summary:'Compare Karnataka and Delhi closed-holiday dates.', href:'govt-calendar.html#compareHolidays', keywords:'Karnataka Delhi comparison dates closed'},
-    {title:'Calendar subscription', category:'Resource', summary:'Find the digital calendar and iCalendar subscription options.', href:'govt-calendar.html#subscribe', keywords:'ical ics subscribe digital calendar'},
-    {title:'Leave planner', category:'Resource', summary:'Explore leave days and long-weekend planning.', href:'index.html#leavePlanner', keywords:'leave long weekend planner holidays'},
-    {title:'SarNi — Personal Life Centre', category:'Project', summary:'A personal workspace for diary, notes, planning, expenses, book writing and investment tracking.', href:'https://saradasutar.github.io/SarNi/', keywords:'sarni productivity diary stock investment dashboard personal'},
-    {title:'MyTrip — Group Trip Planner', category:'Project', summary:'Plan itineraries, share trip expenses, manage group notes and settle costs.', href:'https://sutartech.github.io/MyTrip/', keywords:'mytrip travel itinerary group expense settlement quick expense'},
-    {title:'SutarTech Analysis', category:'Project', summary:'Indian equity market information, company metrics, market research and portfolio tools.', href:'https://sutartech.github.io/Analysis/', keywords:'stocks shares NSE BSE investment company research portfolio'},
-    {title:'Malipatana — Village Welfare', category:'Project', summary:'Community information, village updates, fund information and participation.', href:'https://github.com/sutartech/Malipatana', keywords:'village community welfare Odisha development'},
-    {title:'MyFamily — Family Hub', category:'Project', summary:'A private family workspace for shared expenses, goals, reminders and planning. Public overview only.', href:'projects.html', keywords:'family private expenses goals reminders planning'}
+    {title:'Calendar subscription', category:'Resource', summary:'Find digital calendar and iCalendar subscription options.', href:'govt-calendar.html#subscribe', keywords:'ical ics subscribe digital calendar'},
+    {title:'Leave planner', category:'Resource', summary:'Open the homepage calendar tools and leave-planning section.', href:'index.html#leavePlanner', keywords:'leave long weekend planner holidays'}
   ];
 
   const trigger = document.createElement('button');
@@ -56,7 +51,7 @@
       '</div>' +
       '<label class="site-search-input-wrap" for="siteSearchInput">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-4.3-4.3M10.8 17a6.2 6.2 0 1 1 0-12.4 6.2 6.2 0 0 1 0 12.4Z"/></svg>' +
-        '<input id="siteSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Search projects, articles, resources…" aria-describedby="siteSearchHint">' +
+        '<input id="siteSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Search pages, writing, photographs and resources…" aria-describedby="siteSearchHint">' +
         '<kbd>ESC</kbd>' +
       '</label>' +
       '<div class="site-search-result-head"><span id="siteSearchSection">Popular destinations</span><span id="siteSearchCount"></span></div>' +
@@ -252,7 +247,7 @@
     let matches;
 
     if (!tokens.length) {
-      const preferred = ['SarNi — Personal Life Centre','MyTrip — Group Trip Planner','Projects','Journal & Photos','Government Calendar','About Sarada Sutar'];
+      const preferred = ['Journal & Photos','Travel & Photos','Interests & Learning','Government Calendar','About Sarada Sutar','Full Journal archive'];
       matches = preferred.map(title => allEntries.find(entry => entry.title === title)).filter(Boolean).slice(0, 6);
       section.textContent = 'Popular destinations';
     } else {
@@ -274,11 +269,11 @@
     } else if (journalState === 'loading') {
       status.textContent = 'Indexing the full Journal archive…';
     } else if (journalState === 'error' && query) {
-      status.textContent = 'Journal archive could not be fully indexed just now. Static pages and projects remain searchable.';
+      status.textContent = 'Journal archive could not be fully indexed just now. Pages and resources remain searchable.';
     } else if (query) {
       status.textContent = 'No matches found. Try a different keyword.';
     } else {
-      status.textContent = 'Search across pages, projects, articles and resources.';
+      status.textContent = 'Search across pages, the Journal, photographs and resources.';
     }
   }
 
