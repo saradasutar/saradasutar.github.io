@@ -14,7 +14,7 @@
   });
 
   function plainText(value, limit) {
-    const text = String(value || '').replace(/\\s+/g, ' ').trim();
+    const text = String(value || '').replace(/\s+/g, ' ').trim();
     if (!text) return '';
     return text.length > limit ? text.slice(0, limit - 1).trimEnd() + '…' : text;
   }
@@ -121,7 +121,7 @@
     if (!configResponse.ok) throw new Error('Blog configuration unavailable.');
     const config = await configResponse.json();
     const endpoint = config.backendUrl;
-    if (!/^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[A-Za-z0-9_-]+\\/exec$/.test(endpoint || '')) {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) {
       throw new Error('Blog endpoint unavailable.');
     }
 
