@@ -21,8 +21,7 @@ function setActive() {
   if (!document.body.classList.contains('calendar-home')) return;
   const hash=location.hash||'#home';
   document.querySelectorAll('.site-header .site-nav a').forEach(link=>{
-    const href=link.getAttribute('href');
-    if (href===hash || (!location.hash && href.endsWith('#home'))) link.setAttribute('aria-current','page');
+    if (link.hash===hash) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
 }
