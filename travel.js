@@ -8,7 +8,13 @@
   const count = $('travelCount');
   const more = $('travelMore');
   const retry = $('travelRetry');
-  if (!grid || !input || !status || !count || !more || !retry) return;
+  const countryFilter = $('travelCountry');
+  const regionFilter = $('travelRegion');
+  const cityFilter = $('travelCity');
+  const clearFilters = $('travelClearFilters');
+  const filterHint = $('travelFilterHint');
+  if (!grid || !input || !status || !count || !more || !retry
+      || !countryFilter || !regionFilter || !cityFilter || !clearFilters || !filterHint) return;
 
   const PAGE_SIZE = 24;
   const dateFormat = new Intl.DateTimeFormat('en-IN', {
@@ -39,11 +45,20 @@
     if (!slug || !title) return null;
     const photos = Array.isArray(raw.photos) ? raw.photos : [];
     const cover = raw.cover || photos.find(photo => photoData(photo)) || null;
+    const rawLocation = raw.location && typeof raw.location === 'object' ? raw.location : {};
+    const location = {
+      country: clean(rawLocation.country || '', 80),
+      region: clean(rawLocation.region || '', 80),
+      city: clean(rawLocation.city || '', 80)
+    };
+    const place = [location.city, location.region, location.country].filter(Boolean).join(', ');
     return {
       slug,
       title,
       publishedAt: clean(raw.publishedAt || '', 80),
       excerpt: clean(raw.excerpt || (cover && cover.caption) || raw.summary || '', 280),
+      location,
+      place,
       cover: cover && photoData(cover) ? {
         data: photoData(cover),
         alt: clean(cover.alt || title, 220),
@@ -102,6 +117,12 @@
     const title = document.createElement('h3');
     title.textContent = story.title;
     body.append(meta, title);
+    if (story.place) {
+      const place = document.createElement('p');
+      place.className = 'travel-card-location';
+      place.textContent = story.place;
+      body.append(place);
+    }
     if (story.excerpt) {
       const excerpt = document.createElement('p');
       excerpt.textContent = story.excerpt;
@@ -116,22 +137,78 @@
     return card;
   }
 
+  function uniquePlaces(values) {
+    const seen = new Map();
+    values.filter(Boolean).forEach(value => {
+      const key = value.toLocaleLowerCase('en-IN');
+      if (!seen.has(key)) seen.set(key, value);
+    });
+    return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'en-IN'));
+  }
+
+  function setOptions(select, label, values, selected) {
+    const options = [new Option(label, ''), ...values.map(value => new Option(value, value))];
+    select.replaceChildren(...options);
+    select.value = values.includes(selected) ? selected : '';
+    select.disabled = values.length === 0;
+  }
+
+  function updateDestinationFilters(all) {
+    const previous = {
+      country: countryFilter.value,
+      region: regionFilter.value,
+      city: cityFilter.value
+    };
+    const countries = uniquePlaces(all.map(story => story.location.country));
+    setOptions(countryFilter, 'All countries', countries, previous.country);
+
+    const country = countryFilter.value;
+    const inCountry = all.filter(story => !country || story.location.country === country);
+    const regions = uniquePlaces(inCountry.map(story => story.location.region));
+    setOptions(regionFilter, 'All states / regions', regions, previous.region);
+
+    const region = regionFilter.value;
+    const inRegion = inCountry.filter(story => !region || story.location.region === region);
+    const cities = uniquePlaces(inRegion.map(story => story.location.city));
+    setOptions(cityFilter, 'All cities / places', cities, previous.city);
+
+    const tagged = all.filter(story => story.place).length;
+    filterHint.textContent = tagged
+      ? 'Filter by destinations recorded on each photo story.'
+      : 'Destination filters will populate when Country, State / region and City are added to photo stories in Admin.';
+    clearFilters.disabled = !input.value && !country && !region && !cityFilter.value;
+  }
+
   function render() {
-    const query = input.value.trim().toLocaleLowerCase('en-IN');
     const all = Array.from(stories.values());
-    const filtered = query ? all.filter(story =>
-      (story.title + ' ' + story.excerpt + ' ' + (story.cover && story.cover.caption || '')).toLocaleLowerCase('en-IN').includes(query)
-    ) : all;
+    updateDestinationFilters(all);
+    const country = countryFilter.value;
+    const region = regionFilter.value;
+    const city = cityFilter.value;
+    const query = input.value.trim().toLocaleLowerCase('en-IN');
+    const filtered = all.filter(story => {
+      if (country && story.location.country !== country) return false;
+      if (region && story.location.region !== region) return false;
+      if (city && story.location.city !== city) return false;
+      const searchable = [
+        story.title, story.excerpt, story.cover && story.cover.caption,
+        story.location.country, story.location.region, story.location.city
+      ].filter(Boolean).join(' ').toLocaleLowerCase('en-IN');
+      return !query || searchable.includes(query);
+    });
 
     grid.replaceChildren();
     filtered.forEach(story => grid.append(createCard(story)));
-    count.textContent = query
-      ? filtered.length + ' matching ' + (filtered.length === 1 ? 'story' : 'stories') + ' in ' + all.length + ' loaded'
+    const hasFilter = Boolean(query || country || region || city);
+    count.textContent = hasFilter
+      ? filtered.length + ' matching ' + (filtered.length === 1 ? 'story' : 'stories') + ' · ' + all.length + ' loaded'
       : all.length + (all.length === 1 ? ' photo story' : ' photo stories');
 
     more.hidden = !hasMore || loading;
-    if (query && !filtered.length) {
-      status.textContent = 'No matches in the photo stories loaded so far. Load more stories or try another keyword.';
+    if (hasFilter && !filtered.length) {
+      status.textContent = hasMore
+        ? 'No matches in the loaded stories. Load more or clear the filters to explore the full collection.'
+        : 'No photo stories match these filters. Try a different destination or clear the filters.';
     } else if (loading) {
       status.textContent = 'Loading more photo stories…';
     } else if (!all.length && !hasMore) {
@@ -141,6 +218,7 @@
     } else {
       status.textContent = 'You’re viewing all published photo stories.';
     }
+    clearFilters.disabled = !hasFilter;
   }
 
   async function configure() {
@@ -205,6 +283,16 @@
   }
 
   input.addEventListener('input', render);
+  countryFilter.addEventListener('change', () => { regionFilter.value = ''; cityFilter.value = ''; render(); });
+  regionFilter.addEventListener('change', () => { cityFilter.value = ''; render(); });
+  cityFilter.addEventListener('change', render);
+  clearFilters.addEventListener('click', () => {
+    input.value = '';
+    countryFilter.value = '';
+    regionFilter.value = '';
+    cityFilter.value = '';
+    render();
+  });
   more.addEventListener('click', loadNext);
   retry.addEventListener('click', loadNext);
   loadNext();
