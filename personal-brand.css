@@ -307,3 +307,18 @@ body.personal-page { --bg:#f7f5ef; --surface:#fffefa; --ink:#20392f; --muted:#5b
 }
 @media(prefers-reduced-motion:reduce) { .portfolio-card { transition:none!important; } }
 @media print { .personal-page .dashboard-chrome { display:none!important; } }
+
+/* Future-ready content areas. Hidden until real content is supplied. */
+.personal-page .future-content[hidden] { display:none!important; }
+.personal-page .future-content:not([hidden]) { display:block; }
+.future-photo-grid,.future-project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.future-photo-grid figure,.future-project-grid figure { min-width:0; margin:0; overflow:hidden; border:1px solid #e1e4d9; border-radius:13px; background:#fffefa; }
+.future-photo-grid img,.future-project-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#e9ece4; }
+.future-photo-grid figcaption,.future-project-grid figcaption { display:grid; gap:3px; padding:12px 14px; color:#5b695f; font-size:.78rem; line-height:1.5; }
+.future-project-grid figcaption strong { color:#203b30; font-size:.88rem; }
+.milestone-list { display:grid; gap:0; max-width:850px; }
+.milestone-list article { display:grid; grid-template-columns:90px 1fr; gap:16px; padding:16px 0; border-top:1px solid #e1e4d9; }
+.milestone-list time { color:#98784e; font-size:.78rem; font-weight:800; letter-spacing:.06em; }
+.milestone-list h3 { margin:0 0 4px; color:#203b30; font:500 1.15rem Georgia,serif; }
+.milestone-list p { margin:0; color:#5b695f; font-size:.84rem; line-height:1.6; }
+@media(max-width:760px) { .future-photo-grid,.future-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .milestone-list article { grid-template-columns:65px 1fr; gap:10px; } }
