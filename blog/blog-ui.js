@@ -33,6 +33,9 @@
   function metadata(post) {
     const meta = node('div', 'blog-meta');
     meta.append(node('span', 'blog-category', post.category));
+    const location = post.location && typeof post.location === 'object' ? post.location : {};
+    const place = [location.city, location.region, location.country].filter(Boolean).join(', ');
+    if (place) meta.append(node('span', 'blog-location', place));
     const date = when(post.publishedAt);
     if (date) meta.append(date);
     return meta;
