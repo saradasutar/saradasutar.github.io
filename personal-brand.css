@@ -505,3 +505,50 @@ body.personal-page { --bg:#f7f5ef; --surface:#fffefa; --ink:#20392f; --muted:#5b
  .site-search-trigger:hover { transform:none; }
 }
 @media print { .site-search-trigger,.site-search-dialog { display:none!important; } }
+
+/* Full Journal archive search and browse page. */
+.journal-archive-page { background:#f6f5ef; }
+.journal-archive-main { width:min(1160px,calc(100% - 42px)); margin:0 auto; padding:clamp(25px,4vw,52px) 0 60px; }
+.journal-archive-hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr); gap:clamp(20px,4vw,54px); align-items:end; padding:clamp(24px,4vw,48px); border:1px solid #334844; border-radius:20px; color:#eff4ed; background:radial-gradient(circle at 85% 10%,rgba(88,132,105,.25),transparent 42%),linear-gradient(135deg,#14201f,#1b302b); box-shadow:0 18px 48px rgba(22,45,35,.12); }
+.journal-archive-heading .personal-eyebrow { color:#a8c9af; }
+.journal-archive-heading h1 { margin:0; color:#f6f4ea; font:500 clamp(2.5rem,5vw,4.45rem)/.98 Georgia,'Times New Roman',serif; letter-spacing:-.06em; }
+.journal-archive-heading h1 em { color:#c7aa7b; font-style:normal; }
+.journal-archive-heading>p:not(.personal-eyebrow) { max-width:48ch; margin:15px 0 16px; color:#c4d1c8; font-size:.92rem; line-height:1.65; }
+.journal-archive-back { display:inline-flex; color:#d9e8da; font-size:.81rem; font-weight:750; text-decoration:none; }
+.journal-archive-back:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.journal-archive-tools { display:grid; gap:12px; }
+.journal-archive-search { display:flex; align-items:center; gap:11px; min-height:58px; padding:0 15px; border:1px solid #647970; border-radius:12px; background:#263b35; box-shadow:0 0 0 3px rgba(156,197,165,.08); }
+.journal-archive-search:focus-within { border-color:#b3d4ba; box-shadow:0 0 0 3px rgba(156,197,165,.17); }
+.journal-archive-search>span { color:#b8d3bd; font-size:1.55rem; line-height:1; }
+.journal-archive-search input { width:100%; min-width:0; min-height:54px; padding:0; border:0; outline:0; color:#f4f7f1; background:transparent; font:500 .96rem system-ui,sans-serif; }
+.journal-archive-search input::placeholder { color:#adbbb2; opacity:1; }
+.journal-archive-search kbd { color:#c6d5ca; font:700 .7rem system-ui,sans-serif; }
+.journal-archive-category { display:grid; gap:6px; color:#cbd8ce; font-size:.72rem; font-weight:750; }
+.journal-archive-category select { width:100%; min-height:43px; padding:8px 11px; border:1px solid #60766a; border-radius:9px; color:#eff4ed; background:#20342e; font:600 .83rem system-ui,sans-serif; }
+.journal-archive-results { margin-top:30px; }
+.journal-archive-results-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin-bottom:8px; }
+.journal-archive-results-head .section-kicker { margin-bottom:6px; }
+.journal-archive-results-head h2 { margin:0; color:#203b30; font:500 clamp(1.6rem,3vw,2.2rem)/1.12 Georgia,'Times New Roman',serif; }
+.journal-archive-count { color:#53695b; font-size:.8rem; font-weight:800; font-variant-numeric:tabular-nums; }
+.journal-archive-status { min-height:20px; margin:0 0 15px; color:#68776c; font-size:.78rem; line-height:1.55; }
+.journal-archive-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.journal-archive-card { display:flex; flex-direction:column; min-width:0; min-height:190px; padding:18px; border:1px solid #e0e4d9; border-radius:13px; color:#1d392f; background:#fffefa; box-shadow:0 5px 18px rgba(34,54,41,.035); text-decoration:none; transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
+.journal-archive-card:hover { transform:translateY(-2px); border-color:#bdcdbd; box-shadow:0 11px 26px rgba(34,54,41,.08); }
+.journal-archive-card:focus-visible { outline:3px solid #9fc8a7; outline-offset:3px; }
+.journal-archive-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px 10px; margin-bottom:13px; color:#728075; font-size:.67rem; }
+.journal-archive-meta span { padding:4px 8px; border-radius:99px; color:#315b46; background:#eaf1e8; font-weight:800; }
+.journal-archive-card h3 { margin:0 0 9px; color:#203b30; font:500 1.2rem/1.25 Georgia,'Times New Roman',serif; letter-spacing:-.02em; overflow-wrap:anywhere; }
+.journal-archive-card p { margin:0 0 15px; color:#617066; font-size:.81rem; line-height:1.6; overflow-wrap:anywhere; }
+.journal-archive-read { margin-top:auto; color:#315c48; font-size:.76rem; font-weight:800; }
+.journal-archive-card mark,.site-search-result mark { padding:0 .08em; border-radius:3px; color:#172f25; background:#f4d99b; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.journal-archive-more { display:block; min-height:42px; margin:18px auto 0; padding:8px 16px; border:1px solid #cbd7cb; border-radius:9px; color:#315b46; background:#fffefa; font-size:.8rem; font-weight:800; cursor:pointer; }
+.journal-archive-more:hover { background:#edf3eb; border-color:#a9c0ad; }
+.journal-archive-more[hidden] { display:none!important; }
+@media(max-width:850px) { .journal-archive-hero { grid-template-columns:1fr; } .journal-archive-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .journal-archive-main { width:calc(100% - 24px); padding:16px 0 36px; } .journal-archive-hero { gap:20px; padding:22px 17px; border-radius:15px; } .journal-archive-heading h1 { font-size:clamp(2.5rem,12vw,3.4rem); } .journal-archive-grid { grid-template-columns:minmax(0,1fr); gap:8px; } .journal-archive-card { min-height:0; padding:15px; } .journal-archive-results-head { align-items:flex-start; flex-direction:column; gap:7px; } }
+@media(prefers-reduced-motion:reduce) { .journal-archive-card { transition:none; } .journal-archive-card:hover { transform:none; } }
+@media print { .journal-archive-page .dashboard-chrome,.journal-archive-hero,.journal-archive-more { display:none!important; } .journal-archive-main { width:100%; padding:0; } .journal-archive-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.site-search-archive-link { display:flex; align-items:center; justify-content:flex-end; gap:7px; margin-top:13px; color:#b9d9c1; font-size:.73rem; font-weight:800; text-decoration:none; }
+.site-search-archive-link:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.site-search-archive-link:focus-visible { outline:2px solid #9bc7a9; outline-offset:3px; border-radius:4px; }
