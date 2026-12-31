@@ -96,3 +96,27 @@
 .admin-site .admin-heading .secondary { color: #245746; background: #e6efe6; }
 .admin-site #logout { color: #7e322c; background: #f8e9e5; }
 @media print { .admin-site { background: white; } }
+
+
+.blog-destination-details {
+  margin:14px 0 18px;
+  padding:12px 14px;
+  border:1px solid #dce6dd;
+  border-radius:12px;
+  background:#f7faf7;
+}
+.blog-destination-details summary {
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#234b39;
+  font-weight:750;
+  cursor:pointer;
+}
+.blog-destination-details > p {
+  margin:4px 0 10px;
+}
+.blog-destination-fields { margin:0; }
+.blog-destination-fields label { margin-top:5px; }
+.blog-destination-fields input { background:#fff; }
