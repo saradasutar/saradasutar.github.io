@@ -214,3 +214,96 @@ body.calendar-library .calendar-library-hero { border-radius:17px; }
 @media(max-width:760px) {
  .calendar-home .resource-layout .upcoming-holidays button { min-height:48px; }
 }
+
+/* About and project portfolio pages. */
+body.personal-page { --bg:#f7f5ef; --surface:#fffefa; --ink:#20392f; --muted:#5b6a60; --line:#e2e3d9; margin:0; color:var(--ink); background:var(--bg); }
+.personal-page main.personal-page-main { display:flex; flex-direction:column; gap:clamp(38px,5vw,66px); width:100%; max-width:1400px; margin:0 auto; padding:clamp(24px,3.5vw,48px) clamp(18px,4vw,58px) 54px; }
+.page-intro-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,.85fr); gap:clamp(24px,4vw,56px); align-items:stretch; overflow:hidden; border:1px solid #e2e0d5; border-radius:21px; background:linear-gradient(125deg,#fffefa,#f0f1e8); box-shadow:0 14px 34px rgba(32,53,40,.055); }
+.page-intro-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(28px,4.1vw,58px); }
+.personal-eyebrow,.section-kicker { margin:0 0 12px; color:#71806d; font-size:.68rem; font-weight:800; letter-spacing:.15em; }
+.personal-page h1 { margin:0; color:#193c32; font:500 clamp(2.8rem,5.5vw,5rem)/.99 Georgia,'Times New Roman',serif; letter-spacing:-.06em; }
+.personal-page h1 em { color:#a17d4f; font-style:normal; }
+.personal-page .personal-lead { max-width:39ch; margin:17px 0 8px; color:#294437; font:500 clamp(1.2rem,2vw,1.55rem)/1.35 Georgia,serif; }
+.personal-page .personal-summary { max-width:57ch; margin:6px 0 18px; color:#5b6a60; font-size:.94rem; line-height:1.7; }
+.page-intro-links,.projects-hero-links { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:4px; }
+.page-intro-links a,.projects-hero-links a { min-height:42px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
+.page-intro-photo { position:relative; min-height:340px; margin:0; overflow:hidden; background:#243e32; }
+.page-intro-photo::after { content:''; position:absolute; inset:53% 0 0; background:linear-gradient(transparent,rgba(14,32,24,.78)); }
+.page-intro-photo img { display:block; width:100%; height:100%; min-height:340px; object-fit:cover; object-position:50% 56%; }
+.page-intro-photo figcaption { position:absolute; z-index:1; bottom:13px; left:15px; right:15px; color:#fff9ed; font-size:.68rem; line-height:1.45; }
+.page-intro-photo a { color:inherit; }
+.about-story { padding:0 clamp(2px,1.2vw,16px); }
+.about-story-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,.82fr); gap:clamp(24px,4vw,58px); align-items:start; }
+.about-story h2,.about-principles h2,.portfolio-method h2 { margin:0; color:#203b30; font:500 clamp(1.8rem,3.2vw,2.65rem)/1.14 Georgia,serif; letter-spacing:-.04em; }
+.about-story-grid>div p { margin:0 0 11px; color:#5b695f; font-size:.92rem; line-height:1.75; }
+.about-interest-section { padding-top:2px; }
+.interest-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+.interest-card { min-height:180px; padding:19px; border:1px solid #e1e4d9; border-radius:13px; background:#fffefa; }
+.interest-mark { display:block; margin-bottom:24px; color:#9a805a; font-size:.68rem; font-weight:800; letter-spacing:.12em; }
+.interest-card h3 { margin:0 0 7px; color:#203b30; font:500 1.18rem/1.25 Georgia,serif; }
+.interest-card p { margin:0; color:#617066; font-size:.83rem; line-height:1.6; }
+.about-principles { padding:clamp(22px,3.2vw,40px); border:1px solid #dce3d9; border-radius:16px; background:#edf2e9; }
+.about-principles h2 { max-width:19ch; margin-bottom:19px; }
+.principle-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.principle-list>div { display:grid; gap:5px; padding-top:12px; border-top:1px solid #cfdace; }
+.principle-list strong { color:#244536; font-size:.88rem; }
+.principle-list span { color:#58685c; font-size:.8rem; line-height:1.55; }
+.about-connect { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:clamp(22px,3.5vw,42px); border:1px solid #e2e0d5; border-radius:16px; background:#fffefa; }
+.about-connect h2 { margin:0; color:#203b30; font:500 clamp(1.65rem,3vw,2.3rem)/1.13 Georgia,serif; letter-spacing:-.04em; }
+.about-connect p { margin:8px 0 0; color:#5b695f; font-size:.89rem; }
+.about-connect-actions { display:flex; flex-wrap:wrap; gap:10px 17px; align-items:center; }
+.about-connect-actions a { white-space:nowrap; }
+.projects-page-main { gap:38px !important; }
+.projects-hero { padding:clamp(26px,4.2vw,58px); border:1px solid #e2e0d5; border-radius:21px; background:linear-gradient(125deg,#fffefa,#f0f1e8); box-shadow:0 14px 34px rgba(32,53,40,.055); }
+.projects-hero h1 { max-width:18ch; }
+.projects-hero .personal-lead { margin-top:17px; }
+.portfolio-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.portfolio-card { display:flex; flex-direction:column; min-height:270px; padding:22px; border:1px solid #e1e4d9; border-radius:15px; background:#fffefa; box-shadow:0 5px 16px rgba(31,53,39,.035); }
+.portfolio-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.portfolio-card .project-number { color:#758477; font-size:.63rem; font-weight:800; letter-spacing:.1em; }
+.portfolio-monogram { display:grid; place-items:center; width:39px; height:39px; border-radius:11px; color:#f7f0df; background:#21483a; font:500 1.18rem Georgia,serif; }
+.portfolio-monogram.gold { color:#294637; background:#ead8b3; }
+.portfolio-monogram.blue { color:#254356; background:#dce8e9; }
+.portfolio-monogram.terracotta { color:#704a3b; background:#f0dfd4; }
+.portfolio-monogram.violet { color:#51456c; background:#e8e1f0; }
+.portfolio-card h3 { margin:18px 0 7px; color:#203b30; font:500 1.4rem/1.2 Georgia,serif; }
+.portfolio-card>p { margin:0 0 14px; color:#5e6d62; font-size:.86rem; line-height:1.65; }
+.portfolio-tags { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 18px; }
+.portfolio-tags span { padding:5px 8px; border:1px solid #e1e6dc; border-radius:99px; color:#526659; background:#f8f9f3; font-size:.68rem; font-weight:700; }
+.portfolio-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:13px; border-top:1px solid #edf0e9; }
+.portfolio-status { color:#68806c; font-size:.7rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+.portfolio-card-bottom a { color:#315c48; font-size:.83rem; font-weight:800; text-decoration:none; }
+.portfolio-card-bottom a:hover { text-decoration:underline; text-underline-offset:3px; }
+.portfolio-card-private { background:#f6f4f8; border-style:dashed; }
+.portfolio-card-private .portfolio-card-bottom { border-top-color:#e8e2ed; }
+.portfolio-access-note { color:#6f6880; font-size:.75rem; font-weight:700; }
+.portfolio-disclaimer { margin:10px 0 0 !important; color:#7a7567 !important; font-size:.73rem !important; }
+.portfolio-method { display:grid; grid-template-columns:.85fr 1.15fr; gap:10px 28px; align-items:start; padding:clamp(22px,3.2vw,40px); border-radius:15px; background:#193c32; color:#fff9ed; }
+.portfolio-method .section-kicker { grid-column:1/-1; color:#d2bd93; margin:0; }
+.portfolio-method h2 { color:#fff9ed; }
+.portfolio-method p { margin:0; color:#e0e9df; font-size:.9rem; line-height:1.7; }
+.portfolio-method a { grid-column:2; justify-self:start; color:#f1d7aa; }
+@media(max-width:900px) {
+ .interest-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .principle-list { grid-template-columns:1fr; gap:10px; }
+ .portfolio-method { grid-template-columns:1fr; }
+ .portfolio-method a { grid-column:1; }
+}
+@media(max-width:760px) {
+ .personal-page main.personal-page-main { gap:33px; padding:17px 13px 34px; }
+ .page-intro-grid { grid-template-columns:1fr; border-radius:15px; }
+ .page-intro-copy { padding:25px 21px 22px; }
+ .personal-page h1 { font-size:clamp(2.8rem,12vw,4.2rem); }
+ .page-intro-photo { min-height:220px; max-height:260px; }
+ .page-intro-photo img { min-height:220px; max-height:260px; }
+ .about-story-grid { grid-template-columns:1fr; gap:12px; }
+ .interest-grid,.portfolio-grid { grid-template-columns:1fr; gap:9px; }
+ .interest-card { min-height:0; padding:16px; }
+ .interest-mark { margin-bottom:14px; }
+ .about-principles,.about-connect,.projects-hero { padding:22px 18px; border-radius:14px; }
+ .about-connect { align-items:flex-start; flex-direction:column; }
+ .about-connect-actions { gap:8px 14px; }
+ .portfolio-card { min-height:240px; padding:18px; }
+}
+@media(prefers-reduced-motion:reduce) { .portfolio-card { transition:none!important; } }
+@media print { .personal-page .dashboard-chrome { display:none!important; } }
