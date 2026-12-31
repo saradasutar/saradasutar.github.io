@@ -76,3 +76,80 @@
 }
 @media(prefers-reduced-motion:reduce) { .travel-card,.travel-card-media img { transition:none; } .travel-card:hover,.travel-card:hover .travel-card-media img { transform:none; } }
 @media print { .travel-page .dashboard-chrome,.travel-hero,.travel-tools,.travel-more,.travel-retry,.travel-note { display:none!important; } .travel-main { width:100%; padding:0; } .travel-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .travel-card { break-inside:avoid; } }
+
+
+/* Destination taxonomy and filtering */
+.travel-destination-filters {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  align-items:end;
+  gap:10px;
+  margin:19px 0 0;
+  padding:15px;
+  border:1px solid #e0e5da;
+  border-radius:14px;
+  background:rgba(255,255,255,.72);
+}
+.travel-destination-filters label {
+  display:grid;
+  gap:6px;
+  min-width:0;
+  color:#40584b;
+  font-size:.72rem;
+  font-weight:800;
+}
+.travel-destination-filters select {
+  width:100%;
+  min-width:0;
+  min-height:43px;
+  padding:8px 34px 8px 11px;
+  border:1px solid #d7e0d5;
+  border-radius:9px;
+  background:#fff;
+  color:#253d31;
+  font:500 .82rem/1.35 system-ui,sans-serif;
+}
+.travel-destination-filters select:disabled {
+  color:#849087;
+  background:#f4f5f1;
+}
+.travel-clear-filters {
+  min-height:43px;
+  padding:8px 13px;
+  border:1px solid #d5dfd4;
+  border-radius:9px;
+  background:#eff3ec;
+  color:#355543;
+  font:750 .76rem/1.2 system-ui,sans-serif;
+  cursor:pointer;
+}
+.travel-clear-filters:disabled { opacity:.48; cursor:not-allowed; }
+.travel-destination-filters :focus-visible,
+.travel-clear-filters:focus-visible {
+  outline:3px solid #a47d4f;
+  outline-offset:3px;
+}
+.travel-filter-hint {
+  margin:8px 2px 0;
+  color:#738076;
+  font-size:.72rem;
+  line-height:1.55;
+}
+.travel-card-location {
+  margin:3px 0 7px!important;
+  color:#54715e!important;
+  font-size:.72rem!important;
+  font-weight:750;
+  letter-spacing:.01em;
+}
+@media(max-width:760px) {
+  .travel-destination-filters {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:12px;
+  }
+  .travel-clear-filters { width:100%; }
+}
+@media(max-width:420px) {
+  .travel-destination-filters { grid-template-columns:1fr; gap:9px; }
+  .travel-destination-filters select,.travel-clear-filters { min-height:44px; }
+}
