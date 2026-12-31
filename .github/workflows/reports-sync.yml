@@ -62,8 +62,11 @@ jobs:
       - name: Verify published paths
         run: |
           test -s _site/index.html
+          test -s _site/personal-brand.css
           test -s _site/home-journal.js
           node --check _site/home-journal.js
+          test -s _site/site-search.js
+          node --check _site/site-search.js
           test -s _site/about-milestones.js
           node --check _site/about-milestones.js
           test -s _site/assets/data/milestones.json
