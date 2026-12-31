@@ -95,7 +95,19 @@
       if (!cached || cached.complete !== true || !Array.isArray(cached.entries)) return null;
       const age = Date.now() - Number(cached.savedAt || 0);
       if (!Number.isFinite(age) || age < 0 || age > JOURNAL_CACHE_TTL) return null;
-      return cached.entries.filter(item => item && item.title && item.href);
+      return cached.entries.filter(item => item && item.title).map(item => {
+        const archiveCategory = item.archiveCategory || item.keywords || (item.category && item.category !== 'Journal' ? item.category : '');
+        const slug = item.slug || '';
+        return {
+          slug,
+          title: item.title,
+          category: 'Journal',
+          summary: item.summary || 'Open this published Journal entry.',
+          href: item.href || (slug ? 'blog/?post=' + encodeURIComponent(slug) : 'blog/'),
+          keywords: item.keywords || archiveCategory,
+          publishedAt: item.publishedAt || ''
+        };
+      }).filter(item => item.href);
     } catch (_) {
       return [];
     }
@@ -116,6 +128,7 @@
       slug,
       title,
       category: 'Journal',
+      archiveCategory: clean(post.category || 'Journal', 60),
       summary: clean(post.excerpt || post.summary || post.cover && post.cover.caption || 'Open this published journal entry.', 220),
       href: 'blog/?post=' + encodeURIComponent(slug),
       keywords: clean(post.category || '', 60),
