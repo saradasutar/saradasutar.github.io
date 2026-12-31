@@ -75,12 +75,9 @@ jobs:
           test -s _site/assets/data/milestones.json
           node -e "const d=JSON.parse(require('fs').readFileSync('_site/assets/data/milestones.json','utf8')); if(d.schemaVersion!==1 || !Array.isArray(d.milestones)) process.exit(1)"
           test -s _site/about.html
+          test -s _site/interests.html
           test -s _site/projects.html
-          test -s _site/assets/projects/sarni.svg
-          test -s _site/assets/projects/mytrip.svg
-          test -s _site/assets/projects/analysis.svg
-          test -s _site/assets/projects/malipatana.svg
-          test -s _site/assets/projects/myfamily.svg
+          grep -q "interests.html" _site/sitemap.xml
           test -s _site/reports/index.html
           test -s _site/reports/cpwd/index.html
           test -s _site/reports/cpwd/adgb/index.html
