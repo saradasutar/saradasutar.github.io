@@ -193,13 +193,14 @@
       const next = data.nextOffset;
       hasMore = next !== null && next !== undefined && next !== '' && String(next) !== String(nextOffset);
       nextOffset = hasMore ? next : null;
+      loading = false;
       render();
     } catch (_) {
+      loading = false;
       status.textContent = 'Photo stories are temporarily unavailable. Please try again.';
       retry.hidden = false;
     } finally {
-      loading = false;
-      more.hidden = !hasMore;
+      more.hidden = !hasMore || !retry.hidden;
     }
   }
 
