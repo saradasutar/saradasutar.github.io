@@ -11,6 +11,7 @@
     {title:'About Sarada Sutar', category:'Page', summary:'Profile, interests, approach and milestones.', href:'about.html', keywords:'about profile biography interests milestones'},
     {title:'Projects', category:'Page', summary:'Explore digital tools, dashboards and community initiatives.', href:'projects.html', keywords:'portfolio applications work'},
     {title:'Journal & Photos', category:'Journal', summary:'Articles, photographs, reflections and notes.', href:'blog/', keywords:'writing articles blog stories'},
+    {title:'Full Journal archive', category:'Journal', summary:'Search the complete published Journal archive by title, topic or category.', href:'blog/archive.html', keywords:'all articles archive full index older posts'},
     {title:'Travel & Photos', category:'Journal', summary:'Browse travel photographs and visual stories.', href:'blog/?category=Photos#blogBrowse', keywords:'travel photography pictures albums'},
     {title:'Government Calendar', category:'Resource', summary:'Annual holiday calendars, downloads and digital calendar links.', href:'govt-calendar.html', keywords:'government holidays calendar central government dopt pdf'},
     {title:'Yearly holiday list', category:'Resource', summary:'Browse holidays by year and office.', href:'govt-calendar.html#annualTitle', keywords:'annual list holidays office'},
@@ -61,7 +62,7 @@
       '<div class="site-search-result-head"><span id="siteSearchSection">Popular destinations</span><span id="siteSearchCount"></span></div>' +
       '<p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite">Search across pages, projects and resources.</p>' +
       '<ul class="site-search-results" id="siteSearchResults" aria-label="Search results"></ul>' +
-      '<div class="site-search-footer" id="siteSearchHint"><span>Use keywords to narrow your results</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> to open</span></div>' +
+      '<a class="site-search-archive-link" id="siteSearchArchive" href="#">Open full Journal archive <span aria-hidden="true">↗</span></a><div class="site-search-footer" id="siteSearchHint"><span>Use keywords to narrow your results</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> to open</span></div>' +
     '</div>';
   document.body.append(dialog);
 
@@ -73,8 +74,11 @@
   let journalEntries = [];
   let journalState = 'idle';
   let journalPromise = null;
-  const JOURNAL_CACHE_KEY = 'sarada-site-search-journal-v1';
-  const JOURNAL_CACHE_TTL = 15 * 60 * 1000;
+  let journalPagesLoaded = 0;
+  const archiveLink = dialog.querySelector('#siteSearchArchive');
+  const JOURNAL_CACHE_KEY = 'sarada-site-journal-archive-v2';
+  const JOURNAL_CACHE_TTL = 60 * 60 * 1000;
+  const MAX_JOURNAL_PAGES = 250;
 
   function clean(value, max) {
     const text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
@@ -87,8 +91,10 @@
 
   function readJournalCache() {
     try {
-      const cached = JSON.parse(sessionStorage.getItem(JOURNAL_CACHE_KEY) || 'null');
-      if (!cached || !Array.isArray(cached.entries) || Date.now() - cached.savedAt > JOURNAL_CACHE_TTL) return [];
+      const cached = JSON.parse(localStorage.getItem(JOURNAL_CACHE_KEY) || 'null');
+      if (!cached || cached.complete !== true || !Array.isArray(cached.entries)) return null;
+      const age = Date.now() - Number(cached.savedAt || 0);
+      if (!Number.isFinite(age) || age < 0 || age > JOURNAL_CACHE_TTL) return null;
       return cached.entries.filter(item => item && item.title && item.href);
     } catch (_) {
       return [];
@@ -97,7 +103,7 @@
 
   function writeJournalCache(entries) {
     try {
-      sessionStorage.setItem(JOURNAL_CACHE_KEY, JSON.stringify({savedAt:Date.now(), entries}));
+      localStorage.setItem(JOURNAL_CACHE_KEY, JSON.stringify({savedAt:Date.now(), complete:true, pages:journalPagesLoaded, entries}));
     } catch (_) {}
   }
 
@@ -107,6 +113,7 @@
     const title = clean(post.title, 180);
     if (!slug || !title) return null;
     return {
+      slug,
       title,
       category: 'Journal',
       summary: clean(post.excerpt || post.summary || post.cover && post.cover.caption || 'Open this published journal entry.', 220),
@@ -118,7 +125,7 @@
 
   async function requestJournalPage(endpoint, offset) {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch(endpoint, {
         method:'POST',
@@ -142,44 +149,44 @@
     if (journalPromise) return journalPromise;
     journalPromise = (async function () {
       const cached = readJournalCache();
-      if (cached.length) {
-        journalEntries = cached;
-        journalState = 'ready';
-        render(input.value);
-      } else {
-        journalState = 'loading';
-      }
-
+      if (cached) { journalEntries = cached; journalState = 'ready'; render(input.value); return; }
+      journalState = 'loading'; journalPagesLoaded = 0; render(input.value);
       try {
         const configResponse = await fetch(new URL('india-config.json', ROOT), {cache:'no-store'});
         if (!configResponse.ok) throw new Error('Journal configuration unavailable.');
-        const config = await configResponse.json();
-        const endpoint = config.backendUrl;
-        if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) {
-          throw new Error('Journal search endpoint unavailable.');
-        }
-
-        const collected = new Map();
-        let offset = 0;
-        for (let page = 0; page < 5; page += 1) {
+        const config = await configResponse.json(); const endpoint = config.backendUrl;
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) throw new Error('Journal search endpoint unavailable.');
+        const collected = new Map(); const visited = new Set(); let offset = 0; let complete = false;
+        while (journalPagesLoaded < MAX_JOURNAL_PAGES) {
+          const key = String(offset); if (visited.has(key)) throw new Error('Repeated Journal page offset.'); visited.add(key);
           const data = await requestJournalPage(endpoint, offset);
-          const posts = Array.isArray(data.posts) ? data.posts : [];
-          posts.map(journalItem).filter(Boolean).forEach(item => collected.set(item.href, item));
+          (Array.isArray(data.posts) ? data.posts : []).map(journalItem).filter(Boolean).forEach(item => collected.set(item.href, item));
+          journalPagesLoaded += 1; journalEntries = Array.from(collected.values());
           const nextOffset = data.nextOffset;
-          if (nextOffset === null || nextOffset === undefined || nextOffset === '' || nextOffset === offset) break;
+          if (nextOffset === null || nextOffset === undefined || nextOffset === '' || String(nextOffset) === String(offset)) { complete = true; break; }
           offset = nextOffset;
+          if (journalPagesLoaded === 1 || journalPagesLoaded % 3 === 0) { render(input.value); status.textContent = 'Indexing Journal archive · ' + journalEntries.length + ' entries across ' + journalPagesLoaded + ' pages…'; }
         }
-        journalEntries = Array.from(collected.values());
-        journalState = 'ready';
-        writeJournalCache(journalEntries);
-      } catch (_) {
-        journalState = journalEntries.length ? 'ready' : 'error';
-      }
+        journalState = complete ? 'ready' : 'partial'; if (complete) writeJournalCache(journalEntries);
+      } catch (_) { journalState = journalEntries.length ? 'partial' : 'error'; }
       render(input.value);
     })();
     return journalPromise;
   }
-
+  function appendHighlighted(target, value, tokens) {
+    const text = String(value || '');
+    const terms = Array.from(new Set((tokens || []).filter(term => term && term.length > 1))).sort((a,b) => b.length-a.length);
+    if (!terms.length) { target.textContent = text; return; }
+    const escapeRegex = value => value.replace(/[.*+?^$()|[\]\\{}]/g, '\\  function scoreEntry(entry, tokens) {');
+    const pattern = new RegExp('(' + terms.map(escapeRegex).join('|') + ')', 'ig');
+    let lastIndex = 0; let match;
+    while ((match = pattern.exec(text))) {
+      if (match.index > lastIndex) target.append(document.createTextNode(text.slice(lastIndex,match.index)));
+      const mark = document.createElement('mark'); mark.textContent = match[0]; target.append(mark);
+      lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < text.length) target.append(document.createTextNode(text.slice(lastIndex)));
+  }
   function scoreEntry(entry, tokens) {
     const title = normalize(entry.title);
     const category = normalize(entry.category);
@@ -193,7 +200,7 @@
     return score;
   }
 
-  function makeResult(entry) {
+  function makeResult(entry, tokens) {
     const item = document.createElement('li');
     item.className = 'site-search-result';
     const link = document.createElement('a');
@@ -209,10 +216,10 @@
     const copy = document.createElement('span');
     copy.className = 'site-search-result-copy';
     const title = document.createElement('strong');
-    title.textContent = entry.title;
+    appendHighlighted(title, entry.title, tokens);
     const summary = document.createElement('span');
     summary.className = 'site-search-result-summary';
-    summary.textContent = entry.summary;
+    appendHighlighted(summary, entry.summary, tokens);
     copy.append(title, summary);
     const meta = document.createElement('span');
     meta.className = 'site-search-result-meta';
@@ -245,15 +252,16 @@
     }
 
     results.replaceChildren();
-    matches.forEach(entry => results.append(makeResult(entry)));
+    matches.forEach(entry => results.append(makeResult(entry, tokens)));
+    archiveLink.href = new URL('blog/archive.html' + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : ''), ROOT).href;
     count.textContent = matches.length ? String(matches.length) + (matches.length === 1 ? ' result' : ' results') : '';
 
     if (matches.length) {
-      status.textContent = journalState === 'loading' && query ? 'Searching published Journal entries too…' : '';
+      status.textContent = journalState === 'loading' ? 'Indexing the full Journal archive · ' + journalEntries.length + ' entries found so far…' : journalState === 'partial' ? 'Some Journal entries are indexed; open the full archive page to retry or continue browsing.' : '';
     } else if (journalState === 'loading') {
-      status.textContent = 'Searching the published Journal…';
+      status.textContent = 'Indexing the full Journal archive…';
     } else if (journalState === 'error' && query) {
-      status.textContent = 'No matches in the available pages. Journal entries could not be loaded just now.';
+      status.textContent = 'Journal archive could not be fully indexed just now. Static pages and projects remain searchable.';
     } else if (query) {
       status.textContent = 'No matches found. Try a different keyword.';
     } else {
