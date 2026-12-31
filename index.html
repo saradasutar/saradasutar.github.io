@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./personal-brand.css?v=2">
   <script src="./site-sidebar.js?v=3" defer></script>
   <script src="./calendar-editions.js?v=4" defer></script>
-  <script src="./dashboard.js?v=4.6" defer></script>
+  <script src="./dashboard.js?v=4.6" defer></script><script src="./home-journal.js?v=1" defer></script>
 </head>
 <body class="calendar-home with-site-sidebar">
 <a class="skip" href="#main">Skip to content</a>
@@ -92,6 +92,21 @@
         <span class="project-number">04 / PHOTOGRAPHY</span><span class="project-symbol" aria-hidden="true">◎</span>
         <h3>Travel &amp; photographs</h3><p>Places, visual memories and moments collected along the way.</p><span class="project-link">Browse photos ↗</span>
       </a>
+    </div>
+  </section>
+
+  <section class="home-journal" id="homeJournal" aria-labelledby="homeJournalTitle" aria-busy="true" hidden>
+    <div class="personal-section-heading">
+      <div><div class="section-kicker">RECENT WRITING &amp; PHOTOGRAPHY</div><h2 id="homeJournalTitle">Latest from the Journal</h2></div>
+      <div class="home-journal-heading-side">
+        <p>New articles, photographs and reflections.</p>
+        <a href="./blog/">Browse all posts <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="home-journal-grid" id="homeJournalGrid"></div>
+    <div class="home-journal-empty" id="homeJournalEmpty" hidden>
+      <p>No entries have been published yet. New articles and photographs will appear here automatically when they are added to the Journal.</p>
+      <a href="./blog/">Visit the Journal <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
