@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin · Sarada Sutar</title><link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f3f6fb;color:#19304d;font:15px/1.6 system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:22px max(20px,5vw);background:white;border-bottom:1px solid #dce5f0}a{color:#285dba}.brand{font-size:22px;font-weight:800;text-decoration:none;color:#19304d}.brand span{background:#3166ce;color:white;padding:6px 11px;border-radius:10px;margin-right:9px}main{max-width:1060px;margin:34px auto;padding:0 20px}.login{max-width:480px;margin:50px auto;background:white;border:1px solid #dce5f0;border-radius:22px;padding:32px;box-shadow:0 18px 55px #25446b0b}h1{font-size:28px;line-height:1.2;letter-spacing:-.7px}h2{font-size:20px;margin:0 0 14px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#285dba;font-weight:750}.muted{color:#5c6f87;font-size:13px}label{display:block;font-weight:650;font-size:14px;margin:14px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd7e6;border-radius:10px;font:16px system-ui;background:#fbfcfe}input[type=checkbox]{width:auto}button{background:#285dba;border:0;color:white;border-radius:10px;padding:12px 18px;min-height:44px;font:650 14px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#eaf0f9;color:#2a4d7a}.wide{width:100%;margin-top:20px}.message{padding:13px 16px;background:#fff7e4;color:#6d501c;border:1px solid #ecdbb5;border-radius:11px;white-space:pre-wrap}.message:empty{display:none}.workspace{display:grid;gap:20px}.panel{background:white;border:1px solid #dce5f0;border-radius:16px;padding:24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{padding:20px;background:#edf4ff;border-radius:13px}.stat:nth-child(2){background:#edf7f1}.stat strong{display:block;font-size:30px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:140px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.calendar-entry{padding:18px 0;border-top:1px solid #e0e7f0}.calendar-entry h3{margin:0 0 4px}.calendar-entry p{margin:3px 0 12px;overflow-wrap:anywhere}.calendar-entry button{padding:8px 13px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px;border-bottom:1px solid #e5eaf1;text-align:left}details summary{cursor:pointer;font-weight:650}footer{text-align:center;font-size:12px;color:#61728a;padding:28px}:focus-visible{outline:3px solid #d59a2d;outline-offset:3px}@media(max-width:600px){main{padding:0 14px;margin:20px auto}.login{margin:22px auto;padding:25px}.panel{padding:20px}.brand{font-size:19px}header{padding:18px}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:25px}header a:last-child{font-size:12px}}
-</style><link rel="stylesheet" href="./admin.css?v=2.7"><link rel="stylesheet" href="./blog/blog.css?v=3"><link rel="stylesheet" href="./admin-access.css?v=5"></head><body class="admin-site"><header><a class="brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a><a href="./">← Public website</a></header><main>
+</style><link rel="stylesheet" href="./admin.css?v=2.7"><link rel="stylesheet" href="./blog/blog.css?v=3"><link rel="stylesheet" href="./admin-access.css?v=5"><link rel="stylesheet" href="./holiday-studio.css?v=1"></head><body class="admin-site"><header><a class="brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a><a href="./">← Public website</a></header><main>
 <section id="login" class="login admin-login" aria-labelledby="adminLoginTitle">
   <div class="admin-login-intro">
     <div class="login-mark" aria-hidden="true">SS</div>
@@ -60,6 +60,7 @@
       <a data-tab-label="visitsAdmin" href="#visitsPanel">Website visits</a>
       <a data-tab-label="noticeAdmin" href="#noticePanel">Notice board</a>
       <a data-tab-label="calendarAdmin" href="#calendarPanel">Government calendars</a>
+      <a href="#holidayStudioPanel">Holiday Calendar Studio</a>
       <a data-tab-label="blogAdmin" href="#blogPanel" id="blogNav">Blog &amp; Photos</a>
       <a data-tab-label="backupAdmin" href="#backupPanel">Settings backup</a>
       <a href="#dashboardLayoutPanel" data-tab-label="layoutAdmin">Dashboard layout</a>
@@ -110,7 +111,116 @@
 <section class="panel"><div class="panel-heading"><span class="eyebrow">PUBLISH YEAR BY YEAR</span><h2>Government calendar collection</h2><p class="muted">Use verified government calendars and label the jurisdiction. A Google Calendar link must point to your public holiday calendar. These links do not create holiday events automatically.</p></div><div class="calendar-toolbar"><label for="calendarSearch">Find a calendar<input id="calendarSearch" type="search" placeholder="Search year, title or jurisdiction"></label><span id="calendarCount" class="calendar-count" role="status"></span></div><div id="calendars"></div><div class="actions panel-actions"><button type="button" id="addCalendar" class="secondary">Add calendar</button><button type="button" id="save">Publish calendars</button></div>
 <p id="calendarPublishStatus" class="message notice-status" role="status"></p></section>
 <section class="panel" id="calendarEditor" hidden><h2 id="editorTitle">Calendar details</h2><form id="calendarForm"><div class="row"><div><label for="year">Year</label><input id="year" type="number" min="2000" max="2100" required></div><div><label for="title">Title</label><input id="title" maxlength="120" required></div></div><label for="jurisdiction">Jurisdiction / source</label><input id="jurisdiction" maxlength="120" placeholder="e.g. Central Government — official source"><label for="pdf">Public PDF link</label><input id="pdf" type="url"><label for="file">Or upload a calendar PDF (up to 5 MB)</label><input id="file" type="file" accept="application/pdf,.pdf"><p class="muted">Uploading makes the PDF accessible to anyone with its link. Only upload calendars intended for public use. Removing a listing does not delete its Drive file.</p><button type="button" id="upload" class="secondary">Upload public PDF</button><label for="google">Public Google Calendar share link or iCal URL</label><input id="google" type="url" placeholder="https://calendar.google.com/calendar/..."><p class="muted">Direct share links open Google Calendar; public .ics URLs appear as a copyable subscription URL for desktop Calendar → Other calendars → From URL.</p><div class="actions" style="margin-top:20px"><button>Add to draft</button><button type="button" id="cancelEdit" class="secondary">Cancel</button></div><p class="muted">After adding to draft, use Publish above to make it visible.</p></form></section>
+
+<section id="holidayStudioPanel" class="panel holiday-studio-panel" data-admin-panel hidden aria-labelledby="holidayStudioTitle">
+  <div class="holiday-studio-intro">
+    <div class="holiday-studio-kicker">YEARLY CALENDAR WORKSHOP</div>
+    <h2 id="holidayStudioTitle">Holiday Calendar Studio</h2>
+    <p>Import a yearly holiday list for any state, city, department or office. Review the dates, create a one-page year-at-a-glance calendar, then download A4/A3 or publish both editions to the public calendar library.</p>
+  </div>
+
+  <div class="holiday-studio-card">
+    <div class="holiday-saved-row">
+      <label for="holidaySavedEditions">Open a saved edition<select id="holidaySavedEditions"><option value="">Choose a saved edition…</option></select></label>
+      <button type="button" id="holidayNew" class="secondary">＋ New edition</button>
+      <span id="holidayStudioDraftState" class="holiday-studio-draft">All changes saved</span>
+    </div>
+    <p class="muted">Drafts are stored in the existing administration spreadsheet. Publishing replaces the public edition only after you approve it.</p>
+  </div>
+
+  <div class="holiday-studio-tools">
+    <section class="holiday-studio-card" aria-labelledby="holidayImportTitle">
+      <h3 id="holidayImportTitle">1. Import your holiday list</h3>
+      <p>Supported: searchable PDF, Excel (.xlsx/.xls), CSV, TXT and JSON. You can also paste a two- or three-column list below.</p>
+      <div class="holiday-studio-file">
+        <input id="holidayFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.txt,.json,application/pdf,text/csv,application/json">
+        <button type="button" id="holidayImport" class="secondary">Import list</button>
+        <button type="button" id="holidayTemplate" class="secondary">Download CSV template</button>
+      </div>
+      <p class="muted" id="holidayImportSummary">No holidays loaded yet.</p>
+      <div class="holiday-studio-note">PDF import reads selectable text. A scanned image-only PDF may not be readable; in that case use its Excel/CSV source or add the dates in the editable grid. Imported dates and categories must always be checked against the official order.</div>
+    </section>
+    <section class="holiday-studio-card" aria-labelledby="holidayPasteTitle">
+      <h3 id="holidayPasteTitle">Or paste rows from a list</h3>
+      <p>Paste rows with columns: Date, Holiday, Type, Notes. Type may be Closed/Gazetted or Restricted/Optional.</p>
+      <div class="holiday-studio-paste">
+        <textarea id="holidayPaste" rows="4" placeholder="Date,Holiday,Type,Notes&#10;2027-01-26,Republic Day,Closed,&#10;2027-01-01,New Year's Day,Restricted,"></textarea>
+        <button type="button" id="holidayPasteImport" class="secondary">Import pasted rows</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="holiday-studio-card" aria-labelledby="holidayDetailsTitle">
+    <h3 id="holidayDetailsTitle">2. Calendar details and print settings</h3>
+    <div class="holiday-studio-form-grid">
+      <label>Calendar year<input id="holidayYear" type="number" min="2000" max="2100" value="2027" required></label>
+      <label>Location / jurisdiction<input id="holidayLocation" maxlength="90" placeholder="e.g. Karnataka, Delhi / New Delhi, Odisha" required></label>
+      <label class="span-2">Heading for the organisation<input id="holidayOfficeTitle" maxlength="140" value="CENTRAL GOVERNMENT OFFICES" placeholder="e.g. CENTRAL GOVERNMENT OFFICES"></label>
+      <label>Location ID<input id="holidayOfficeCode" maxlength="70" placeholder="e.g. karnataka, delhi, odisha"></label>
+      <label>Source / issuing authority<input id="holidaySourceLabel" maxlength="120" value="Official holiday list" placeholder="e.g. DoPT Office Memorandum"></label>
+      <label class="span-2">Official source URL<input id="holidaySourceUrl" type="url" maxlength="600" placeholder="https://..."></label>
+      <label>Order / reference number<input id="holidaySourceReference" maxlength="120" placeholder="e.g. O.M. No. ..."></label>
+      <label>Order date / issue date<input id="holidaySourceDate" maxlength="40" placeholder="e.g. 16 July 2026"></label>
+      <label>Closed-holiday heading<input id="holidayClosedLabel" maxlength="60" value="CLOSED HOLIDAYS (GH)"></label>
+      <label>Restricted-holiday heading<input id="holidayRestrictedLabel" maxlength="60" value="RESTRICTED HOLIDAYS (RH)"></label>
+      <label class="span-2">Additional footer note<input id="holidayFooterNote" maxlength="500" placeholder="Optional note: moon-sighting dates, working Saturdays, local provisions…"></label>
+      <label class="span-2">Disclaimer<textarea id="holidayDisclaimer" rows="2" maxlength="700">This calendar is for general reference and convenience only. In case of any discrepancy, official Government orders shall prevail.</textarea></label>
+      <label class="span-2">Wishing message<input id="holidayWishingMessage" maxlength="140" value="Wishing You a Happy &amp; Prosperous New Year 2027!"></label>
+      <label>Wishing name / signature<input id="holidayWishingName" maxlength="80" value="Sarada Sutar"></label>
+      <label class="notice-toggle"><input id="holidayShowWishing" type="checkbox" checked> Show wishing message and name</label>
+    </div>
+    <div>
+      <strong>Weekly off days used for the working-day summary</strong>
+      <div class="holiday-studio-weekdays">
+        <label><input id="holidayOffSun" type="checkbox" checked> Sunday</label>
+        <label><input id="holidayOffMon" type="checkbox"> Monday</label>
+        <label><input id="holidayOffTue" type="checkbox"> Tuesday</label>
+        <label><input id="holidayOffWed" type="checkbox"> Wednesday</label>
+        <label><input id="holidayOffThu" type="checkbox"> Thursday</label>
+        <label><input id="holidayOffFri" type="checkbox"> Friday</label>
+        <label><input id="holidayOffSat" type="checkbox" checked> Saturday</label>
+      </div>
+      <p class="muted">The yearly summary is an estimate based on the weekly off days and the imported closed/restricted dates. It does not determine individual leave entitlement or replace the official office order.</p>
+    </div>
+  </section>
+
+  <section class="holiday-studio-card" aria-labelledby="holidayRowsTitle">
+    <div class="holiday-studio-row-toolbar">
+      <div><h3 id="holidayRowsTitle">3. Review and correct every holiday</h3><p class="muted">Check date, holiday name, category and moon-dependent status. You may change, add or remove rows.</p></div>
+      <div class="holiday-studio-inline"><strong id="holidayRowCount">0 rows</strong><button type="button" id="holidayAddRow" class="secondary">＋ Add row</button></div>
+    </div>
+    <div class="holiday-studio-table-wrap">
+      <table class="holiday-studio-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Holiday name</th><th scope="col">Category</th><th scope="col">Moon-dependent</th><th scope="col">Action</th></tr></thead>
+        <tbody id="holidayRows"><tr><td colspan="5" class="holiday-no-rows">No holiday rows yet. Import a source file or add rows manually.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="holiday-studio-card">
+    <div class="holiday-studio-row-toolbar">
+      <div><h3>4. Preview, save and publish</h3><p class="muted">The preview follows your one-page landscape year-at-a-glance design. A4 and A3 use the same composition.</p></div>
+    </div>
+    <div class="holiday-studio-actions">
+      <button type="button" id="holidayPreviewButton" class="secondary">Refresh preview</button>
+      <button type="button" id="holidaySaveDraft" class="secondary">Save draft</button>
+      <button type="button" id="holidayDownloadA4" class="secondary">Download A4 PDF</button>
+      <button type="button" id="holidayDownloadA3" class="secondary">Download A3 PDF</button>
+      <button type="button" id="holidayPublish" class="primary-publish">Publish A4 + A3 calendars</button>
+    </div>
+    <p class="muted">Publishing uploads both PDFs to the existing public Drive folder, stores the holiday edition in the administration spreadsheet and makes it available in the public calendar selector. The A4 PDF is the default annual download; A3 is offered as a second format.</p>
+    <p id="holidayStudioStatus" class="holiday-studio-status" role="status" aria-live="polite"></p>
+    <div id="holidayPublishedLinks" class="holiday-published-links" hidden></div>
+    <div id="holidayPreviewViewport" class="holiday-preview-viewport" hidden>
+      <div id="holidayPreviewScale" class="holiday-preview-scale">
+        <div id="holidayPreviewContent" class="holiday-preview-content"></div>
+      </div>
+    </div>
+    <p id="holidayPreviewHint" class="holiday-preview-hint"></p>
+  </section>
+  <p class="holiday-studio-note">The generator does not invent holiday dates. It imports the list you provide, attempts to classify entries, and requires your review before publication. Keep a copy of the issuing Government/department order as the authoritative source.</p>
 </section>
+
 <section class="panel backup-panel" id="backupPanel" data-admin-panel hidden><div class="panel-heading"><span class="eyebrow">SAFEKEEP YOUR WORK</span><h2>Settings backup</h2><p class="muted">Export notice and calendar links, or review a saved backup before applying it to your draft. Backups never contain codes, sessions, page views or PDF file bytes.</p></div><div class="actions"><button id="exportBackup" type="button" class="secondary">Download current draft backup</button></div><label for="backupFile">Review a settings backup (.json, up to 100 KB)</label><input id="backupFile" type="file" accept="application/json,.json"><div id="backupReview" class="backup-review" hidden><strong>Backup ready for review</strong><p id="backupSummary"></p><button id="applyBackup" type="button" class="secondary">Apply to unpublished draft</button></div><p id="backupStatus" class="muted" role="status"></p></section>
 <details class="panel blog-admin" id="blogPanel" data-admin-panel hidden>
   <summary>Blog &amp; Photos</summary>
@@ -252,12 +362,13 @@
 <script src="./dashboard-layout.js?v=2"></script>
 <script src="./blog/blog-ui.js?v=3"></script>
 <script src="./blog/blog-admin.js?v=3"></script>
+<script src="./holiday-studio.js?v=1"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
 let endpoint = '', token = '', challenge = '', settings = null, calendars = [];
 let editId = null, noticeDirty = false, calendarDirty = false, editorDirty = false;
-let pendingBackup = null, publishing = false;
+let pendingBackup = null, publishing = false, holidayStudio = null;
 
 const sectionLinks = [...document.querySelectorAll('.admin-nav a')];
 
@@ -298,12 +409,13 @@ function updateDraftStatus() {
   const drafts = [];
   if (noticeDirty) drafts.push('notice');
   if (calendarDirty || editorDirty) drafts.push('calendars');
+  if (holidayStudio?.hasUnsavedChanges()) drafts.push('holiday edition');
   $('draftStatus').textContent = drafts.length ? 'Unpublished changes in this browser · ' + drafts.join(' and ') : '';
   $('draftStatus').hidden = drafts.length === 0;
 }
 
 function hasUnsavedChanges() {
-  return noticeDirty || calendarDirty || editorDirty || blogAdmin?.hasUnsavedChanges() || layoutAdmin?.hasUnsavedChanges();
+  return noticeDirty || calendarDirty || editorDirty || blogAdmin?.hasUnsavedChanges() || layoutAdmin?.hasUnsavedChanges() || holidayStudio?.hasUnsavedChanges();
 }
 
 window.addEventListener('beforeunload', event => {
@@ -512,6 +624,7 @@ async function loadAdmin() {
   showAdminSection(Boolean(location.hash));
   adminAccess?.load(data.access);
   layoutAdmin?.load(data.dashboardLayout, calendars);
+  holidayStudio?.load(data.holidayEditions || []);
   return data;
 }
 $('refresh').onclick=()=>{if(!publishing&&confirm('Reload saved data? Unsaved edits will be discarded.'))busy($('refresh'),loadAdmin);};
@@ -608,6 +721,7 @@ $('applyBackup').onclick=()=>{if(!pendingBackup)return;if(editorDirty&&!confirm(
 
 const blogAdmin=window.SaradaBlogAdmin?.init(api);
 const layoutAdmin=window.SaradaDashboardLayout?.initAdmin(api);
+holidayStudio=window.SaradaHolidayStudio?.init({request:api,onDirty:updateDraftStatus});
 const adminAccess=window.SaradaAdminAccess?.init({
   request:api, signIn:completeSignIn, notifyLogin:(text)=>status(text,true),
   reauthenticate: () => $('logout').click()
