@@ -105,6 +105,8 @@
 .hc-holiday-list:first-child h3 { background:#9b4b48; }
 .hc-holiday-items { min-height:0; display:grid; grid-auto-rows:minmax(0,auto); align-content:start; overflow:hidden; }
 .hc-holiday-row { display:grid; grid-template-columns:48px minmax(0,1fr); gap:5px; align-items:start; padding:3px 4px; border-bottom:1px solid #edf0e7; color:#394b40; background:#fffefa; font-size:9px; line-height:1.18; }
+.hc-holiday-list.is-compact .hc-holiday-row { padding:1px 3px; font-size:7.5px; line-height:1.05; }
+.hc-holiday-list.is-compact .hc-holiday-row small { font-size:6px; margin-top:1px; }
 .hc-holiday-row:nth-child(even) { background:#f4f6ef; }
 .hc-holiday-row time { color:#9a4a43; font-weight:850; white-space:nowrap; }
 .hc-holiday-list:nth-child(2) .hc-holiday-row time { color:#3f7054; }
