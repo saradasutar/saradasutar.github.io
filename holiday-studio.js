@@ -132,7 +132,7 @@
     const header = headerIndex >= 0 ? values[headerIndex].map(normalize) : [];
     const dateCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /date/.test(v))) : 0;
     const nameCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /^(holiday|holidayname|holidaytitle|name|event|eventname|occasion|festival|description)$/.test(v))) : 1;
-    const typeCol = headerIndex >= 0 ? header.findIndex(v => /^(type|category|holidaytype|kind)$/.test(v)) : 2;
+    const typeCol = headerIndex >= 0 ? header.findIndex(v => /^(type|category|holidaytype|holidaycategory|kind|nature)$/.test(v) || /^natureofholiday/.test(v)) : 2;
     const noteCol = headerIndex >= 0 ? header.findIndex(v => /^(note|notes|remark|remarks)$/.test(v)) : -1;
     const start = headerIndex >= 0 ? headerIndex + 1 : 0;
     const result = [];
@@ -177,6 +177,7 @@
       /\b\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\b/i,
       /\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b/i,
       /\b\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)(?:\.?\s+\d{4})?\b/i,
+      /\b\d{1,2}[- ](?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)[- ,]+\d{2,4}\b/i,
       /\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{1,2}(?:,?\s+\d{4})?\b/i
     ];
     for (const pattern of patterns) {
