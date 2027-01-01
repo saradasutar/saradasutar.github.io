@@ -12,6 +12,7 @@ async function copyUrl(url, status) {
 }
 
 let edition;
+let activeEditionFeedUrl = '';
 let publishedEditions = [];
 const monthFormat = new Intl.DateTimeFormat('en-IN', {month: 'long', timeZone: 'UTC'});
 
@@ -150,12 +151,27 @@ function updateEdition(selected) {
   $('editionPdfA3').hidden = !a3;
   if (a4) $('editionPdf').href = $('editionPdfDownload').href = a4;
   if (a3) $('editionPdfA3').href = a3;
-  $('editionIcal').hidden = Boolean(edition.dynamic);
-  if (!edition.dynamic) $('editionIcal').href = Editions.feedLink(edition, true);
+  if (activeEditionFeedUrl) URL.revokeObjectURL(activeEditionFeedUrl);
+  activeEditionFeedUrl = '';
+  const iCalLink = $('editionIcal');
+  if (edition.dynamic) {
+    const blob = new Blob([Editions.annualFile(edition)], {type:'text/calendar;charset=utf-8'});
+    activeEditionFeedUrl = URL.createObjectURL(blob);
+    iCalLink.href = activeEditionFeedUrl;
+    iCalLink.download = 'holiday-calendar-' + edition.office + '-' + edition.year + '.ics';
+    iCalLink.textContent = 'Download one-time iCal';
+    iCalLink.hidden = false;
+    $('copyFeed').hidden = true;
+    $('editionDigitalHelp').textContent = 'Download a one-time iCal file with closed and restricted holidays. It will not refresh automatically.';
+  } else {
+    iCalLink.hidden = false;
+    iCalLink.href = Editions.feedLink(edition, true);
+    iCalLink.download = '';
+    iCalLink.textContent = 'Download iCal';
+    $('copyFeed').hidden = false;
+    $('editionDigitalHelp').textContent = 'Subscribe to closed holidays or download an iCal file for this edition.';
+  }
   $('copyFeed').disabled = Boolean(edition.dynamic);
-  $('editionDigitalHelp').textContent = edition.dynamic
-    ? 'A digital subscription file is not yet published for this custom edition.'
-    : 'Add closed holidays to your calendar.';
   $('feedStatus').textContent = '';
   Editions.renderSources($('editionSources'), edition);
   const url = new URL(location.href);
@@ -167,6 +183,7 @@ function updateEdition(selected) {
 }
 
 $('editionImage').addEventListener('error', () => { $('editionCover').hidden = true; });
+window.addEventListener('beforeunload', () => { if (activeEditionFeedUrl) URL.revokeObjectURL(activeEditionFeedUrl); });
 $('copyFeed').onclick = () => copyUrl(Editions.feedLink(edition), $('feedStatus'));
 $('holidayKind').onchange = renderAnnual;
 $('holidaySearch').oninput = renderAnnual;
