@@ -803,9 +803,12 @@
   function initialise(options) {
     request = options.request;
     onDirty = typeof options.onDirty === 'function' ? options.onDirty : null;
-    $('holidayFile').addEventListener('change', async event => {
-      try { await importFile(event.target.files[0]); }
-      catch (error) { setStatus(error.message,true); }
+    $('holidayFile').addEventListener('change', event => {
+      const file = event.target.files && event.target.files[0];
+      if (file) {
+        $('holidayImportSummary').textContent = file.name + ' is ready to import.';
+        setStatus('File selected. Choose Import list to read the holiday dates.');
+      }
     });
     $('holidayImport').addEventListener('click', async () => {
       const file = $('holidayFile').files[0];
