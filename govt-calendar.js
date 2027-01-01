@@ -138,16 +138,24 @@ function updateEdition(selected) {
   } else {
     image.removeAttribute('src');
   }
+  const a4 = edition.pdfA4 || edition.pdf || '';
+  const a3 = edition.pdfA3 || '';
+  const hasPdf = Boolean(a4 || a3);
   const availability = $('editionAvailability');
-  availability.hidden = Boolean(edition.pdf);
-  availability.textContent = edition.pdf ? '' : 'The annual holiday list and digital calendar are available for this edition.';
-  $('editionFileActions').hidden = !edition.pdf;
-  $('editionPdf').hidden = !edition.pdf;
-  $('editionPdfDownload').hidden = !edition.pdf;
-  if (edition.pdf) $('editionPdf').href = $('editionPdfDownload').href = edition.pdf;
-  $('editionIcal').hidden = false;
-  $('editionIcal').href = Editions.feedLink(edition, true);
-  $('copyFeed').disabled = false;
+  availability.hidden = hasPdf;
+  availability.textContent = hasPdf ? '' : 'The annual holiday list is available below. A printable PDF has not been published for this edition yet.';
+  $('editionFileActions').hidden = !hasPdf;
+  $('editionPdf').hidden = !a4;
+  $('editionPdfDownload').hidden = !a4;
+  $('editionPdfA3').hidden = !a3;
+  if (a4) $('editionPdf').href = $('editionPdfDownload').href = a4;
+  if (a3) $('editionPdfA3').href = a3;
+  $('editionIcal').hidden = Boolean(edition.dynamic);
+  if (!edition.dynamic) $('editionIcal').href = Editions.feedLink(edition, true);
+  $('copyFeed').disabled = Boolean(edition.dynamic);
+  $('editionDigitalHelp').textContent = edition.dynamic
+    ? 'A digital subscription file is not yet published for this custom edition.'
+    : 'Add closed holidays to your calendar.';
   $('feedStatus').textContent = '';
   Editions.renderSources($('editionSources'), edition);
   const url = new URL(location.href);
