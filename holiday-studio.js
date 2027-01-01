@@ -5,6 +5,7 @@
   const MAX_ROWS = 180;
   let request = null;
   let onDirty = null;
+  let backendReady = false;
   let savedRecords = [];
   let rows = [];
   let currentOffice = '';
@@ -76,7 +77,18 @@
     if (match) {
       let y = match[3] ? +match[3] : year;
       if (y < 100) y += y >= 50 ? 1900 : 2000;
-      return makeValidatedDate(y, +match[2], +match[1], year);
+      const dmy = makeValidatedDate(y, +match[2], +match[1], year);
+      if (dmy) return dmy;
+      return makeValidatedDate(y, +match[1], +match[2], year);
+    }
+    match = raw.match(/^(\d{1,2})[- ]([a-z]{3,9})[- ,]+(\d{2,4})$/i);
+    if (match) {
+      let y = +match[3];
+      if (y < 100) y += y >= 50 ? 1900 : 2000;
+      const months = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+      const index = months.findIndex((name, i) => name === match[2].slice(0,3).toLowerCase()
+        || ['january','february','march','april','may','june','july','august','september','october','november','december'][i] === match[2].toLowerCase());
+      if (index >= 0) return makeValidatedDate(y, index + 1, +match[1], year);
     }
     const months = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
     const monthMap = {};
@@ -116,10 +128,10 @@
     if (!values.length) return [];
     const normalize = value => String(value == null ? '' : value).trim().toLowerCase().replace(/[^a-z]/g, '');
     const headerIndex = values.findIndex(row => row.some(cell => /^(date|holidaydate|eventdate)$/.test(normalize(cell)))
-      && row.some(cell => /^(holiday|name|event|occasion|festival|description)$/.test(normalize(cell))));
+      && row.some(cell => /^(holiday|holidayname|holidaytitle|name|event|eventname|occasion|festival|description)$/.test(normalize(cell))));
     const header = headerIndex >= 0 ? values[headerIndex].map(normalize) : [];
     const dateCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /date/.test(v))) : 0;
-    const nameCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /^(holiday|name|event|occasion|festival|description)$/.test(v))) : 1;
+    const nameCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /^(holiday|holidayname|holidaytitle|name|event|eventname|occasion|festival|description)$/.test(v))) : 1;
     const typeCol = headerIndex >= 0 ? header.findIndex(v => /^(type|category|holidaytype|kind)$/.test(v)) : 2;
     const noteCol = headerIndex >= 0 ? header.findIndex(v => /^(note|notes|remark|remarks)$/.test(v)) : -1;
     const start = headerIndex >= 0 ? headerIndex + 1 : 0;
@@ -620,7 +632,7 @@
   }
 
   async function saveDraft() {
-    if (!request) throw new Error('Admin connection is not ready.');
+    if (!request || !backendReady) throw new Error('The Admin backend extension is not installed yet. Download the updated admin-controls file, replace the existing Apps Script file and deploy a new version.');
     const edition = readEdition();
     const errors = validateEdition(edition);
     if (errors.length) throw new Error(errors.join(' '));
@@ -658,7 +670,7 @@
   }
 
   async function publish() {
-    if (!request) throw new Error('Admin connection is not ready.');
+    if (!request || !backendReady) throw new Error('The Admin backend extension is not installed yet. Download the updated admin-controls file, replace the existing Apps Script file and deploy a new version.');
     const edition = readEdition();
     const errors = validateEdition(edition);
     if (errors.length) throw new Error(errors.join(' '));
@@ -754,9 +766,14 @@
     setStatus('Ready for a new yearly holiday list.');
   }
 
-  function loadRecords(records) {
+  function loadRecords(records, ready = false) {
     savedRecords = Array.isArray(records) ? records : [];
+    backendReady = ready === true;
+    const notice = $('holidayStudioBackendNotice');
+    if (notice) notice.hidden = backendReady;
     renderSaved();
+    if (backendReady) setStatus('Admin edition storage is connected. You can save drafts and publish when the list is verified.');
+    else setStatus('Preview and local PDF download are available. Draft saving and public publishing need the updated Apps Script admin-controls file.', true);
   }
 
   function loadSaved() {
