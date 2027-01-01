@@ -127,12 +127,14 @@
     const values = Array.isArray(rowsIn) ? rowsIn.filter(row => Array.isArray(row)) : [];
     if (!values.length) return [];
     const normalize = value => String(value == null ? '' : value).trim().toLowerCase().replace(/[^a-z]/g, '');
-    const headerIndex = values.findIndex(row => row.some(cell => /^(date|holidaydate|eventdate)$/.test(normalize(cell)))
-      && row.some(cell => /^(holiday|holidayname|holidaytitle|name|event|eventname|occasion|festival|description)$/.test(normalize(cell))));
+    const headerIndex = values.findIndex(row => row.some(cell => /date/.test(normalize(cell)))
+      && row.some(cell => /(holiday|name|event|occasion|festival|description)/.test(normalize(cell))));
     const header = headerIndex >= 0 ? values[headerIndex].map(normalize) : [];
     const dateCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /date/.test(v))) : 0;
-    const nameCol = headerIndex >= 0 ? Math.max(0, header.findIndex(v => /^(holiday|holidayname|holidaytitle|name|event|eventname|occasion|festival|description)$/.test(v))) : 1;
-    const typeCol = headerIndex >= 0 ? header.findIndex(v => /^(type|category|holidaytype|holidaycategory|kind|nature)$/.test(v) || /^natureofholiday/.test(v)) : 2;
+    const exactNameCol = header.findIndex(v => /^(holiday|holidayname|holidaytitle|name|event|eventname|occasion|festival|description)$/.test(v));
+    const fallbackNameCol = header.findIndex(v => /(holiday|name|event|occasion|festival|description)/.test(v) && !/(date|type|category|note|remark)/.test(v));
+    const nameCol = headerIndex >= 0 ? Math.max(0, exactNameCol >= 0 ? exactNameCol : fallbackNameCol) : 1;
+    const typeCol = headerIndex >= 0 ? header.findIndex(v => /type|category|kind|nature/.test(v)) : 2;
     const noteCol = headerIndex >= 0 ? header.findIndex(v => /^(note|notes|remark|remarks)$/.test(v)) : -1;
     const start = headerIndex >= 0 ? headerIndex + 1 : 0;
     const result = [];
