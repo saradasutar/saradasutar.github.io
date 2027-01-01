@@ -230,6 +230,64 @@
     return [...closed, ...restricted].sort((a, b) => a.date.localeCompare(b.date));
   }
 
+  function annualFile(edition) {
+    const compact = value => String(value).replaceAll('-', '');
+    function escape(value) {
+      return String(value || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\  function events(edition, kind) {
+    const closed = kind === 'restricted' ? [] : edition.holidays.map(event => ({...event, kind: 'closed'}));
+    const restricted = kind === 'closed' ? [] : edition.restricted.map(event => ({...event, kind: 'restricted'}));
+    return [...closed, ...restricted].sort((a, b) => a.date.localeCompare(b.date));
+  }');
+    }
+    function fold(line) {
+      const encoder = new TextEncoder();
+      const pieces = [];
+      let part = '', bytes = 0;
+      for (const character of line) {
+        const size = encoder.encode(character).length;
+        if (bytes + size > 75) {
+          pieces.push(part);
+          part = ' ' + character;
+          bytes = size + 1;
+        } else {
+          part += character;
+          bytes += size;
+        }
+      }
+      pieces.push(part);
+      return pieces.join('\\r\\n');
+    }
+    const stamp = compact(edition.updated || edition.year + '-01-01') + 'T000000Z';
+    const source = edition.sourceUrl || new URL('./govt-calendar.html', location.href).href;
+    const lines = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarada Sutar//Holiday Calendar Studio//EN',
+      'CALSCALE:GREGORIAN','METHOD:PUBLISH',
+      'X-WR-CALNAME:' + escape(edition.shortName + ' ' + edition.year + ' holidays')
+    ];
+    for (const holiday of events(edition, 'all')) {
+      const [start, end] = allDayDates(holiday.date);
+      const id = holiday.id || (holiday.kind + '-' + holiday.date + '-' + slugCalendar_(holiday.name));
+      const description = eventDescription(holiday, edition);
+      lines.push(
+        'BEGIN:VEVENT',
+        'UID:' + edition.office + '-' + edition.year + '-' + id + '@saradasutar.github.io',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + start,
+        'DTEND;VALUE=DATE:' + end,
+        'SUMMARY:' + escape(holiday.name),
+        'DESCRIPTION:' + escape(description),
+        'URL:' + source,
+        'END:VEVENT'
+      );
+    }
+    lines.push('END:VCALENDAR');
+    return lines.map(fold).join('\\r\\n') + '\\r\\n';
+  }
+
+  function slugCalendar_(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+  }
+
   function feedLink(edition, annual = false) {
     const file = edition.office + (annual ? '-' + edition.year : '');
     return new URL('./calendar-feeds/' + file + '.ics', location.href).href;
@@ -261,5 +319,5 @@
   }
 
   window.SaradaEditions = {today, formatDate, monthName, load, bindSelection, editionLink,
-    upcomingHolidays, dateLink, validDate, eventFile, googleEventLink, events, feedLink, renderSources};
+    upcomingHolidays, dateLink, validDate, eventFile, googleEventLink, events, annualFile, feedLink, renderSources};
 })();
