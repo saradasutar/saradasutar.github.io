@@ -682,7 +682,8 @@
     const previous = select.value;
     select.replaceChildren(new Option('Choose a saved edition…',''));
     savedRecords.forEach(record => {
-      const label = record.year + ' · ' + record.jurisdiction + (record.hasDraft ? ' · Draft' : record.isPublished ? ' · Published' : '');
+      const state = [record.hasDraft ? 'Draft' : '', record.isPublished ? 'Published' : ''].filter(Boolean).join(' + ');
+      const label = record.year + ' · ' + record.jurisdiction + (state ? ' · ' + state : '');
       select.add(new Option(label,record.id));
     });
     if (savedRecords.some(item => item.id === previous)) select.value = previous;
@@ -800,8 +801,11 @@
     const record = savedRecords.find(item => item.id === $('holidaySavedEditions').value);
     if (!record || !record.edition) return;
     fillForm(record.edition);
-    $('holidayPublishedLinks').hidden = !(record.publishedEdition && (record.publishedEdition.pdfA4 || record.publishedEdition.pdfA3));
-    if (!record.hasDraft && record.publishedEdition) showPublishedLinks(record.publishedEdition.pdfA4,record.publishedEdition.pdfA3);
+    if (record.publishedEdition && (record.publishedEdition.pdfA4 || record.publishedEdition.pdfA3)) {
+      showPublishedLinks(record.publishedEdition.pdfA4,record.publishedEdition.pdfA3);
+    } else {
+      $('holidayPublishedLinks').hidden = true;
+    }
   }
 
   function initialise(options) {
