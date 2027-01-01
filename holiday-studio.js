@@ -154,11 +154,13 @@
     const lines = [];
     let row = [], cell = '', quoted = false;
     const input = String(text || '').replace(/^\uFEFF/, '');
+    const firstLine = input.split(/\r?\n/, 1)[0] || '';
+    const delimiter = firstLine.includes('\t') && !firstLine.includes(',') ? '\t' : ',';
     for (let i = 0; i < input.length; i++) {
       const ch = input[i], next = input[i + 1];
       if (ch === '"' && quoted && next === '"') { cell += '"'; i++; }
       else if (ch === '"') quoted = !quoted;
-      else if (ch === ',' && !quoted) { row.push(cell); cell = ''; }
+      else if (ch === delimiter && !quoted) { row.push(cell); cell = ''; }
       else if ((ch === '\n' || ch === '\r') && !quoted) {
         row.push(cell); cell = '';
         if (row.some(v => String(v).trim())) lines.push(row);
@@ -828,7 +830,8 @@
     $('holidayDownloadA3').addEventListener('click',() => download('a3').catch(error => setStatus(error.message,true)));
     $('holidayPublish').addEventListener('click',() => publish().catch(error => setStatus(error.message,true)));
     $('holidayLocation').addEventListener('input',() => {
-      if (!currentOffice) $('holidayOfficeCode').value = slug($('holidayLocation').value);
+      $('holidayOfficeCode').value = slug($('holidayLocation').value);
+      currentOffice = '';
       setDirty(true);
     });
     $('holidayYear').addEventListener('input',() => setDirty(true));
