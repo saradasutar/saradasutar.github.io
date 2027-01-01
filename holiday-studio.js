@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const MAX_ROWS = 180;
   let request = null;
+  let onDirty = null;
   let savedRecords = [];
   let rows = [];
   let currentOffice = '';
@@ -38,7 +39,7 @@
     dirty = Boolean(value);
     $('holidayStudioDraftState').textContent = dirty ? 'Unsaved changes' : 'All changes saved';
     $('holidayStudioDraftState').classList.toggle('is-dirty', dirty);
-    if (typeof window.updateDraftStatus === 'function') window.updateDraftStatus();
+    if (typeof onDirty === 'function') onDirty();
   }
 
   function esc(value) {
@@ -262,7 +263,16 @@
       }
     } else if (ext === 'json') {
       const data = JSON.parse(await file.text());
-      if (Array.isArray(data)) parsed = parseGrid(data, year);
+      if (Array.isArray(data)) {
+      if (data.length && !Array.isArray(data[0]) && typeof data[0] === 'object') {
+        parsed = data.map(item => ({
+          date:parseDate(item.date || item.Date, year),
+          name:String(item.name || item.holiday || item.Holiday || '').trim(),
+          type:classifyType(item.type || item.category || item.Type || ''),
+          moon:Boolean(item.moon) || classifyMoon(item.notes || item.note || '')
+        })).filter(item => item.date && item.name);
+      } else parsed = parseGrid(data, year);
+    }
       else if (data && Array.isArray(data.holidays)) {
         parsed = (data.holidays || []).map(item => ({date:parseDate(item.date, year),name:item.name,type:'closed',moon:Boolean(item.moon)}))
           .concat((data.restricted || []).map(item => ({date:parseDate(item.date, year),name:item.name,type:'restricted',moon:Boolean(item.moon)})));
@@ -759,6 +769,7 @@
 
   function initialise(options) {
     request = options.request;
+    onDirty = typeof options.onDirty === 'function' ? options.onDirty : null;
     $('holidayFile').addEventListener('change', async event => {
       try { await importFile(event.target.files[0]); }
       catch (error) { setStatus(error.message,true); }
