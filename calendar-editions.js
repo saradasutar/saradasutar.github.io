@@ -27,7 +27,7 @@
     try {
       const item = JSON.parse(localStorage.getItem(DYNAMIC_CACHE_KEY) || 'null');
       return item && Number.isFinite(item.savedAt) && Date.now() - item.savedAt < DYNAMIC_CACHE_AGE
-        && Array.isArray(item.editions) ? item.editions : [];
+        && Array.isArray(item.editions) ? item.editions : null;
     } catch (_) {
       return [];
     }
@@ -58,7 +58,7 @@
       const endpoint = config.backendUrl;
       if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) return null;
       const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 2500);
+      const timer = window.setTimeout(() => controller.abort(), 1600);
       try {
         const response = await fetch(endpoint, {
           method:'POST',
@@ -89,8 +89,15 @@
         const editions = await response.json();
         if (!Array.isArray(editions) || !editions.length) throw Error('Calendar editions are unavailable.');
         const cached = readDynamicCache();
+        if (cached !== null) {
+          // A recent local snapshot keeps the calendar responsive. Refresh it in
+          // the background for the next visit; the Admin publish action also
+          // writes its new edition into this same cache on the current browser.
+          loadDynamicEditions().catch(() => {});
+          return mergeEditions(editions, cached);
+        }
         const dynamic = await loadDynamicEditions();
-        return mergeEditions(editions, dynamic || cached);
+        return mergeEditions(editions, dynamic || []);
       }).catch(error => {
         loading = undefined;
         throw error;
