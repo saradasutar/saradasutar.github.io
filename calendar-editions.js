@@ -20,13 +20,77 @@
     return readableDate.format(new Date(key + 'T00:00:00Z'));
   }
 
+  const DYNAMIC_CACHE_KEY = 'sarada-public-holiday-editions-v1';
+  const DYNAMIC_CACHE_AGE = 14 * day;
+
+  function readDynamicCache() {
+    try {
+      const item = JSON.parse(localStorage.getItem(DYNAMIC_CACHE_KEY) || 'null');
+      return item && Number.isFinite(item.savedAt) && Date.now() - item.savedAt < DYNAMIC_CACHE_AGE
+        && Array.isArray(item.editions) ? item.editions : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function validDynamicEdition(item) {
+    return item && typeof item === 'object'
+      && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.office || '')
+      && Number.isInteger(item.year) && item.year >= 2000 && item.year <= 2100
+      && typeof item.shortName === 'string' && item.shortName.trim()
+      && Array.isArray(item.holidays) && Array.isArray(item.restricted);
+  }
+
+  function mergeEditions(base, dynamic) {
+    const result = new Map();
+    base.forEach(item => result.set(item.office + '|' + item.year, item));
+    dynamic.filter(validDynamicEdition).forEach(item => {
+      result.set(item.office + '|' + item.year, {...item, dynamic:true});
+    });
+    return [...result.values()].sort((a,b) => a.year - b.year || a.shortName.localeCompare(b.shortName));
+  }
+
+  async function loadDynamicEditions() {
+    try {
+      const configResponse = await fetch('./india-config.json', {cache:'no-store'});
+      if (!configResponse.ok) return null;
+      const config = await configResponse.json();
+      const endpoint = config.backendUrl;
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) return null;
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 2500);
+      try {
+        const response = await fetch(endpoint, {
+          method:'POST',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          credentials:'omit',
+          cache:'no-store',
+          signal:controller.signal,
+          body:JSON.stringify({action:'public'})
+        });
+        if (!response.ok) return null;
+        const result = await response.json();
+        if (!result.ok || !Array.isArray(result.data?.holidayEditions)) return null;
+        const editions = result.data.holidayEditions.filter(validDynamicEdition);
+        try { localStorage.setItem(DYNAMIC_CACHE_KEY, JSON.stringify({savedAt:Date.now(),editions})); } catch (_) {}
+        return editions;
+      } finally {
+        window.clearTimeout(timer);
+      }
+    } catch (_) {
+      return null;
+    }
+  }
+
   function load() {
     if (!loading) {
       loading = fetch('./calendar-editions.json?v=1').then(async response => {
         if (!response.ok) throw Error('Calendar editions are unavailable.');
         const editions = await response.json();
         if (!Array.isArray(editions) || !editions.length) throw Error('Calendar editions are unavailable.');
-        return editions;
+        const cached = readDynamicCache();
+        const dynamic = await loadDynamicEditions();
+        return mergeEditions(editions, dynamic || cached);
       }).catch(error => {
         loading = undefined;
         throw error;
@@ -184,8 +248,15 @@
     const notes = document.createElement('p');
     notes.textContent = (edition.updated ? 'Edition updated ' + formatDate(edition.updated) + '. ' : '') +
       'Confirm your office order. * Dates may change with moon sighting.';
-    element.replaceChildren(link(edition.sourceUrl, edition.sourceLabel));
-    if (edition.revisionUrl) element.append(link(edition.revisionUrl, 'Bakrid amendment'));
+    element.replaceChildren();
+    if (edition.sourceUrl && /^https:\/\//i.test(edition.sourceUrl)) {
+      element.append(link(edition.sourceUrl, edition.sourceLabel || 'Official source'));
+    } else if (edition.sourceLabel) {
+      const source = document.createElement('span');
+      source.textContent = edition.sourceLabel;
+      element.append(source);
+    }
+    if (edition.revisionUrl && /^https:\/\//i.test(edition.revisionUrl)) element.append(link(edition.revisionUrl, 'Amendment'));
     element.append(notes);
   }
 
