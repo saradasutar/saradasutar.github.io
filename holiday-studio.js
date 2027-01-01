@@ -6,7 +6,6 @@
   let request = null;
   let onDirty = null;
   let backendReady = false;
-  let backendReady = false;
   let savedRecords = [];
   let rows = [];
   let currentOffice = '';
