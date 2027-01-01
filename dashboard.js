@@ -1,5 +1,6 @@
 /* Sarada Sutar — public dashboard. */
 'use strict';
+let activeHomepageFeedUrl = '';
 const $ = id => document.getElementById(id), Core = window.IndiaTools;
 const icons = {
   menu:'M4 6h16M4 12h16M4 18h16',
@@ -177,16 +178,26 @@ function renderDoptCalendar(){
  const first=new Date(doptYear,doptMonth,1),days=new Date(doptYear,doptMonth+1,0).getDate(),grid=$('doptMonthGrid');
  $('doptShareStatus').textContent='';
  $('feedStatus').textContent = '';
+ if (activeHomepageFeedUrl) URL.revokeObjectURL(activeHomepageFeedUrl);
+ activeHomepageFeedUrl = '';
  const hasDigitalFeed = !edition.dynamic;
- $('feedOffice').textContent = hasDigitalFeed ? edition.shortName + ' · Closed holidays' : edition.shortName + ' · No iCal subscription published';
- $('editionFeedDownload').hidden = !hasDigitalFeed;
+ $('feedOffice').textContent = hasDigitalFeed ? edition.shortName + ' · Closed holidays' : edition.shortName + ' · Closed and restricted holidays';
+ $('editionFeedDownload').hidden = false;
+ $('copyHolidayFeed').hidden = !hasDigitalFeed;
  $('copyHolidayFeed').disabled = !hasDigitalFeed;
- $('homeSubscribe').hidden = !hasDigitalFeed;
+ $('homeSubscribe').hidden = false;
  $('homeCompare').hidden = Boolean(edition.dynamic);
  $('doptOfficeScope').textContent = edition.name;
  if (hasDigitalFeed) {
    $('editionFeedDownload').href = Editions.feedLink(edition, true);
+   $('editionFeedDownload').download = '';
    $('editionFeedDownload').textContent = 'Download ' + edition.year + ' iCal';
+ } else {
+   const blob = new Blob([Editions.annualFile(edition)], {type:'text/calendar;charset=utf-8'});
+   activeHomepageFeedUrl = URL.createObjectURL(blob);
+   $('editionFeedDownload').href = activeHomepageFeedUrl;
+   $('editionFeedDownload').download = 'holiday-calendar-' + edition.office + '-' + edition.year + '.ics';
+   $('editionFeedDownload').textContent = 'Download one-time iCal';
  }
  const libraryLink = hash => Editions.editionLink('./govt-calendar.html', edition, hash);
  $('editionCatalogue').href = libraryLink('');
@@ -348,12 +359,14 @@ $('doptShare').onclick = () => {
   url.searchParams.set('office', holidayOffice.value);
   if (kindSelect.value !== 'all') url.searchParams.set('show', kindSelect.value);
   url.hash = 'calendar';
+  if (edition.dynamic) return;
   const title = $('doptMonthLabel').textContent + ' · ' + edition.shortName + ' holidays';
   const status = $('doptShareStatus');
   return shareCalendarLink(title, url.href, status, 'Month link copied.');
 };
 $('doptPrint').onclick=()=>{document.body.classList.add('print-dopt');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-dopt'));
+window.addEventListener('beforeunload', () => { if (activeHomepageFeedUrl) URL.revokeObjectURL(activeHomepageFeedUrl); });
 
 $('copyHolidayFeed').onclick = () => {
   if (edition.dynamic) return;
