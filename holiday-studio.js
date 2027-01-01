@@ -734,7 +734,7 @@
   }
 
   function downloadTemplate() {
-    const csv = 'Date,Holiday,Type,Notes\r\n2027-01-26,Republic Day,Closed,\r\n2027-01-01,New Year\\'s Day,Restricted,\r\n';
+    const csv = "Date,Holiday,Type,Notes\r\n2027-01-26,Republic Day,Closed,\r\n2027-01-01,New Year's Day,Restricted,\r\n";
     const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
     downloadBlob(blob,'holiday-list-template.csv');
   }
