@@ -660,6 +660,19 @@
     renderSaved();
   }
 
+  function cachePublishedEdition(edition) {
+    try {
+      const key = 'sarada-public-holiday-editions-v1';
+      const cached = JSON.parse(localStorage.getItem(key) || 'null');
+      const items = Array.isArray(cached?.editions) ? cached.editions : [];
+      const next = items.filter(item => !(item.office === edition.office && item.year === edition.year));
+      next.push({...edition,dynamic:true});
+      localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),editions:next}));
+    } catch (_) {
+      // Publishing is successful even when this browser cannot cache a copy.
+    }
+  }
+
   function renderSaved() {
     const select = $('holidaySavedEditions');
     const previous = select.value;
@@ -703,6 +716,7 @@
       setStatus('Publishing the holiday data and both PDF links…');
       const record = await request('saveHolidayEdition',{edition,publish:true});
       updateSavedRecord(record);
+      cachePublishedEdition(edition);
       currentOffice = edition.office;
       setDirty(false);
       setStatus('Published successfully. A4 and A3 PDFs are public, and the holiday edition will appear in the public calendar after its data refreshes.',false);
