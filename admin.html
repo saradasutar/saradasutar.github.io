@@ -209,6 +209,7 @@
       <button type="button" id="holidayPublish" class="primary-publish">Publish A4 + A3 calendars</button>
     </div>
     <p class="muted">Publishing uploads both PDFs to the existing public Drive folder, stores the holiday edition in the administration spreadsheet and makes it available in the public calendar selector. The A4 PDF is the default annual download; A3 is offered as a second format.</p>
+    <p id="holidayStudioBackendNotice" class="holiday-studio-note" hidden>To save drafts and publish editions, replace the existing <code>Sarada_Admin_Controls.gs</code> file in Apps Script with the updated file supplied with this upgrade, then deploy a new web-app version. Your existing /exec URL, spreadsheet and sign-in remain unchanged.</p>
     <p id="holidayStudioStatus" class="holiday-studio-status" role="status" aria-live="polite"></p>
     <div id="holidayPublishedLinks" class="holiday-published-links" hidden></div>
     <div id="holidayPreviewViewport" class="holiday-preview-viewport" hidden>
@@ -624,7 +625,7 @@ async function loadAdmin() {
   showAdminSection(Boolean(location.hash));
   adminAccess?.load(data.access);
   layoutAdmin?.load(data.dashboardLayout, calendars);
-  holidayStudio?.load(data.holidayEditions || []);
+  holidayStudio?.load(data.holidayEditions || [], Array.isArray(data.holidayEditions));
   return data;
 }
 $('refresh').onclick=()=>{if(!publishing&&confirm('Reload saved data? Unsaved edits will be discarded.'))busy($('refresh'),loadAdmin);};
