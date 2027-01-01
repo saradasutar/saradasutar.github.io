@@ -492,11 +492,12 @@
   }
 
   function renderHolidayList(items, label) {
+    const compactClass = items.length > 36 ? ' is-compact' : '';
     const rowsHtml = items.length ? items.map(item =>
       '<div class="hc-holiday-row"><time>' + formatShortDate(item.date) + '</time><span>' + esc(item.name) +
       (item.moon ? '<small>May change with moon sighting</small>' : '') + '</span></div>').join('') :
       '<div class="hc-empty-holidays">No entries in this category</div>';
-    return '<section class="hc-holiday-list"><h3>' + esc(label) + '</h3><div class="hc-holiday-items">' + rowsHtml + '</div></section>';
+    return '<section class="hc-holiday-list' + compactClass + '"><h3>' + esc(label) + '</h3><div class="hc-holiday-items">' + rowsHtml + '</div></section>';
   }
 
   function buildSheet(edition) {
@@ -507,6 +508,7 @@
     const monthsLeft = [0,1,2,3,4,5].map(month => renderMonth(edition.year,month,edition,closed,restricted,off)).join('');
     const monthsRight = [6,7,8,9,10,11].map(month => renderMonth(edition.year,month,edition,closed,restricted,off)).join('');
     const countText = edition.holidays.length + ' Closed Holidays · ' + edition.restricted.length + ' Restricted Holidays';
+    const headingFontSize = Math.max(17, Math.min(31, 31 * Math.min(1, 30 / Math.max(30, edition.name.length))));
     const sourceLine = [
       edition.sourceLabel ? 'Source: ' + edition.sourceLabel : '',
       edition.sourceReference || '',
@@ -519,7 +521,7 @@
     return '<div class="hc-sheet" id="holidayPrintSheet">' +
       '<header class="hc-header">' +
         '<div class="hc-year"><strong>' + edition.year + '</strong><span>YEAR AT A GLANCE</span></div>' +
-        '<div class="hc-heading"><small>ANNUAL HOLIDAY CALENDAR</small><h1>' + esc(edition.name) + '</h1><p>IN ' + esc(edition.shortName.toUpperCase()) + '</p><span>' + countText + '</span></div>' +
+        '<div class="hc-heading"><small>ANNUAL HOLIDAY CALENDAR</small><h1 style="font-size:' + headingFontSize + 'px">' + esc(edition.name) + '</h1><p>IN ' + esc(edition.shortName.toUpperCase()) + '</p><span>' + countText + '</span></div>' +
         '<div class="hc-source-card"><strong>' + esc(edition.sourceReference || 'SOURCE DOCUMENT') + '</strong><span>' + esc(edition.sourceLabel || 'Official holiday list') + '</span><small>' + esc(edition.sourceDate || 'Verify with the issuing office') + '</small></div>' +
       '</header>' +
       '<main class="hc-calendar-body">' +
@@ -570,6 +572,7 @@
     if (!edition.holidays.length && !edition.restricted.length) errors.push('Add at least one holiday.');
     const total = edition.holidays.length + edition.restricted.length;
     if (total > MAX_ROWS) errors.push('Keep the yearly list to ' + MAX_ROWS + ' entries or fewer.');
+    if (edition.holidays.length > 65 || edition.restricted.length > 65) errors.push('This one-page print layout supports up to 65 entries in each holiday list. Split very large lists or use a separate published edition.');
     const validUrl = value => !value || /^https:\/\/[^\s]+$/i.test(value);
     if (!validUrl(edition.sourceUrl)) errors.push('Source link must be an HTTPS URL.');
     if (edition.wishingMessage && edition.wishingMessage.length > 140) errors.push('Wishing message is too long.');
@@ -851,7 +854,13 @@
       currentOffice = '';
       setDirty(true);
     });
-    $('holidayYear').addEventListener('input',() => setDirty(true));
+    $('holidayYear').addEventListener('input',() => {
+      const message = $('holidayWishingMessage').value.trim();
+      if (/^Wishing You a Happy & Prosperous New Year \d{4}!$/.test(message)) {
+        $('holidayWishingMessage').value = 'Wishing You a Happy & Prosperous New Year ' + $('holidayYear').value + '!';
+      }
+      setDirty(true);
+    });
     document.querySelectorAll('#holidayStudioPanel input:not([type=file]),#holidayStudioPanel textarea,#holidayStudioPanel select')
       .forEach(control => {
         control.addEventListener('change',() => setDirty(true));
