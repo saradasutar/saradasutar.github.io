@@ -11,6 +11,7 @@
 .holiday-studio-card .muted { margin:6px 0; }
 .holiday-studio-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; }
 .holiday-studio-form-grid .span-2 { grid-column:1/-1; }
+.holiday-studio-form-grid label small { display:block; margin-top:4px; line-height:1.35; font-size:.72rem; }
 .holiday-studio-form-grid label { margin-top:10px; }
 .holiday-studio-form-grid input,.holiday-studio-form-grid textarea,.holiday-studio-form-grid select { margin-top:5px; }
 .holiday-studio-form-grid textarea { min-height:75px; }
