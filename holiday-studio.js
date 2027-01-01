@@ -419,10 +419,10 @@
       seen.add(key);
       cleaned.push({date,name,type:row.type === 'restricted' ? 'restricted' : 'closed',moon:Boolean(row.moon)});
     }
-    const closed = cleaned.filter(row => row.type === 'closed').map(row => ({
+    const closed = cleaned.filter(row => row.type === 'closed').sort((a,b) => a.date.localeCompare(b.date)).map(row => ({
       date:row.date,name:row.name,moon:row.moon,id:slug('closed-' + row.date + '-' + row.name)
     }));
-    const restricted = cleaned.filter(row => row.type === 'restricted').map(row => ({
+    const restricted = cleaned.filter(row => row.type === 'restricted').sort((a,b) => a.date.localeCompare(b.date)).map(row => ({
       date:row.date,name:row.name,moon:row.moon,id:slug('restricted-' + row.date + '-' + row.name)
     }));
     return {
