@@ -3,8 +3,7 @@
 
   const section = document.getElementById('homeJournal');
   const grid = document.getElementById('homeJournalGrid');
-  const emptyState = document.getElementById('homeJournalEmpty');
-  if (!section || !grid || !emptyState) return;
+  if (!section || !grid) return;
 
   const CACHE_KEY = 'sarada-home-latest-journal-v1';
   const CACHE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
@@ -84,8 +83,8 @@
   function render(posts) {
     const latest = sortedPosts(posts);
     grid.replaceChildren();
-    emptyState.hidden = latest.length > 0;
     grid.hidden = latest.length === 0;
+    section.hidden = latest.length === 0;
 
     if (latest.length) {
       const fragment = document.createDocumentFragment();
