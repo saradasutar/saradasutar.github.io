@@ -359,7 +359,6 @@ $('doptShare').onclick = () => {
   url.searchParams.set('office', holidayOffice.value);
   if (kindSelect.value !== 'all') url.searchParams.set('show', kindSelect.value);
   url.hash = 'calendar';
-  if (edition.dynamic) return;
   const title = $('doptMonthLabel').textContent + ' · ' + edition.shortName + ' holidays';
   const status = $('doptShareStatus');
   return shareCalendarLink(title, url.href, status, 'Month link copied.');
