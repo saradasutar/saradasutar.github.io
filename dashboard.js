@@ -177,12 +177,23 @@ function renderDoptCalendar(){
  const first=new Date(doptYear,doptMonth,1),days=new Date(doptYear,doptMonth+1,0).getDate(),grid=$('doptMonthGrid');
  $('doptShareStatus').textContent='';
  $('feedStatus').textContent = '';
- $('feedOffice').textContent = edition.shortName + ' · Closed holidays';
+ const hasDigitalFeed = !edition.dynamic;
+ $('feedOffice').textContent = hasDigitalFeed ? edition.shortName + ' · Closed holidays' : edition.shortName + ' · No iCal subscription published';
+ $('editionFeedDownload').hidden = !hasDigitalFeed;
+ $('copyHolidayFeed').disabled = !hasDigitalFeed;
+ $('homeSubscribe').hidden = !hasDigitalFeed;
+ $('homeCompare').hidden = Boolean(edition.dynamic);
  $('doptOfficeScope').textContent = edition.name;
- $('editionFeedDownload').href = Editions.feedLink(edition, true);
- $('editionFeedDownload').textContent = 'Download ' + edition.year + ' iCal';
+ if (hasDigitalFeed) {
+   $('editionFeedDownload').href = Editions.feedLink(edition, true);
+   $('editionFeedDownload').textContent = 'Download ' + edition.year + ' iCal';
+ }
  const libraryLink = hash => Editions.editionLink('./govt-calendar.html', edition, hash);
  $('editionCatalogue').href = libraryLink('');
+ const weeklyOffDays = new Set(Array.isArray(edition.weeklyOffDays) ? edition.weeklyOffDays : [0,6]);
+ const standardWeekend = weeklyOffDays.size === 2 && weeklyOffDays.has(0) && weeklyOffDays.has(6);
+ $('leavePlanner').hidden = !standardWeekend;
+ $('openLeavePlanner').hidden = !standardWeekend;
  const pdfEdition = editions.filter(item => item.office === edition.office && item.pdf)
    .reduce((latest, item) => !latest || item.year > latest.year ? item : latest, null);
  $('heroDownloads').href = Editions.editionLink('./govt-calendar.html', pdfEdition || edition, '');
@@ -197,7 +208,7 @@ function renderDoptCalendar(){
  for(let day=1;day<=days;day++){
   const key=doptDateKey(doptYear,doptMonth,day),date=new Date(doptYear,doptMonth,day),events=eventsOnDate(key),b=document.createElement('button');
   b.type='button';b.className='dopt-day';b.textContent=day;
-  if(date.getDay()===0||date.getDay()===6)b.classList.add('is-weekend');
+  if(weeklyOffDays.has(date.getDay()))b.classList.add('is-weekend');
   if(events.some(e=>e.kind==='closed'))b.classList.add('is-holiday');
   if(events.some(e=>e.kind==='restricted'))b.classList.add('is-restricted');
   if(key===today)b.classList.add('is-today');
@@ -344,8 +355,11 @@ $('doptShare').onclick = () => {
 $('doptPrint').onclick=()=>{document.body.classList.add('print-dopt');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-dopt'));
 
-$('copyHolidayFeed').onclick = () => copyText(Editions.feedLink(edition), $('feedStatus'),
-  'Link copied. In Google Calendar, choose Other calendars → From URL.');
+$('copyHolidayFeed').onclick = () => {
+  if (edition.dynamic) return;
+  copyText(Editions.feedLink(edition), $('feedStatus'),
+    'Link copied. In Google Calendar, choose Other calendars → From URL.');
+};
 
 const leaveStart = $('leaveStart'), leaveEnd = $('leaveEnd');
 const saturdayWorking = $('leaveSaturdayWorking');
