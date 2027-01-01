@@ -233,11 +233,10 @@
   function annualFile(edition) {
     const compact = value => String(value).replaceAll('-', '');
     function escape(value) {
-      return String(value || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\  function events(edition, kind) {
-    const closed = kind === 'restricted' ? [] : edition.holidays.map(event => ({...event, kind: 'closed'}));
-    const restricted = kind === 'closed' ? [] : edition.restricted.map(event => ({...event, kind: 'restricted'}));
-    return [...closed, ...restricted].sort((a, b) => a.date.localeCompare(b.date));
-  }');
+      return String(value || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/[;,]/g, character => '\\' + character);
     }
     function fold(line) {
       const encoder = new TextEncoder();
@@ -255,13 +254,16 @@
         }
       }
       pieces.push(part);
-      return pieces.join('\\r\\n');
+      return pieces.join('\r\n');
     }
     const stamp = compact(edition.updated || edition.year + '-01-01') + 'T000000Z';
     const source = edition.sourceUrl || new URL('./govt-calendar.html', location.href).href;
     const lines = [
-      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarada Sutar//Holiday Calendar Studio//EN',
-      'CALSCALE:GREGORIAN','METHOD:PUBLISH',
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Sarada Sutar//Holiday Calendar Studio//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
       'X-WR-CALNAME:' + escape(edition.shortName + ' ' + edition.year + ' holidays')
     ];
     for (const holiday of events(edition, 'all')) {
@@ -281,11 +283,12 @@
       );
     }
     lines.push('END:VCALENDAR');
-    return lines.map(fold).join('\\r\\n') + '\\r\\n';
+    return lines.map(fold).join('\r\n') + '\r\n';
   }
 
   function slugCalendar_(value) {
-    return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+    return String(value || '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
   }
 
   function feedLink(edition, annual = false) {
