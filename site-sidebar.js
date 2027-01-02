@@ -17,6 +17,17 @@ function icon(name) {
   const path=document.createElementNS(svg.namespaceURI,'path'); path.setAttribute('d',icons[name]||icons.grid); svg.append(path); return svg;
 }
 document.querySelectorAll('.site-header [data-icon]').forEach(el=>el.replaceWith(icon(el.dataset.icon)));
+const actions = document.querySelector('.site-header .sidebar-actions');
+if (actions && !document.getElementById('siteAdminLink')) {
+  const link = document.createElement('a');
+  link.id = 'siteAdminLink';
+  link.className = 'rail-action site-admin-link';
+  link.href = './admin.html';
+  link.setAttribute('aria-label', 'Admin sign-in to manage site content');
+  link.setAttribute('rel', 'nofollow');
+  link.textContent = 'Manage site';
+  actions.insertBefore(link, actions.querySelector('#themeToggle'));
+}
 function setActive() {
   if (!document.body.classList.contains('calendar-home')) return;
   const hash=location.hash||'#home';
@@ -31,7 +42,6 @@ window.addEventListener('hashchange',setActive);
 // Shared, remembered theme control for the non-calendar pages.
 // The homepage keeps its existing dashboard theme handler.
 if (!document.body.classList.contains('calendar-home')) {
-  const actions = document.querySelector('.site-header .sidebar-actions');
   if (actions) {
     let button = document.getElementById('themeToggle');
     if (!button) {

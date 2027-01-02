@@ -115,9 +115,14 @@ body.blog-page main.blog-main { padding-top:28px; }
 body.blog-page .blog-hero { border-radius:17px; box-shadow:0 12px 28px rgba(31,52,40,.07); }
 body.calendar-library .calendar-library-hero { border-radius:17px; }
 @media(max-width:1080px) {
- .with-site-sidebar .premium-sidebar.site-header { grid-template-columns:auto minmax(0,1fr) auto; gap:10px; padding-inline:18px; }
- .with-site-sidebar .site-header .site-nav { justify-content:flex-end; gap:0; }
- .with-site-sidebar .site-header .site-nav a { padding-inline:7px; font-size:.75rem; }
+ .with-site-sidebar .premium-sidebar.site-header { grid-template-columns:minmax(0,1fr) auto; gap:7px 10px; padding:9px 18px 7px; }
+ .with-site-sidebar .site-header .site-nav {
+   grid-column:1/-1; grid-row:2; justify-content:flex-start; flex-wrap:nowrap;
+   overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding-bottom:1px;
+ }
+ .with-site-sidebar .site-header .site-nav::-webkit-scrollbar { display:none; }
+ .with-site-sidebar .site-header .site-nav a { flex:none; min-height:35px; padding:6px 7px; font-size:.75rem; }
+ .with-site-sidebar .site-header .sidebar-actions { grid-column:2; grid-row:1; }
  .personal-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .resource-quicklinks { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .resource-layout { grid-template-columns:minmax(0,1fr); }
@@ -901,4 +906,235 @@ body.personal-page.dark .portfolio-library-mark {
 @media (prefers-reduced-motion: reduce) {
   .portfolio-card { transition: none !important; }
   .portfolio-card:hover, .portfolio-card:focus-within { transform: none; }
+}
+
+/* A more distinctive, editorial homepage while preserving the shared site system. */
+body.calendar-home {
+  --bg: #f3f1e9;
+  --surface: #fffefa;
+  --ink: #19372e;
+  --muted: #596c60;
+  --line: #dce1d7;
+  --primary: #285d48;
+}
+.calendar-home main.personal-home {
+  max-width: 1380px;
+  gap: clamp(34px, 5vw, 66px);
+  padding-top: clamp(22px, 3.4vw, 48px);
+}
+.calendar-home .personal-hero {
+  position: relative;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  min-height: min(650px, calc(100svh - 115px));
+  border: 1px solid #28483c;
+  border-radius: 27px;
+  background:
+    radial-gradient(ellipse at 2% 0%, rgba(107, 143, 111, .28), transparent 43%),
+    linear-gradient(130deg, #102d26 0%, #183b30 62%, #214536 100%);
+  box-shadow: 0 24px 64px rgba(22, 46, 34, .16);
+}
+.calendar-home .personal-hero-copy {
+  padding: clamp(34px, 5.2vw, 76px);
+}
+.calendar-home .personal-eyebrow {
+  color: #b6d0b8;
+  letter-spacing: .18em;
+}
+.calendar-home .personal-hero h1 {
+  max-width: 10ch;
+  color: #fbf8ee;
+  font-size: clamp(3.55rem, 7vw, 6.7rem);
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+.calendar-home .personal-hero h1 em { color: #f1d29e; }
+.calendar-home .personal-lead {
+  max-width: 29ch;
+  margin-top: 23px;
+  color: #f4f0e5;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+.calendar-home .personal-summary {
+  max-width: 50ch;
+  color: #c8d7cb;
+  font-size: .96rem;
+  line-height: 1.75;
+}
+.calendar-home .personal-hero-actions { gap: 12px 20px; }
+.calendar-home .personal-hero-actions a { min-height: 48px; }
+.calendar-home .personal-primary {
+  padding: 11px 17px;
+  border: 1px solid #f6dfb9;
+  border-radius: 10px;
+  color: #18372d;
+  background: #f1d29e;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .13);
+}
+.calendar-home .personal-primary:hover { background: #ffe4b9; }
+.calendar-home .personal-secondary {
+  color: #f4f0e5;
+  text-decoration-color: #b8cdbb !important;
+}
+.calendar-home .personal-keywords { gap: 8px; margin-top: 29px; }
+.calendar-home .personal-keywords span {
+  padding: 6px 10px;
+  border-color: #597362;
+  color: #e2ebe0;
+  background: rgba(242, 247, 235, .07);
+  font-size: .72rem;
+}
+.calendar-home .personal-hero-photo {
+  min-height: 0;
+  margin: 15px;
+  border: 1px solid rgba(250, 246, 232, .24);
+  border-radius: 19px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .2);
+}
+.calendar-home .personal-hero-photo img { min-height: 0; }
+.calendar-home .personal-hero-photo::after {
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(10, 28, 21, .78));
+}
+.calendar-home .personal-about {
+  grid-template-columns: .48fr 1.52fr;
+  gap: clamp(22px, 4vw, 58px);
+  padding: clamp(24px, 3.5vw, 42px);
+  border: 1px solid #e1e3d8;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 12px 32px rgba(37, 57, 42, .045);
+}
+.calendar-home .personal-about .section-kicker { padding-top: 7px; }
+.calendar-home .personal-about h2,
+.calendar-home .personal-section-heading h2 {
+  color: #1b3d31;
+  font-size: clamp(1.8rem, 3.35vw, 2.7rem);
+}
+.calendar-home .personal-about p,
+.calendar-home .personal-section-heading > p { color: #586b60; }
+.calendar-home .home-explore-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.calendar-home .home-explore-card {
+  min-height: 238px;
+  padding: 22px;
+  border-radius: 17px;
+  box-shadow: 0 8px 22px rgba(33, 54, 40, .045);
+}
+.calendar-home .home-explore-card:hover { transform: translateY(-4px); }
+.calendar-home .home-explore-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: #fff8eb;
+  background: #214a39;
+}
+.calendar-home .personal-resources {
+  padding: clamp(20px, 3.2vw, 34px);
+  border: 1px solid #dce3d8;
+  border-radius: 21px;
+  background: linear-gradient(135deg, #eaf0e7 0%, #f7f5ed 75%);
+}
+.calendar-home .personal-resources .personal-section-heading { margin-bottom: 20px; }
+.calendar-home .resource-quicklinks { gap: 11px; }
+.calendar-home .resource-quicklinks > a {
+  min-height: 76px;
+  padding: 13px;
+  border-color: #d9e2d7;
+  border-radius: 13px;
+  box-shadow: 0 4px 12px rgba(34, 57, 41, .035);
+}
+.calendar-home .home-calendar-details {
+  margin-top: 18px;
+  border-color: #d5ded2;
+  box-shadow: 0 5px 16px rgba(34, 57, 41, .035);
+}
+.calendar-home footer.personal-footer {
+  border-color: #d7ddd2;
+}
+.calendar-home .site-admin-link {
+  border-color: #d7c49f;
+  color: #463b27;
+  background: #f4e4c4;
+  text-decoration: none;
+}
+.calendar-home .site-admin-link:hover {
+  border-color: #c4a66f;
+  background: #f8dca9;
+}
+.with-site-sidebar .site-header .site-admin-link {
+  border-color: #d7c49f;
+  color: #463b27;
+  background: #f4e4c4;
+  text-decoration: none;
+}
+.with-site-sidebar .site-header .site-admin-link:hover {
+  border-color: #c4a66f;
+  background: #f8dca9;
+}
+.with-site-sidebar.dark .site-header .site-admin-link {
+  border-color: #6d624a;
+  color: #f6e5c4;
+  background: #3c382b;
+}
+.with-site-sidebar.dark .site-header .site-admin-link:hover { background: #51472f; }
+.calendar-home.dark .personal-about {
+  border-color: #3b5144;
+  background: #1c3028;
+  box-shadow: none;
+}
+.calendar-home.dark .personal-about h2,
+.calendar-home.dark .personal-section-heading h2 { color: #f1f1e7; }
+.calendar-home.dark .personal-about p,
+.calendar-home.dark .personal-section-heading > p { color: #bdcabe; }
+.calendar-home.dark .personal-resources {
+  border-color: #3b5144;
+  background: linear-gradient(135deg, #1d342a, #1b2e27);
+}
+.calendar-home.dark .resource-quicklinks > a,
+.calendar-home.dark .home-calendar-details {
+  border-color: #405849;
+  background: #1c3028;
+}
+.calendar-home.dark .site-admin-link {
+  border-color: #6d624a;
+  color: #f6e5c4;
+  background: #3c382b;
+}
+.calendar-home.dark .site-admin-link:hover { background: #51472f; }
+.site-admin-link:focus-visible {
+  outline: 3px solid #b78a43;
+  outline-offset: 3px;
+}
+@media (max-width: 1060px) {
+  .calendar-home .home-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .calendar-home main.personal-home { gap: 34px; padding-top: 16px; }
+  .calendar-home .personal-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .calendar-home .personal-hero-copy { padding: 30px 23px 24px; }
+  .calendar-home .personal-hero h1 { max-width: 9ch; font-size: clamp(3.35rem, 14vw, 5rem); }
+  .calendar-home .personal-lead { margin-top: 17px; }
+  .calendar-home .personal-hero-photo {
+    min-height: 225px;
+    max-height: 320px;
+    margin: 0 11px 11px;
+    border-radius: 14px;
+  }
+  .calendar-home .personal-hero-photo img { min-height: 225px; max-height: 320px; }
+  .calendar-home .personal-about { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 22px 18px; }
+  .calendar-home .personal-about-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .calendar-home .personal-resources { padding: 19px 14px; border-radius: 16px; }
+  .calendar-home .personal-section-heading h2 { font-size: 1.9rem; }
+  .calendar-home .site-admin-link { min-height: 35px; padding-inline: 8px; font-size: .72rem; }
+}
+@media (max-width: 420px) {
+  .calendar-home .home-explore-grid { grid-template-columns: minmax(0, 1fr); }
+  .calendar-home .home-explore-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar-home .home-explore-card { transition: none; }
+  .calendar-home .home-explore-card:hover { transform: none; }
 }
