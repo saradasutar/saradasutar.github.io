@@ -19,6 +19,81 @@
   const shortMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const monthDays = [31,28,31,30,31,30,31,31,30,31,30,31];
 
+  const STATES = [["Andhra Pradesh","andhra-pradesh"],["Arunachal Pradesh","arunachal-pradesh"],["Assam","assam"],["Bihar","bihar"],["Chhattisgarh","chhattisgarh"],["Goa","goa"],["Gujarat","gujarat"],["Haryana","haryana"],["Himachal Pradesh","himachal-pradesh"],["Jharkhand","jharkhand"],["Karnataka","karnataka"],["Kerala","kerala"],["Madhya Pradesh","madhya-pradesh"],["Maharashtra","maharashtra"],["Manipur","manipur"],["Meghalaya","meghalaya"],["Mizoram","mizoram"],["Nagaland","nagaland"],["Odisha","odisha"],["Punjab","punjab"],["Rajasthan","rajasthan"],["Sikkim","sikkim"],["Tamil Nadu","tamil-nadu"],["Telangana","telangana"],["Tripura","tripura"],["Uttar Pradesh","uttar-pradesh"],["Uttarakhand","uttarakhand"],["West Bengal","west-bengal"]];
+  const UNION_TERRITORIES = [["Andaman and Nicobar Islands","andaman-and-nicobar-islands"],["Chandigarh","chandigarh"],["Dadra and Nagar Haveli and Daman and Diu","dadra-and-nagar-haveli-and-daman-and-diu"],["Delhi (NCT)","delhi"],["Jammu and Kashmir","jammu-and-kashmir"],["Ladakh","ladakh"],["Lakshadweep","lakshadweep"],["Puducherry","puducherry"]];
+  const JURISDICTIONS = [...STATES, ...UNION_TERRITORIES].map(([name, slug]) => ({name, slug}));
+
+  function populateJurisdictionPresets() {
+    const select = $('holidayJurisdictionPreset');
+    const stateGroup = document.createElement('optgroup');
+    stateGroup.label = 'States';
+    stateGroup.add(new Option("Andhra Pradesh","andhra-pradesh"));
+    stateGroup.add(new Option("Arunachal Pradesh","arunachal-pradesh"));
+    stateGroup.add(new Option("Assam","assam"));
+    stateGroup.add(new Option("Bihar","bihar"));
+    stateGroup.add(new Option("Chhattisgarh","chhattisgarh"));
+    stateGroup.add(new Option("Goa","goa"));
+    stateGroup.add(new Option("Gujarat","gujarat"));
+    stateGroup.add(new Option("Haryana","haryana"));
+    stateGroup.add(new Option("Himachal Pradesh","himachal-pradesh"));
+    stateGroup.add(new Option("Jharkhand","jharkhand"));
+    stateGroup.add(new Option("Karnataka","karnataka"));
+    stateGroup.add(new Option("Kerala","kerala"));
+    stateGroup.add(new Option("Madhya Pradesh","madhya-pradesh"));
+    stateGroup.add(new Option("Maharashtra","maharashtra"));
+    stateGroup.add(new Option("Manipur","manipur"));
+    stateGroup.add(new Option("Meghalaya","meghalaya"));
+    stateGroup.add(new Option("Mizoram","mizoram"));
+    stateGroup.add(new Option("Nagaland","nagaland"));
+    stateGroup.add(new Option("Odisha","odisha"));
+    stateGroup.add(new Option("Punjab","punjab"));
+    stateGroup.add(new Option("Rajasthan","rajasthan"));
+    stateGroup.add(new Option("Sikkim","sikkim"));
+    stateGroup.add(new Option("Tamil Nadu","tamil-nadu"));
+    stateGroup.add(new Option("Telangana","telangana"));
+    stateGroup.add(new Option("Tripura","tripura"));
+    stateGroup.add(new Option("Uttar Pradesh","uttar-pradesh"));
+    stateGroup.add(new Option("Uttarakhand","uttarakhand"));
+    stateGroup.add(new Option("West Bengal","west-bengal"));
+    const utGroup = document.createElement('optgroup');
+    utGroup.label = 'Union Territories';
+    utGroup.add(new Option("Andaman and Nicobar Islands","andaman-and-nicobar-islands"));
+    utGroup.add(new Option("Chandigarh","chandigarh"));
+    utGroup.add(new Option("Dadra and Nagar Haveli and Daman and Diu","dadra-and-nagar-haveli-and-daman-and-diu"));
+    utGroup.add(new Option("Delhi (NCT)","delhi"));
+    utGroup.add(new Option("Jammu and Kashmir","jammu-and-kashmir"));
+    utGroup.add(new Option("Ladakh","ladakh"));
+    utGroup.add(new Option("Lakshadweep","lakshadweep"));
+    utGroup.add(new Option("Puducherry","puducherry"));
+    select.replaceChildren(new Option('Choose a State / UT…',''), new Option('Custom location (enter below)','custom'), stateGroup, utGroup);
+  }
+
+  function applyJurisdictionDefaults() {
+    const chosen = JURISDICTIONS.find(item => item.slug === $('holidayJurisdictionPreset').value);
+    const type = $('holidayGovernmentType').value === 'state' ? 'state' : 'central';
+    const location = chosen ? chosen.name : $('holidayLocation').value.trim();
+    if (chosen) {
+      $('holidayLocation').value = chosen.name;
+      $('holidayOfficeTitle').value = type === 'state'
+        ? chosen.name.toUpperCase() + ' STATE GOVERNMENT OFFICES'
+        : 'CENTRAL GOVERNMENT OFFICES IN ' + chosen.name.toUpperCase();
+    }
+    if (location) $('holidayOfficeCode').value = (chosen ? chosen.slug : slug(location) || 'custom-location') + '-' + type;
+    currentOffice = '';
+    setDirty(true);
+  }
+
+  function restoreJurisdictionControls(edition) {
+    const office = String(edition.office || '');
+    const type = edition.jurisdictionType === 'state' || /-state$/.test(office) ? 'state' : 'central';
+    $('holidayGovernmentType').value = type;
+    const base = office.replace(/-(central|state)$/, '');
+    const match = JURISDICTIONS.find(item => item.slug === base)
+      || JURISDICTIONS.find(item => item.name.toLowerCase() === String(edition.shortName || '').toLowerCase());
+    $('holidayJurisdictionPreset').value = match ? match.slug : 'custom';
+  }
+
+
   function setStatus(message, isError) {
     const el = $('holidayStudioStatus');
     if (!el) return;
@@ -371,6 +446,7 @@
     $('holidayLocation').value = edition.shortName || '';
     $('holidayOfficeTitle').value = edition.name || 'CENTRAL GOVERNMENT OFFICES';
     $('holidayOfficeCode').value = edition.office || slug(edition.shortName);
+    restoreJurisdictionControls(edition);
     $('holidaySourceUrl').value = edition.sourceUrl || '';
     $('holidaySourceLabel').value = edition.sourceLabel || 'Official holiday list';
     $('holidaySourceReference').value = edition.sourceReference || '';
@@ -427,6 +503,7 @@
     }));
     return {
       office:officeCodeFromLocation(),
+      jurisdictionType:$('holidayGovernmentType').value === 'state' ? 'state' : 'central',
       year,
       name:officeTitle,
       shortName:location,
@@ -685,7 +762,8 @@
     select.replaceChildren(new Option('Choose a saved edition…',''));
     savedRecords.forEach(record => {
       const state = [record.hasDraft ? 'Draft' : '', record.isPublished ? 'Published' : ''].filter(Boolean).join(' + ');
-      const label = record.year + ' · ' + record.jurisdiction + (state ? ' · ' + state : '');
+      const kind = record.edition?.jurisdictionType === 'state' ? 'State Govt' : 'Central Govt';
+      const label = record.year + ' · ' + record.jurisdiction + ' · ' + kind + (state ? ' · ' + state : '');
       select.add(new Option(label,record.id));
     });
     if (savedRecords.some(item => item.id === previous)) select.value = previous;
@@ -766,6 +844,8 @@
     $('holidayLocation').value = '';
     $('holidayOfficeTitle').value = 'CENTRAL GOVERNMENT OFFICES';
     $('holidayOfficeCode').value = '';
+    $('holidayJurisdictionPreset').value = '';
+    $('holidayGovernmentType').value = 'central';
     $('holidaySourceUrl').value = '';
     $('holidaySourceLabel').value = 'Official holiday list';
     $('holidaySourceReference').value = '';
@@ -813,6 +893,7 @@
   function initialise(options) {
     request = options.request;
     onDirty = typeof options.onDirty === 'function' ? options.onDirty : null;
+    populateJurisdictionPresets();
     $('holidayFile').addEventListener('change', event => {
       const file = event.target.files && event.target.files[0];
       if (file) {
@@ -855,8 +936,13 @@
     $('holidayDownloadA4').addEventListener('click',() => download('a4').catch(error => setStatus(error.message,true)));
     $('holidayDownloadA3').addEventListener('click',() => download('a3').catch(error => setStatus(error.message,true)));
     $('holidayPublish').addEventListener('click',() => publish().catch(error => setStatus(error.message,true)));
+    $('holidayJurisdictionPreset').addEventListener('change', applyJurisdictionDefaults);
+    $('holidayGovernmentType').addEventListener('change', applyJurisdictionDefaults);
     $('holidayLocation').addEventListener('input',() => {
-      $('holidayOfficeCode').value = slug($('holidayLocation').value);
+      const selected = JURISDICTIONS.find(item => item.slug === $('holidayJurisdictionPreset').value);
+      if (selected && $('holidayLocation').value.trim() !== selected.name) $('holidayJurisdictionPreset').value = 'custom';
+      const location = $('holidayLocation').value.trim();
+      if (location) $('holidayOfficeCode').value = (slug(location) || 'custom-location') + '-' + $('holidayGovernmentType').value;
       currentOffice = '';
       setDirty(true);
     });
