@@ -21,6 +21,7 @@ const navIcons = {
   home:'home',
   about:'user',
   projects:'grid',
+  work:'grid',
   interests:'grid',
   journal:'book',
   'travel & photos':'image',
