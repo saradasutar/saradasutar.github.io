@@ -17,12 +17,26 @@ function icon(name) {
   const path=document.createElementNS(svg.namespaceURI,'path'); path.setAttribute('d',icons[name]||icons.grid); svg.append(path); return svg;
 }
 document.querySelectorAll('.site-header [data-icon]').forEach(el=>el.replaceWith(icon(el.dataset.icon)));
+const navIcons = {
+  home:'home',
+  about:'user',
+  projects:'grid',
+  interests:'grid',
+  journal:'book',
+  'travel & photos':'image',
+  resources:'calendar',
+  'india tools':'calendar'
+};
+document.querySelectorAll('.site-header .site-nav a').forEach(link=>{
+  const name=navIcons[link.textContent.trim().toLowerCase()];
+  if(name&&!link.querySelector('.glyph'))link.prepend(icon(name));
+});
 const actions = document.querySelector('.site-header .sidebar-actions');
 if (actions && !document.getElementById('siteAdminLink')) {
   const link = document.createElement('a');
   link.id = 'siteAdminLink';
   link.className = 'rail-action site-admin-link';
-  link.href = './admin.html';
+  link.href = '/admin.html';
   link.setAttribute('aria-label', 'Admin sign-in to manage site content');
   link.setAttribute('rel', 'nofollow');
   link.textContent = 'Manage site';

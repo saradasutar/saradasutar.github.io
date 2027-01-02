@@ -908,6 +908,214 @@ body.personal-page.dark .portfolio-library-mark {
   .portfolio-card:hover, .portfolio-card:focus-within { transform: none; }
 }
 
+/* Keep the portfolio focused and give wide screens a persistent navigation rail. */
+.calendar-home main.personal-home {
+  gap: clamp(24px, 3vw, 42px);
+  padding-top: clamp(18px, 2.5vw, 34px);
+}
+.calendar-home .personal-hero {
+  min-height: min(560px, calc(100svh - 180px));
+  border-radius: 22px;
+}
+.calendar-home .personal-hero-copy { padding: clamp(30px, 4vw, 54px); }
+.calendar-home .personal-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(3.2rem, 5.4vw, 5.6rem);
+}
+.calendar-home .personal-lead { margin-top: 17px; }
+.calendar-home .personal-summary { margin-bottom: 14px; font-size: .9rem; }
+.calendar-home .personal-keywords { margin-top: 20px; }
+.calendar-home .personal-hero-photo { margin: 12px; }
+.calendar-home .personal-about { padding: clamp(20px, 2.6vw, 30px); }
+.calendar-home .home-explore-card { min-height: 176px; padding: 15px; }
+.calendar-home .home-explore-mark { margin-bottom: 13px; }
+.calendar-home .personal-resources { padding: clamp(18px, 2.4vw, 27px); }
+
+@media (min-width: 1200px) {
+  body.with-site-sidebar { padding-inline-start: 252px !important; }
+  body.with-site-sidebar .dashboard-chrome {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: 252px;
+    height: 100dvh;
+    background: #102b26;
+    box-shadow: 9px 0 30px rgba(13, 32, 25, .1);
+  }
+  .with-site-sidebar .premium-sidebar.site-header {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    padding: 24px 14px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid #315146;
+    color: #f6f3e9;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(84, 125, 92, .35), transparent 38%),
+      linear-gradient(180deg, #16382f 0%, #102b26 70%);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .with-site-sidebar .site-header .sidebar-brand-row {
+    min-width: 0;
+    padding: 2px 3px 22px;
+    border-bottom: 1px solid #ffffff20;
+  }
+  .with-site-sidebar .site-header .brand {
+    gap: 11px;
+    color: #f8f5eb;
+    font-size: 1.08rem;
+  }
+  .with-site-sidebar .site-header .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-color: #f4ddb6;
+    color: #17382e;
+    background: #f1d29e;
+  }
+  .with-site-sidebar .site-header .site-nav {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 5px;
+    margin: 20px 0 18px;
+    overflow: visible;
+  }
+  .with-site-sidebar .site-header .site-nav::before {
+    margin: 0 10px 8px;
+    color: #a9c5b0;
+    content: "EXPLORE";
+    font-size: .62rem;
+    font-weight: 850;
+    letter-spacing: .16em;
+  }
+  .with-site-sidebar .site-header .site-nav a {
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 43px;
+    padding: 8px 10px;
+    border-color: transparent;
+    border-radius: 10px;
+    color: #d8e4da;
+    font-size: .86rem;
+    white-space: normal;
+  }
+  .with-site-sidebar .site-header .site-nav a .glyph { width: 18px; height: 18px; flex: none; }
+  .with-site-sidebar .site-header .site-nav a:hover,
+  .with-site-sidebar .site-header .site-nav a[aria-current] {
+    border-color: #668170;
+    color: #fffaf0;
+    background: #ffffff13;
+  }
+  .with-site-sidebar .site-header .site-nav a[aria-current]::before { display: none; }
+  .with-site-sidebar .site-header .sidebar-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #ffffff20;
+  }
+  .with-site-sidebar .site-header .rail-action {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 43px;
+    padding: 8px 10px;
+    border-color: #ffffff30;
+    border-radius: 10px;
+    color: #e6eee5;
+    background: #ffffff08;
+    font-size: .8rem;
+    text-decoration: none;
+  }
+  .with-site-sidebar .site-header .rail-action:hover {
+    border-color: #8da995;
+    background: #ffffff16;
+  }
+  .with-site-sidebar .site-header .site-admin-link,
+  .calendar-home .site-header .site-admin-link {
+    border-color: #f4ddb6;
+    color: #19372c;
+    background: #f1d29e;
+  }
+  .with-site-sidebar .site-header .site-admin-link:hover,
+  .calendar-home .site-header .site-admin-link:hover { background: #ffe4b9; }
+  .with-site-sidebar.dark .site-header .site-admin-link {
+    border-color: #f4ddb6;
+    color: #19372c;
+    background: #f1d29e;
+  }
+  .with-site-sidebar .site-search-trigger {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 43px;
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-color: #ffffff30;
+    color: #e6eee5;
+    background: #ffffff08;
+    text-align: left;
+  }
+  .with-site-sidebar .site-search-trigger:hover {
+    border-color: #8da995;
+    background: #ffffff16;
+    transform: none;
+  }
+  .with-site-sidebar .site-search-trigger kbd {
+    margin-left: auto;
+    border-color: #ffffff30;
+    color: #d0ded2;
+    background: #ffffff0d;
+  }
+  .calendar-home main.personal-home {
+    max-width: 1320px;
+    padding: 26px clamp(24px, 3vw, 42px) 36px;
+  }
+  .calendar-home .personal-hero {
+    grid-template-columns: minmax(0, 1.04fr) minmax(300px, .96fr);
+    min-height: min(540px, calc(100svh - 220px));
+    border-radius: 21px;
+  }
+  .calendar-home .personal-hero-copy { padding: clamp(30px, 3.2vw, 48px); }
+  .calendar-home .personal-hero h1 { font-size: clamp(3.15rem, 4.8vw, 5.25rem); }
+  .calendar-home .personal-hero-photo { margin: 12px; }
+  .calendar-home .personal-about { grid-template-columns: .46fr 1.54fr; }
+  .calendar-home .home-explore-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .calendar-home .home-explore-card { min-height: 176px; padding: 15px; }
+  .calendar-home .personal-resources { padding: 22px; }
+  body.personal-page main.personal-page-main {
+    max-width: 1320px;
+    padding-inline: clamp(24px, 3vw, 42px);
+  }
+  body.blog-page .page-shell,
+  body.calendar-library .page-shell { max-width: 1320px; }
+  .personal-page .dashboard-chrome,
+  body.blog-page .dashboard-chrome,
+  body.calendar-library .dashboard-chrome { background: transparent; }
+}
+@media (max-width: 760px) {
+  .calendar-home .personal-hero { min-height: 0; }
+  .calendar-home .personal-hero-copy { padding: 26px 21px 21px; }
+  .calendar-home .personal-hero h1 { font-size: clamp(3.1rem, 12vw, 4.5rem); }
+  .calendar-home .personal-hero-photo { margin: 0 10px 10px; }
+  .calendar-home .home-explore-card { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .calendar-home .home-explore-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .with-site-sidebar .site-header .site-nav a { transition: none; }
+}
+
 /* A more distinctive, editorial homepage while preserving the shared site system. */
 body.calendar-home {
   --bg: #f3f1e9;
@@ -1137,4 +1345,44 @@ body.calendar-home {
 @media (prefers-reduced-motion: reduce) {
   .calendar-home .home-explore-card { transition: none; }
   .calendar-home .home-explore-card:hover { transform: none; }
+}
+
+/* Keep the later editorial theme from restoring the oversized original spacing. */
+.calendar-home main.personal-home {
+  gap: clamp(24px, 3vw, 42px);
+  padding-top: clamp(18px, 2.5vw, 34px);
+}
+.calendar-home .personal-hero {
+  min-height: min(560px, calc(100svh - 180px));
+  border-radius: 22px;
+}
+.calendar-home .personal-hero-copy { padding: clamp(30px, 4vw, 54px); }
+.calendar-home .personal-hero h1 { font-size: clamp(3.2rem, 5.4vw, 5.6rem); }
+.calendar-home .personal-lead { margin-top: 17px; }
+.calendar-home .personal-summary { margin-bottom: 14px; font-size: .9rem; }
+.calendar-home .personal-keywords { margin-top: 20px; }
+.calendar-home .personal-hero-photo { margin: 12px; }
+.calendar-home .personal-about { padding: clamp(20px, 2.6vw, 30px); }
+.calendar-home .home-explore-card { min-height: 176px; padding: 15px; }
+.calendar-home .home-explore-mark { margin-bottom: 13px; }
+.calendar-home .personal-resources { padding: clamp(18px, 2.4vw, 27px); }
+@media (min-width: 1200px) {
+  .calendar-home main.personal-home { gap: 28px; padding: 26px clamp(24px, 3vw, 42px) 36px; }
+  .calendar-home .personal-hero { min-height: min(540px, calc(100svh - 220px)); }
+  .calendar-home .personal-hero-copy { padding: clamp(30px, 3.2vw, 48px); }
+  .calendar-home .personal-hero h1 { font-size: clamp(3.15rem, 4.8vw, 5.25rem); }
+  .calendar-home .personal-about { grid-template-columns: .46fr 1.54fr; }
+  .calendar-home .home-explore-card { min-height: 176px; padding: 15px; }
+  .calendar-home .personal-resources { padding: 22px; }
+}
+@media (max-width: 760px) {
+  .calendar-home main.personal-home { gap: 22px; padding-top: 16px; }
+  .calendar-home .personal-hero { min-height: 0; }
+  .calendar-home .personal-hero-copy { padding: 26px 21px 21px; }
+  .calendar-home .personal-hero h1 { font-size: clamp(3.1rem, 12vw, 4.5rem); }
+  .calendar-home .personal-hero-photo { margin: 0 10px 10px; }
+  .calendar-home .home-explore-card { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .calendar-home .home-explore-grid { grid-template-columns: minmax(0, 1fr); }
 }
