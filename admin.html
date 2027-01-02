@@ -116,7 +116,7 @@
   <div class="holiday-studio-intro">
     <div class="holiday-studio-kicker">YEARLY CALENDAR WORKSHOP</div>
     <h2 id="holidayStudioTitle">Holiday Calendar Studio</h2>
-    <p>Import a yearly holiday list for any state, city, department or office. Review the dates, create a one-page year-at-a-glance calendar, then download A4/A3 or publish both editions to the public calendar library.</p>
+    <p>Select a State/UT and choose Central Government or State Government, then import that jurisdiction’s yearly holiday list. Review the dates and generate matching A4/A3 calendars.</p>
   </div>
 
   <div class="holiday-studio-card">
@@ -154,7 +154,9 @@
     <h3 id="holidayDetailsTitle">2. Calendar details and print settings</h3>
     <div class="holiday-studio-form-grid">
       <label>Calendar year<input id="holidayYear" type="number" min="2000" max="2100" value="2027" required></label>
-      <label>Location / jurisdiction<input id="holidayLocation" maxlength="90" placeholder="e.g. Karnataka, Delhi / New Delhi, Odisha" required></label>
+      <label>Choose State / Union Territory<select id="holidayJurisdictionPreset" required><option value="">Choose a State / UT…</option></select></label>
+      <label>Government calendar type<select id="holidayGovernmentType"><option value="central">Central Government offices</option><option value="state">State Government offices</option></select></label>
+      <label>Location / jurisdiction<input id="holidayLocation" maxlength="90" placeholder="Choose above or enter a custom location" required></label>
       <label class="span-2">Heading for the organisation<input id="holidayOfficeTitle" maxlength="140" value="CENTRAL GOVERNMENT OFFICES" placeholder="e.g. CENTRAL GOVERNMENT OFFICES"></label>
       <label>Location ID<input id="holidayOfficeCode" maxlength="70" placeholder="e.g. karnataka, delhi, odisha"><small class="muted">Use a unique ID for each office/year. For separate lists in one state, use IDs such as karnataka-central and karnataka-state.</small></label>
       <label>Source / issuing authority<input id="holidaySourceLabel" maxlength="120" value="Official holiday list" placeholder="e.g. DoPT Office Memorandum"></label>
@@ -363,7 +365,7 @@
 <script src="./dashboard-layout.js?v=2"></script>
 <script src="./blog/blog-ui.js?v=3"></script>
 <script src="./blog/blog-admin.js?v=3"></script>
-<script src="./holiday-studio.js?v=4"></script>
+<script src="./holiday-studio.js?v=5"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
