@@ -587,3 +587,223 @@ body.personal-page { --bg:#f7f5ef; --surface:#fffefa; --ink:#20392f; --muted:#5b
   .home-calendar-details>summary { min-height:48px; padding:13px; }
 }
 @media(prefers-reduced-motion:reduce) { .home-explore-card { transition:none; } .home-explore-card:hover { transform:none; } }
+
+
+/* Site-wide dark theme for the personal pages, travel collection and Journal. */
+body.with-site-sidebar.dark {
+  color-scheme: dark;
+  background: #14251f;
+  color: #edf2e9;
+}
+body.with-site-sidebar.dark .dashboard-chrome,
+body.with-site-sidebar.dark .premium-sidebar.site-header {
+  background: rgba(20,37,31,.97);
+  border-color: #3b5146;
+}
+body.with-site-sidebar.dark .premium-sidebar.site-header .brand,
+body.with-site-sidebar.dark .site-header .site-nav a {
+  color: #e6eee5;
+}
+body.with-site-sidebar.dark .site-header .site-nav a:hover,
+body.with-site-sidebar.dark .site-header .site-nav a[aria-current] {
+  color: #fff9ed;
+  background: #294438;
+  border-color: #3b5a49;
+}
+body.with-site-sidebar.dark .site-header .brand-mark {
+  color: #203a2e;
+  background: #ead5ad;
+  border-color: #f3ddb7;
+}
+body.with-site-sidebar.dark .site-header .rail-action {
+  color: #e0e9df;
+  border-color: #486052;
+}
+body.with-site-sidebar.dark .site-header .rail-action:hover {
+  background: #294438;
+  border-color: #65816f;
+}
+body.with-site-sidebar.dark .site-search-trigger {
+  color: #e5eee5;
+  background: #20372d;
+  border-color: #456052;
+}
+body.with-site-sidebar.dark .site-search-trigger kbd {
+  color: #cbd9ce;
+  background: #263d32;
+  border-color: #4a6254;
+}
+
+body.personal-page.dark {
+  --bg: #14251f;
+  --surface: #1c3028;
+  --ink: #edf2e9;
+  --muted: #bdcabe;
+  --line: #3c5147;
+  background: var(--bg);
+  color: var(--ink);
+}
+body.personal-page.dark .page-intro-grid,
+body.personal-page.dark .projects-hero {
+  background: linear-gradient(125deg,#1b3028,#20382d);
+  border-color: #3a5446;
+}
+body.personal-page.dark .personal-page-main h1,
+body.personal-page.dark .about-story h2,
+body.personal-page.dark .about-principles h2,
+body.personal-page.dark .about-connect h2,
+body.personal-page.dark .personal-section-heading h2,
+body.personal-page.dark .interest-card h3,
+body.personal-page.dark .portfolio-card h3 {
+  color: #f1f1e7;
+}
+body.personal-page.dark .personal-page-main h1 em { color: #e3c18f; }
+body.personal-page.dark .personal-lead { color: #d9e6d9; }
+body.personal-page.dark .personal-summary,
+body.personal-page.dark .about-story-grid>div p,
+body.personal-page.dark .personal-section-heading>p,
+body.personal-page.dark .about-connect p,
+body.personal-page.dark .interest-card p,
+body.personal-page.dark .portfolio-card>p,
+body.personal-page.dark .milestone-description {
+  color: #bdcabe;
+}
+body.personal-page.dark .personal-eyebrow,
+body.personal-page.dark .section-kicker { color: #a8b99f; }
+body.personal-page.dark .interest-card,
+body.personal-page.dark .portfolio-card,
+body.personal-page.dark .about-connect,
+body.personal-page.dark .future-photo-grid figure,
+body.personal-page.dark .future-project-grid figure,
+body.personal-page.dark .milestone-card {
+  color: #eaf0e7;
+  background: #1d3229;
+  border-color: #3b5144;
+}
+body.personal-page.dark .about-principles {
+  color: #eaf0e7;
+  background: #263d31;
+  border-color: #405849;
+}
+body.personal-page.dark .principle-list>div,
+body.personal-page.dark .portfolio-card-bottom,
+body.personal-page.dark .milestone-list article {
+  border-color: #405849;
+}
+body.personal-page.dark .principle-list strong,
+body.personal-page.dark .milestone-title,
+body.personal-page.dark .future-project-grid figcaption strong {
+  color: #eaf0e7;
+}
+body.personal-page.dark .principle-list span,
+body.personal-page.dark .future-photo-grid figcaption,
+body.personal-page.dark .future-project-grid figcaption {
+  color: #bdcabe;
+}
+body.personal-page.dark .portfolio-tags span {
+  color: #d0dfd0;
+  background: #263d31;
+  border-color: #405849;
+}
+body.personal-page.dark .portfolio-status,
+body.personal-page.dark .portfolio-card-bottom a,
+body.personal-page.dark .about-connect-actions .personal-secondary,
+body.personal-page.dark .personal-footer a {
+  color: #c4dfc8;
+}
+body.personal-page.dark .personal-footer {
+  color: #bdcabe;
+  border-color: #3b5144;
+}
+body.personal-page.dark .personal-footer strong { color: #f1f1e7; }
+body.personal-page.dark .milestone-section,
+body.personal-page.dark .home-journal {
+  background: linear-gradient(135deg,#1a3027,#20382d);
+  border-color: #3b5144;
+}
+body.personal-page.dark .home-journal-card {
+  color: #edf2e9;
+  background: #1d3229;
+  border-color: #3b5144;
+}
+body.personal-page.dark .home-journal-card h3 { color: #f1f1e7; }
+body.personal-page.dark .home-journal-card p,
+body.personal-page.dark .home-journal-heading-side p { color: #bdcabe; }
+
+body.travel-page.dark { background: #14251f; color: #edf2e9; }
+body.travel-page.dark .travel-hero {
+  background: linear-gradient(125deg,#1b3028,#20382d);
+  border-color: #3a5446;
+}
+body.travel-page.dark .travel-hero-copy h1,
+body.travel-page.dark .travel-section-heading h2,
+body.travel-page.dark .travel-note h2 { color: #f1f1e7; }
+body.travel-page.dark .travel-lead { color: #d9e6d9; }
+body.travel-page.dark .travel-intro,
+body.travel-page.dark .travel-section-description,
+body.travel-page.dark .travel-status,
+body.travel-page.dark .travel-count,
+body.travel-page.dark .travel-note p:not(.section-kicker) { color: #bdcabe; }
+body.travel-page.dark .travel-hero-link,
+body.travel-page.dark .travel-back-link,
+body.travel-page.dark .travel-card-read,
+body.travel-page.dark .travel-note>a { color: #c4dfc8; }
+body.travel-page.dark .travel-search,
+body.travel-page.dark .travel-card,
+body.travel-page.dark .travel-more,
+body.travel-page.dark .travel-retry {
+  color: #edf2e9;
+  background: #1d3229;
+  border-color: #3b5144;
+}
+body.travel-page.dark .travel-search input { color: #edf2e9; }
+body.travel-page.dark .travel-search input::placeholder { color: #9eafa3; }
+body.travel-page.dark .travel-card-body h3 { color: #f1f1e7; }
+body.travel-page.dark .travel-card-body p { color: #bdcabe; }
+body.travel-page.dark .travel-note {
+  background: #263d31;
+  border-color: #405849;
+}
+body.travel-page.dark .travel-note-mark { background: #1d3229; color: #e3c18f; }
+
+body.blog-page.dark {
+  --blog-ink: #edf2e9;
+  --blog-muted: #bdcabe;
+  --blog-border: #3c5147;
+  --blog-accent: #b5d9bd;
+  --blog-surface: #1d3229;
+  background: #14251f;
+  color: var(--blog-ink);
+}
+body.blog-page.dark .blog-card,
+body.blog-page.dark .blog-article,
+body.blog-page.dark .blog-status,
+body.blog-page.dark .blog-photo-viewer {
+  color: #edf2e9;
+  background: #1d3229;
+  border-color: #3c5147;
+}
+body.blog-page.dark .blog-card-text p,
+body.blog-page.dark .blog-text,
+body.blog-page.dark .blog-footer,
+body.blog-page.dark .blog-gallery figcaption,
+body.blog-page.dark .blog-post-cover figcaption {
+  color: #bdcabe;
+}
+body.blog-page.dark .blog-article-head { background: linear-gradient(135deg,#193c32,#102b26); }
+body.blog-page.dark .blog-category {
+  color: #d5ead9;
+  background: #294438;
+}
+body.blog-page.dark .blog-filters button,
+body.blog-page.dark .blog-button {
+  color: #e4eee4;
+  background: #20382d;
+  border-color: #496052;
+}
+body.blog-page.dark .blog-filters button[aria-pressed='true'] {
+  color: #13271e;
+  background: #b5d9bd;
+  border-color: #b5d9bd;
+}
+body.blog-page.dark .blog-footer { border-color: #3c5147; }
