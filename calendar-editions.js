@@ -108,7 +108,7 @@
 
   function bindSelection(office, year, editions, update) {
     const params = new URLSearchParams(location.search);
-    const offices = new Map(editions.map(item => [item.office, item.shortName]));
+    const offices = new Map(editions.map(item => [item.office, item.displayName || item.shortName]));
     for (const [id, name] of offices) office.add(new Option(name, id));
     if (offices.has(params.get('office'))) office.value = params.get('office');
     office.disabled = year.disabled = false;
