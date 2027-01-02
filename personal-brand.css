@@ -1487,3 +1487,200 @@ body.personal-page.dark .personal-photo-collection-heading h2 { color:#f1f1e7; }
   .personal-photo-grid img { height:100%; min-height:130px; aspect-ratio:auto; }
   .personal-photo-grid figcaption { align-content:center; padding:11px 12px; }
 }
+
+
+/* ===== Expressive two-theme system: airy colour in light, midnight contrast in dark ===== */
+:root{--ss-blue:#536bd8;--ss-violet:#8765d7;--ss-coral:#e1816d;--ss-teal:#269e91;--ss-amber:#d39a3e;--ss-ease:180ms ease}
+
+/* Homepage dashboard — LIGHT */
+body.calendar-home:not(.dark){color-scheme:light;--bg:#f2f5fc;--surface:#fff;--ink:#1d2b46;--muted:#63718a;--line:#dce4f2;--primary:#536bd8;--soft:#edf0ff;--soft-ink:#4055b8;background:radial-gradient(ellipse at 7% 3%,#6f8df51c,transparent 31%),radial-gradient(ellipse at 94% 23%,#42bda51a,transparent 27%),#f2f5fc}
+body.calendar-home:not(.dark) .dashboard-chrome{background:#ffffffed;border-bottom:1px solid #dfe6f3;box-shadow:0 5px 22px #25396510}
+body.calendar-home:not(.dark) .premium-sidebar.site-header{color:#263653;background:linear-gradient(100deg,#fff,#f5f8ff);border-color:#dce4f2}
+body.calendar-home:not(.dark) .site-header .brand{color:#263653}
+body.calendar-home:not(.dark) .site-header .brand-mark{color:#fff;background:linear-gradient(135deg,#536bd8,#8160d0);border-color:#8292e1;box-shadow:0 4px 11px #536bd82e}
+body.calendar-home:not(.dark) .site-header .site-nav a{color:#53627c}
+body.calendar-home:not(.dark) .site-header .site-nav a:hover{color:#344bb1;background:#edf0ff;border-color:#dce2ff}
+body.calendar-home:not(.dark) .site-header .site-nav a[aria-current]{color:#3349ad;background:#e9edff;border-color:#d3dcff;box-shadow:inset 0 -2px #667ce5}
+body.calendar-home:not(.dark) .site-header .rail-action{color:#495b83;background:#f6f8ff;border-color:#dce4f2}
+body.calendar-home:not(.dark) .site-header .rail-action:hover{color:#3349ad;background:#edf0ff;border-color:#bfcaf5}
+body.calendar-home:not(.dark) .site-admin-link{color:#805019;background:#fff5e4;border-color:#f0d6a7}
+
+/* Main hero — pastel blue, violet and teal with readable dark typography. */
+body.calendar-home:not(.dark) .personal-hero{border:1px solid #d7e1f6;background:radial-gradient(ellipse at 4% 0%,#718df52b,transparent 43%),radial-gradient(ellipse at 91% 100%,#50c4b129,transparent 42%),linear-gradient(118deg,#f5f7ff,#f0efff 48%,#e9f8f4);box-shadow:0 18px 48px #3a4e931a}
+body.calendar-home:not(.dark) .personal-hero-copy{color:#1d2b46}
+body.calendar-home:not(.dark) .personal-eyebrow{color:#5369c9}
+body.calendar-home:not(.dark) .personal-hero h1{color:#202e4b}
+body.calendar-home:not(.dark) .personal-hero h1 em{background:linear-gradient(95deg,#5268d8,#8b62d6 62%,#229d91);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.calendar-home:not(.dark) .personal-lead{color:#354767}
+body.calendar-home:not(.dark) .personal-summary{color:#62718b}
+body.calendar-home:not(.dark) .personal-hero-actions .personal-primary{color:#fff;background:linear-gradient(110deg,#5268d8,#765fce);border:1px solid #5268d8;box-shadow:0 7px 16px #5268d838}
+body.calendar-home:not(.dark) .personal-hero-actions .personal-secondary{color:#38547a;background:#ffffffa8;border:1px solid #d5def2}
+body.calendar-home:not(.dark) .personal-keywords span{color:#46597b;background:#ffffffc7;border:1px solid #d9e2f2}
+body.calendar-home:not(.dark) .personal-hero-photo{border:1px solid #ffffffd9;box-shadow:0 12px 27px #27376626}
+
+/* Section surfaces and cards use four controlled accent families. */
+body.calendar-home:not(.dark) .personal-about{border:1px solid #dfe6f3;border-radius:17px;background:linear-gradient(105deg,#fff,#f7f9ff);box-shadow:0 9px 26px #2b3f710e}
+body.calendar-home:not(.dark) .personal-about .section-kicker,body.calendar-home:not(.dark) .personal-section-heading .section-kicker{color:#6474ce}
+body.calendar-home:not(.dark) .personal-about h2,body.calendar-home:not(.dark) .personal-section-heading h2{color:#202e4b}
+body.calendar-home:not(.dark) .personal-about p,body.calendar-home:not(.dark) .personal-section-heading>p{color:#64718a}
+body.calendar-home:not(.dark) .home-explore-card{position:relative;overflow:hidden;border:1px solid #dfe5f1;border-radius:16px;background:#fff;box-shadow:0 7px 20px #2c3e690e;transition:transform var(--ss-ease),box-shadow var(--ss-ease),border-color var(--ss-ease)}
+body.calendar-home:not(.dark) .home-explore-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--card-accent,#536bd8)}
+body.calendar-home:not(.dark) .home-explore-card:nth-child(1){--card-accent:#667be2;--card-soft:#eef0ff;--card-ink:#4257bc}
+body.calendar-home:not(.dark) .home-explore-card:nth-child(2){--card-accent:#e58a70;--card-soft:#fff0eb;--card-ink:#b95e49}
+body.calendar-home:not(.dark) .home-explore-card:nth-child(3){--card-accent:#2aa694;--card-soft:#e7f7f3;--card-ink:#218475}
+body.calendar-home:not(.dark) .home-explore-card:nth-child(4){--card-accent:#9872d8;--card-soft:#f2edff;--card-ink:#7856bf}
+body.calendar-home:not(.dark) .home-explore-card:hover{transform:translateY(-4px);border-color:var(--card-accent);box-shadow:0 14px 28px #2c3e691c}
+body.calendar-home:not(.dark) .home-explore-mark{color:var(--card-ink);background:var(--card-soft);border:1px solid #dfe2f1}
+body.calendar-home:not(.dark) .home-explore-label,body.calendar-home:not(.dark) .home-explore-link{color:var(--card-ink)}
+body.calendar-home:not(.dark) .home-explore-card h3{color:#202e4b}
+body.calendar-home:not(.dark) .home-explore-card p{color:#66738b}
+body.calendar-home:not(.dark) .personal-resources{border:1px solid #dfe5f2;border-radius:18px;background:linear-gradient(125deg,#f7f8ff,#f0f7fb 56%,#f2fbf8)}
+body.calendar-home:not(.dark) .resource-quicklinks>a{background:#fff;border-color:#dfe5f0;color:#344968;box-shadow:0 4px 12px #2c3e690b}
+body.calendar-home:not(.dark) .resource-quicklinks>a:nth-child(1) .resource-icon{color:#4259c1;background:#edf0ff}
+body.calendar-home:not(.dark) .resource-quicklinks>a:nth-child(2) .resource-icon{color:#b65d46;background:#fff0ea}
+body.calendar-home:not(.dark) .resource-quicklinks>a:nth-child(3) .resource-icon{color:#168878;background:#e5f7f2}
+body.calendar-home:not(.dark) .resource-quicklinks>a:nth-child(4) .resource-icon{color:#805bbb;background:#f1ebff}
+body.calendar-home:not(.dark) .resource-quicklinks>a:hover{border-color:#aebbe9;background:#fff;box-shadow:0 8px 18px #2c3e6917}
+body.calendar-home:not(.dark) .resource-quicklinks small{color:#748198}
+body.calendar-home:not(.dark) .home-calendar-details{border-color:#dfe5f2;background:#fff;color:#334563}
+body.calendar-home:not(.dark) .dopt-calendar-card,body.calendar-home:not(.dark) .rail-card,body.calendar-home:not(.dark) .leave-planner-card{color:#202e4b;border-color:#dce4f2;background:#fff;box-shadow:0 8px 24px #2c3e690e}
+body.calendar-home:not(.dark) .dopt-calendar-head h2{color:#263b61}
+body.calendar-home:not(.dark) .dopt-month-agenda{background:#f4f7fd;border-color:#e0e7f3}
+body.calendar-home:not(.dark) .dopt-agenda-title{color:#405782}
+body.calendar-home:not(.dark) .dopt-day.is-today{outline-color:#6379dc}
+body.calendar-home:not(.dark) .dopt-day.is-selected{background:#536bd4;color:#fff;border-color:#536bd4}
+body.calendar-home:not(.dark) .leave-planner-card{background:linear-gradient(130deg,#eaf8f6,#f7f8ff 64%,#fff)}
+body.calendar-home:not(.dark) .leave-metrics>div:nth-child(1){background:#eff2ff;border-color:#dce2ff}
+body.calendar-home:not(.dark) .leave-metrics>div:nth-child(2){background:#fff1eb;border-color:#f8ddd2}
+body.calendar-home:not(.dark) .leave-metrics>div:nth-child(3){background:#e9f8f4;border-color:#cfece3}
+body.calendar-home:not(.dark) .leave-metrics .leave-highlight{background:linear-gradient(135deg,#5268d8,#7861d1);border-color:#5268d8}
+body.calendar-home:not(.dark) footer.personal-footer{border-color:#dce4f2;color:#748198}
+body.calendar-home:not(.dark) .personal-footer strong{color:#273a5e}
+
+/* Homepage dashboard — TRUE DARK: midnight navy, indigo and teal. */
+body.calendar-home.dark{color-scheme:dark;--bg:#0b1220;--surface:#151f32;--ink:#edf2ff;--muted:#b2bfd6;--line:#2d3b57;--primary:#aab8ff;--soft:#263452;--soft-ink:#e0e6ff;background:radial-gradient(ellipse at 5% 4%,#5c71d82e,transparent 34%),radial-gradient(ellipse at 95% 26%,#22a1961f,transparent 26%),#0b1220}
+body.calendar-home.dark .dashboard-chrome{background:#0d1524f0;border-bottom:1px solid #293853;box-shadow:0 6px 24px #0004}
+body.calendar-home.dark .premium-sidebar.site-header{color:#e9efff;background:linear-gradient(100deg,#101a2d,#17233b);border-color:#2a3a59}
+body.calendar-home.dark .site-header .brand{color:#f0f3ff}
+body.calendar-home.dark .site-header .brand-mark{color:#111a30;background:linear-gradient(135deg,#f0bc78,#eaa2a3);border-color:#f3d0a4}
+body.calendar-home.dark .site-header .site-nav a{color:#b9c6df}
+body.calendar-home.dark .site-header .site-nav a:hover,body.calendar-home.dark .site-header .site-nav a[aria-current]{color:#fff;background:#29395d;border-color:#5369a2}
+body.calendar-home.dark .site-header .rail-action{color:#dce5ff;background:#1a2943;border-color:#354867}
+body.calendar-home.dark .site-header .rail-action:hover{color:#fff;background:#29395c;border-color:#667bb9}
+body.calendar-home.dark .site-admin-link{color:#ffd49d;background:#382b2d;border-color:#70504f}
+body.calendar-home.dark .personal-hero{border:1px solid #374b78;background:radial-gradient(ellipse at 8% 0%,#6f84ff40,transparent 43%),radial-gradient(ellipse at 93% 100%,#24bca729,transparent 42%),linear-gradient(125deg,#111d37,#1b2442 53%,#172e3e);box-shadow:0 22px 60px #0005}
+body.calendar-home.dark .personal-hero h1{color:#f3f5ff}
+body.calendar-home.dark .personal-hero h1 em{background:linear-gradient(95deg,#a8b8ff,#d1aaff 58%,#8de4d5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.calendar-home.dark .personal-eyebrow{color:#aabaff}
+body.calendar-home.dark .personal-lead{color:#d8e2f5}
+body.calendar-home.dark .personal-summary{color:#afbdd5}
+body.calendar-home.dark .personal-hero-actions .personal-primary{color:#10182c;background:linear-gradient(110deg,#a7b7ff,#c3a4f0);border-color:#a7b7ff;box-shadow:0 7px 20px #7987e93b}
+body.calendar-home.dark .personal-hero-actions .personal-secondary{color:#dce7ff;background:#1b2a47;border:1px solid #405579}
+body.calendar-home.dark .personal-keywords span{color:#d8e4fb;background:#1d2d49;border-color:#3b5075}
+body.calendar-home.dark .personal-about{border:1px solid #2d3e5e;background:linear-gradient(110deg,#151f33,#19263d);box-shadow:0 10px 26px #0003}
+body.calendar-home.dark .personal-about h2,body.calendar-home.dark .personal-section-heading h2{color:#f0f3ff}
+body.calendar-home.dark .personal-about p,body.calendar-home.dark .personal-section-heading>p{color:#b3bfd5}
+body.calendar-home.dark .personal-about .section-kicker,body.calendar-home.dark .personal-section-heading .section-kicker{color:#aebcff}
+body.calendar-home.dark .home-explore-card{position:relative;overflow:hidden;background:#151f33;border:1px solid #30415f;box-shadow:0 8px 22px #0003}
+body.calendar-home.dark .home-explore-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--card-accent,#aab8ff)}
+body.calendar-home.dark .home-explore-card:nth-child(1){--card-accent:#96a8ff;--card-soft:#27345b;--card-ink:#c7d0ff}
+body.calendar-home.dark .home-explore-card:nth-child(2){--card-accent:#f09a84;--card-soft:#49313a;--card-ink:#ffc1ae}
+body.calendar-home.dark .home-explore-card:nth-child(3){--card-accent:#62d2bf;--card-soft:#1e4648;--card-ink:#98ebdc}
+body.calendar-home.dark .home-explore-card:nth-child(4){--card-accent:#c3a2fa;--card-soft:#3a3155;--card-ink:#d9c2ff}
+body.calendar-home.dark .home-explore-card:hover{transform:translateY(-4px);border-color:var(--card-accent);box-shadow:0 15px 28px #0005}
+body.calendar-home.dark .home-explore-mark{color:var(--card-ink);background:var(--card-soft);border-color:#435178}
+body.calendar-home.dark .home-explore-label,body.calendar-home.dark .home-explore-link{color:var(--card-ink)}
+body.calendar-home.dark .home-explore-card h3{color:#f0f3ff}
+body.calendar-home.dark .home-explore-card p{color:#b5c1d7}
+body.calendar-home.dark .personal-resources{border:1px solid #2b3e60;background:linear-gradient(125deg,#172440,#172c3c 58%,#1d3038)}
+body.calendar-home.dark .resource-quicklinks>a{background:#111d32;border-color:#30415e;color:#e0e9ff;box-shadow:0 4px 12px #0003}
+body.calendar-home.dark .resource-quicklinks>a:nth-child(1) .resource-icon{color:#bec8ff;background:#29365f}
+body.calendar-home.dark .resource-quicklinks>a:nth-child(2) .resource-icon{color:#ffb8a4;background:#493039}
+body.calendar-home.dark .resource-quicklinks>a:nth-child(3) .resource-icon{color:#8ce2d2;background:#1c4645}
+body.calendar-home.dark .resource-quicklinks>a:nth-child(4) .resource-icon{color:#d5b9ff;background:#3b3156}
+body.calendar-home.dark .resource-quicklinks>a:hover{background:#1c2b46;border-color:#687fbb}
+body.calendar-home.dark .resource-quicklinks small{color:#9fadc7}
+body.calendar-home.dark .home-calendar-details{border-color:#30415f;background:#121e33;color:#dfe8ff}
+body.calendar-home.dark .dopt-calendar-card,body.calendar-home.dark .rail-card,body.calendar-home.dark .leave-planner-card{color:#eaf0ff;border-color:#2f4262;background:#151f33;box-shadow:0 9px 26px #0003}
+body.calendar-home.dark .dopt-calendar-head h2{color:#edf2ff}
+body.calendar-home.dark .dopt-month-agenda{background:#101a2d;border-color:#2b3e5c}
+body.calendar-home.dark .dopt-agenda-title{color:#c3d0ff}
+body.calendar-home.dark .dopt-day.is-today{outline-color:#9fb0ff}
+body.calendar-home.dark .dopt-day.is-selected{background:#697fe5;color:#fff;border-color:#8fa0f1}
+body.calendar-home.dark .leave-planner-card{background:linear-gradient(130deg,#163a3b,#1a2541 68%,#262342);border-color:#3d6571}
+body.calendar-home.dark .leave-metrics>div:nth-child(1){background:#202d53;border-color:#394b7a}
+body.calendar-home.dark .leave-metrics>div:nth-child(2){background:#432d39;border-color:#744b57}
+body.calendar-home.dark .leave-metrics>div:nth-child(3){background:#1b4543;border-color:#356c65}
+body.calendar-home.dark .leave-metrics .leave-highlight{background:linear-gradient(135deg,#6378dd,#9067c9);border-color:#8e86db}
+body.calendar-home.dark footer.personal-footer{border-color:#293a56;color:#aebbd0}
+body.calendar-home.dark .personal-footer strong{color:#f0f3ff}
+
+/* Shared navigation — light and dark are genuinely distinct. */
+body.with-site-sidebar:not(.dark) .premium-sidebar.site-header{color:#26334d;background:linear-gradient(100deg,#fff,#f5f8ff);border-bottom:1px solid #dce4f2;box-shadow:0 5px 22px #25396510}
+body.with-site-sidebar:not(.dark) .site-header .brand{color:#263654}
+body.with-site-sidebar:not(.dark) .site-header .brand-mark{color:#fff;background:linear-gradient(135deg,#536bd8,#8160d0);border-color:#8292e1}
+body.with-site-sidebar:not(.dark) .site-header .site-nav a{color:#53627c}
+body.with-site-sidebar:not(.dark) .site-header .site-nav a:hover,body.with-site-sidebar:not(.dark) .site-header .site-nav a[aria-current]{color:#344bb1;background:#edf0ff;border-color:#dce2ff}
+body.with-site-sidebar:not(.dark) .site-header .rail-action{color:#495b83;background:#f6f8ff;border-color:#dce4f2}
+body.with-site-sidebar.dark .premium-sidebar.site-header{color:#e9efff;background:linear-gradient(100deg,#101a2d,#17233b);border-bottom:1px solid #2a3a59;box-shadow:0 6px 24px #0004}
+body.with-site-sidebar.dark .site-header .brand{color:#f0f3ff}
+body.with-site-sidebar.dark .site-header .brand-mark{color:#111a30;background:linear-gradient(135deg,#f0bc78,#eaa2a3);border-color:#f3d0a4}
+body.with-site-sidebar.dark .site-header .site-nav a{color:#b9c6df}
+body.with-site-sidebar.dark .site-header .site-nav a:hover,body.with-site-sidebar.dark .site-header .site-nav a[aria-current]{color:#fff;background:#29395d;border-color:#5369a2}
+body.with-site-sidebar.dark .site-header .rail-action{color:#dce5ff;background:#1a2943;border-color:#354867}
+
+/* Editorial pages — bright pastel surfaces and accent-coloured cards in light mode. */
+body.personal-page:not(.dark),body.travel-page:not(.dark),body.blog-page:not(.dark){color:#24324c;background:radial-gradient(ellipse at 7% 0%,#6784e51a,transparent 29%),radial-gradient(ellipse at 94% 20%,#3eb7a214,transparent 25%),#f4f6fc}
+body.personal-page:not(.dark) .projects-hero,body.personal-page:not(.dark) .page-intro-grid,body.travel-page:not(.dark) .travel-hero,body.blog-page:not(.dark) .blog-hero{color:#23314c;border:1px solid #d8e2f4;background:radial-gradient(ellipse at 0% 0%,#718df524,transparent 45%),linear-gradient(120deg,#f8f9ff,#f0efff 56%,#eaf8f5);box-shadow:0 15px 38px #394b8b14}
+body.personal-page:not(.dark) .projects-hero h1,body.personal-page:not(.dark) .page-intro-grid h1,body.travel-page:not(.dark) .travel-hero-copy h1,body.blog-page:not(.dark) .blog-hero h1{color:#202e4b}
+body.personal-page:not(.dark) .projects-hero h1 em,body.personal-page:not(.dark) .page-intro-grid h1 em,body.travel-page:not(.dark) .travel-hero-copy h1 em,body.blog-page:not(.dark) .blog-hero h1 em{color:#6674d7}
+body.personal-page:not(.dark) .personal-lead,body.personal-page:not(.dark) .personal-summary,body.travel-page:not(.dark) .travel-lead,body.travel-page:not(.dark) .travel-intro,body.blog-page:not(.dark) .blog-hero p{color:#5f6d87}
+body.personal-page:not(.dark) .about-story h2,body.personal-page:not(.dark) .about-principles h2,body.personal-page:not(.dark) .portfolio-method h2,body.personal-page:not(.dark) .personal-section-heading h2,body.travel-page:not(.dark) .travel-section-heading h2,body.blog-page:not(.dark) .blog-browse h2{color:#202e4b}
+body.personal-page:not(.dark) .interest-card,body.personal-page:not(.dark) .work-approach-card{border:1px solid #dce4f2;background:#fff;box-shadow:0 7px 22px #2f42750d}
+body.personal-page:not(.dark) .interest-card:nth-child(4n+1){background:linear-gradient(145deg,#fff,#f0f2ff)}
+body.personal-page:not(.dark) .interest-card:nth-child(4n+2){background:linear-gradient(145deg,#fff,#fff2ed)}
+body.personal-page:not(.dark) .interest-card:nth-child(4n+3){background:linear-gradient(145deg,#fff,#eaf8f4)}
+body.personal-page:not(.dark) .interest-card:nth-child(4n){background:linear-gradient(145deg,#fff,#f4efff)}
+body.personal-page:not(.dark) .interest-mark{color:#566bc8;background:#edf0ff}
+body.personal-page:not(.dark) .interest-card h3,body.personal-page:not(.dark) .work-approach-card h3{color:#253553}
+body.personal-page:not(.dark) .interest-card p,body.personal-page:not(.dark) .work-approach-card p,body.personal-page:not(.dark) .about-story-grid>div p{color:#65728a}
+body.personal-page:not(.dark) .about-principles,body.personal-page:not(.dark) .about-connect,body.personal-page:not(.dark) .portfolio-method{border:1px solid #dce4f2;border-radius:17px;background:linear-gradient(120deg,#fff,#f2f6ff);padding:clamp(20px,3vw,30px)}
+body.personal-page:not(.dark) .about-connect h2{color:#253553}
+body.personal-page:not(.dark) .about-connect p{color:#64728a}
+body.travel-page:not(.dark) .travel-note{background:linear-gradient(115deg,#edf2ff,#effaf6);border-color:#d6e2f1}
+body.travel-page:not(.dark) .travel-card{border-color:#dce4f2;background:#fff;box-shadow:0 7px 20px #2f42750e}
+body.travel-page:not(.dark) .travel-card-body h3{color:#253553}
+body.blog-page:not(.dark) .blog-hero-primary{color:#fff;background:linear-gradient(110deg,#5268d8,#8061d0)}
+body.blog-page:not(.dark) .blog-hero-link{color:#5369c7}
+body.blog-page:not(.dark) .blog-card,body.blog-page:not(.dark) .blog-article,body.blog-page:not(.dark) .blog-card-feature{background:#fff;border-color:#dce4f2}
+body.calendar-library:not(.dark){color:#23314c;background:#f3f6fc}
+body.calendar-library:not(.dark) .calendar-library-hero{background:linear-gradient(120deg,#f4f6ff,#eaf7f4);border-color:#d8e2f4}
+body.calendar-library:not(.dark) .library-select{background:#fff;color:#314566;border-color:#dce4f2}
+body.calendar-library:not(.dark) .edition-downloads,body.calendar-library:not(.dark) .calendar-guide{background:#fff;border-color:#dce4f2}
+body.calendar-library:not(.dark) .calendar-library h1,body.calendar-library:not(.dark) .calendar-library h2,body.calendar-library:not(.dark) .calendar-library h3{color:#243555}
+
+/* Editorial pages — midnight dark, with clearly different surface and text values. */
+body.personal-page.dark,body.travel-page.dark,body.blog-page.dark,body.calendar-library.dark{color-scheme:dark;color:#e9efff;background:radial-gradient(ellipse at 7% 0%,#5d70cd29,transparent 31%),radial-gradient(ellipse at 94% 22%,#1e9d941a,transparent 26%),#0b1220}
+body.personal-page.dark .projects-hero,body.personal-page.dark .page-intro-grid,body.travel-page.dark .travel-hero,body.blog-page.dark .blog-hero,body.calendar-library.dark .calendar-library-hero{color:#edf2ff;border:1px solid #35496d;background:radial-gradient(ellipse at 4% 0%,#6f84ff33,transparent 46%),linear-gradient(120deg,#111d37,#1a2542 58%,#17353d);box-shadow:0 18px 46px #0004}
+body.personal-page.dark .projects-hero h1,body.personal-page.dark .page-intro-grid h1,body.travel-page.dark .travel-hero-copy h1,body.blog-page.dark .blog-hero h1{color:#f1f4ff}
+body.personal-page.dark .projects-hero h1 em,body.personal-page.dark .page-intro-grid h1 em,body.travel-page.dark .travel-hero-copy h1 em,body.blog-page.dark .blog-hero h1 em{color:#b6c3ff}
+body.personal-page.dark .personal-lead,body.personal-page.dark .personal-summary,body.travel-page.dark .travel-lead,body.travel-page.dark .travel-intro,body.blog-page.dark .blog-hero p{color:#bdc9df}
+body.personal-page.dark .about-story h2,body.personal-page.dark .about-principles h2,body.personal-page.dark .portfolio-method h2,body.personal-page.dark .personal-section-heading h2,body.travel-page.dark .travel-section-heading h2,body.blog-page.dark .blog-browse h2{color:#f0f3ff}
+body.personal-page.dark .interest-card,body.personal-page.dark .work-approach-card,body.travel-page.dark .travel-card,body.blog-page.dark .blog-card,body.blog-page.dark .blog-article,body.calendar-library.dark .edition-downloads,body.calendar-library.dark .calendar-guide{color:#e4ecff;background:#151f33;border-color:#304260;box-shadow:0 8px 22px #0003}
+body.personal-page.dark .interest-card:nth-child(4n+1){background:linear-gradient(145deg,#182441,#202b4b)}
+body.personal-page.dark .interest-card:nth-child(4n+2){background:linear-gradient(145deg,#2b202f,#34253b)}
+body.personal-page.dark .interest-card:nth-child(4n+3){background:linear-gradient(145deg,#162c33,#1b3a3b)}
+body.personal-page.dark .interest-card:nth-child(4n){background:linear-gradient(145deg,#24213c,#302949)}
+body.personal-page.dark .interest-mark{color:#c1ccff;background:#29365f}
+body.personal-page.dark .interest-card h3,body.personal-page.dark .work-approach-card h3,body.personal-page.dark .about-connect h2{color:#edf2ff}
+body.personal-page.dark .interest-card p,body.personal-page.dark .work-approach-card p,body.personal-page.dark .about-story-grid>div p,body.personal-page.dark .about-connect p{color:#b6c3d9}
+body.personal-page.dark .about-principles,body.personal-page.dark .about-connect,body.personal-page.dark .portfolio-method{border:1px solid #304260;border-radius:17px;background:linear-gradient(125deg,#17233c,#192f3b);padding:clamp(20px,3vw,30px)}
+body.travel-page.dark .travel-note{background:linear-gradient(115deg,#1c2948,#18363c);border-color:#354a6d}
+body.travel-page.dark .travel-card-body h3{color:#edf2ff}
+body.blog-page.dark .blog-hero-primary{color:#10182c;background:linear-gradient(110deg,#a7b7ff,#c3a4f0)}
+body.blog-page.dark .blog-hero-link{color:#c9d3ff}
+body.blog-page.dark .blog-browse{border-color:#304260}
+body.calendar-library.dark .calendar-library h1,body.calendar-library.dark .calendar-library h2,body.calendar-library.dark .calendar-library h3,body.calendar-library.dark .edition-info h2{color:#edf2ff}
+body.with-site-sidebar :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #8298f4;outline-offset:3px}
+body.dark.with-site-sidebar :is(a,button,input,select,textarea,summary):focus-visible{outline-color:#c0caff}
+@media(prefers-reduced-motion:reduce){body.calendar-home .home-explore-card,body.with-site-sidebar .site-header .rail-action{transition:none!important}body.calendar-home .home-explore-card:hover{transform:none!important}}
