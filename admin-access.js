@@ -363,6 +363,7 @@
       const health = await readHealth();
       if (access) return true;
       if (!health) {
+        configured = false;
         supported = false;
         passwordEnabled = false;
         passwordMode = 'off';
