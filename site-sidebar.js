@@ -27,4 +27,52 @@ function setActive() {
 }
 setActive();
 window.addEventListener('hashchange',setActive);
+
+// Shared, remembered theme control for the non-calendar pages.
+// The homepage keeps its existing dashboard theme handler.
+if (!document.body.classList.contains('calendar-home')) {
+  const actions = document.querySelector('.site-header .sidebar-actions');
+  if (actions) {
+    let button = document.getElementById('themeToggle');
+    if (!button) {
+      button = document.createElement('button');
+      button.id = 'themeToggle';
+      button.type = 'button';
+      button.className = 'rail-action theme-toggle';
+      actions.append(button);
+    }
+
+    function readThemeView() {
+      try {
+        const value = JSON.parse(localStorage.getItem('india-view') || '{}');
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function applySharedTheme() {
+      const dark = readThemeView().theme === 'dark';
+      document.body.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
+      const label = document.createElement('span');
+      label.textContent = dark ? 'Light mode' : 'Dark mode';
+      button.replaceChildren(icon(dark ? 'sun' : 'moon'), label);
+    }
+
+    button.addEventListener('click', () => {
+      const view = readThemeView();
+      view.theme = view.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('india-view', JSON.stringify(view)); } catch (_) {}
+      applySharedTheme();
+    });
+
+    window.addEventListener('storage', event => {
+      if (event.key === 'india-view') applySharedTheme();
+    });
+    applySharedTheme();
+  }
+}
 })();
