@@ -174,7 +174,7 @@
       credentialForm.reset();
       clearCredentialPassword();
       message('');
-      showMethod('email');
+      showMethod(passwordEnabled ? 'password' : 'email');
     }
 
     async function run(work) {
@@ -361,11 +361,16 @@
       configured = true;
       showChoices();
       const health = await readHealth();
-      if (access || !health) return;
+      if (access) return;
+      if (!health) {
+        showMethod('email');
+        return;
+      }
       supported = Array.isArray(health.features) && health.features.includes('adminPassword');
       passwordEnabled = supported && health.passwordEnabled === true;
       passwordMode = health.passwordMode || (passwordEnabled ? 'legacy' : 'off');
       showChoices();
+      showMethod(passwordEnabled ? 'password' : 'email');
     }
 
     return {load, reset, check};
