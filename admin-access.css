@@ -128,3 +128,31 @@
 .dashboard-layout-admin summary { cursor: pointer; font-weight: 700; }
 .layout-label-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px 16px; margin: 10px 0 16px; }
 .layout-label-fields label { display: grid; gap: 5px; min-width: 0; }
+
+
+/* Admin connection feedback: make waiting, warning and failure states explicit. */
+.admin-login-main #loginStatus {
+  display:flex; align-items:flex-start; gap:10px; min-height:48px;
+  margin:14px 0 8px; padding:12px 14px; border-radius:11px;
+  font-size:.82rem; line-height:1.55;
+}
+.admin-login-main #loginStatus[data-state="loading"] {
+  color:#52624f; background:#f5f1e5; border-color:#e4d6ae;
+}
+.admin-login-main #loginStatus[data-state="loading"]::before {
+  content:""; flex:none; width:15px; height:15px; margin-top:2px;
+  border:2px solid #c9d7ce; border-top-color:#285b47; border-radius:50%;
+  animation:admin-status-spin .8s linear infinite;
+}
+.admin-login-main #loginStatus[data-state="success"] { color:#28513a; background:#eef7f0; border-color:#c8dfce; }
+.admin-login-main #loginStatus[data-state="warning"] { color:#70541c; background:#fff7e4; border-color:#ead9a8; }
+.admin-login-main #loginStatus[data-state="error"] { color:#823d35; background:#fff0ed; border-color:#e8c6bf; }
+.admin-login-main .admin-retry-button {
+  min-height:40px; margin:2px 0 13px; padding:8px 13px;
+  color:#244b3c; background:#eaf2ec; border:1px solid #cdddcf;
+}
+.admin-login-main .admin-retry-button:hover { background:#dfece2; }
+@keyframes admin-status-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  .admin-login-main #loginStatus[data-state="loading"]::before { animation:none; }
+}

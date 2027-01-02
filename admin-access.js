@@ -90,7 +90,7 @@
 
     async function readHealth() {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
+      const timer = setTimeout(() => controller.abort(), 10000);
       try {
         const response = await fetch(endpointUrl, {credentials: 'omit', cache: 'no-store', signal: controller.signal});
         const result = await response.json();
@@ -361,16 +361,21 @@
       configured = true;
       showChoices();
       const health = await readHealth();
-      if (access) return;
+      if (access) return true;
       if (!health) {
+        supported = false;
+        passwordEnabled = false;
+        passwordMode = 'off';
+        showChoices();
         showMethod('email');
-        return;
+        return false;
       }
       supported = Array.isArray(health.features) && health.features.includes('adminPassword');
       passwordEnabled = supported && health.passwordEnabled === true;
       passwordMode = health.passwordMode || (passwordEnabled ? 'legacy' : 'off');
       showChoices();
       showMethod(passwordEnabled ? 'password' : 'email');
+      return true;
     }
 
     return {load, reset, check};
