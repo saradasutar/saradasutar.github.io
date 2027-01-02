@@ -10,6 +10,7 @@
     {title:'Home', category:'Page', summary:'The personal homepage and latest highlights.', href:'index.html#home', keywords:'welcome overview start sarada'},
     {title:'About Sarada Sutar', category:'Page', summary:'Personal background, interests, approach and milestones.', href:'about.html', keywords:'about profile interests biography'},
     {title:'Interests & Learning', category:'Page', summary:'Technology, data, writing, travel, photography and community ideas.', href:'interests.html', keywords:'interests learning technology data writing travel photography'},
+    {title:'Projects', category:'Page', summary:'Selected digital tools, workspaces and practical projects.', href:'projects.html', keywords:'projects portfolio apps dashboards tools'},
     {title:'Journal & Photos', category:'Journal', summary:'Articles, photographs, reflections and notes.', href:'blog/', keywords:'writing articles blog stories'},
     {title:'Full Journal archive', category:'Journal', summary:'Search the published Journal archive by title, topic or category.', href:'blog/archive.html', keywords:'all articles archive full index older posts'},
     {title:'Travel & Photos', category:'Journal', summary:'Browse travel photographs and visual stories.', href:'travel.html', keywords:'travel photography pictures albums'},
