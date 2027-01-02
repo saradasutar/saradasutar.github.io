@@ -153,3 +153,7 @@
   .travel-destination-filters { grid-template-columns:1fr; gap:9px; }
   .travel-destination-filters select,.travel-clear-filters { min-height:44px; }
 }
+
+@media(max-width:680px) {
+  .travel-main .personal-photo-collection { margin-top:28px; }
+}
